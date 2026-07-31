@@ -36,7 +36,6 @@ export default function ProjectRequestAdmin() {
   const [dateFilter, setDateFilter] = useState('');
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<RequestItem | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<RequestItem | null>(null);
 
   const loadData = () => {
     setLoading(true);
@@ -128,10 +127,7 @@ export default function ProjectRequestAdmin() {
                   <td>{r.meeting}</td>
                   <td><span className={`badge badge-${r.status.toLowerCase()}`}>{r.status}</span></td>
                   <td>{formatDate(r.created_at)}</td>
-                  <td>
-                    <button className="btn-detail" onClick={() => setSelected(r)}>Detail</button>
-                    <button className="btn-delete" onClick={() => setDeleteTarget(r)}>Hapus</button>
-                  </td>
+                  <td><button className="btn-detail" onClick={() => setSelected(r)}>Detail</button></td>
                 </tr>
               ))}
             </tbody>
@@ -152,14 +148,6 @@ export default function ProjectRequestAdmin() {
 
       {selected && (
         <DetailModal item={selected} onClose={() => setSelected(null)} onSaved={() => { setSelected(null); loadData(); }} />
-      )}
-
-      {deleteTarget && (
-        <ConfirmDeleteModal
-          item={deleteTarget}
-          onCancel={() => setDeleteTarget(null)}
-          onDeleted={() => { setDeleteTarget(null); loadData(); }}
-        />
       )}
     </div>
   );
@@ -256,46 +244,3 @@ function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: (
     </div>
   );
 }
-
-function ConfirmDeleteModal({ item, onCancel, onDeleted }: { item: RequestItem; onCancel: () => void; onDeleted: () => void }) {
-  const [deleting, setDeleting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  const handleDelete = async () => {
-    setDeleting(true);
-    setErrorMsg('');
-    try {
-      const res = await fetch(`/api/requests/${item.id}`, { method: 'DELETE' });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || 'Gagal menghapus data');
-      }
-      onDeleted();
-    } catch (err: any) {
-      console.error(err);
-      setErrorMsg(err.message || 'Terjadi kesalahan');
-      setDeleting(false);
-    }
-  };
-
-  return (
-    <div className="modal-overlay" onClick={onCancel}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h3>Hapus Request</h3>
-          <button onClick={onCancel}><X size={18} /></button>
-        </div>
-        <div className="modal-body">
-          <p>Yakin mau hapus request dari <strong>{item.nama}</strong>? Tindakan ini tidak bisa dibatalkan.</p>
-          {errorMsg && <p style={{ color: '#dc2626', marginTop: 8 }}>{errorMsg}</p>}
-        </div>
-        <div className="modal-footer">
-          <button className="btn-outline-sm" onClick={onCancel} disabled={deleting}>Batal</button>
-          <button className="btn-primary-sm" onClick={handleDelete} disabled={deleting} style={{ background: '#dc2626' }}>
-            {deleting ? 'Menghapus...' : 'Ya, Hapus'}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-} 

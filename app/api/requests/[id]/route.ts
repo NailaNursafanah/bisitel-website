@@ -12,18 +12,3 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
 
   return NextResponse.json({ message: 'updated' });
 }
-
-export async function DELETE(req: Request, context: { params: Promise<{ id: string }> }) {
-  const { id } = await context.params;
-
-  const [result]: any = await pool.query(
-    `DELETE FROM requests WHERE id=?`,
-    [id]
-  );
-
-  if (result.affectedRows === 0) {
-    return NextResponse.json({ message: 'Data tidak ditemukan' }, { status: 404 });
-  }
-
-  return NextResponse.json({ message: 'deleted' });
-}
