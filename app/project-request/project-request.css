@@ -1,0 +1,39 @@
+.pr-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background: #33445e;
+  font-family: 'Inter', sans-serif;
+}
+.pr-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.pr-card h1 { font-size: 22px; margin: 0 0 6px; color: #0c1e3e; }
+.pr-card > p { font-size: 13px; color: #64748b; margin: 0 0 24px; }
+.pr-field { margin-bottom: 16px; }
+.pr-field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+.pr-field input, .pr-field select, .pr-field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; font-family: inherit;
+}
+.pr-submit {
+  width: 100%; padding: 12px; background: #0c1e3e; color: #fff; border: none;
+  border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 8px;
+}
+.pr-submit:disabled { opacity: .6; cursor: not-allowed; }
+.pr-error { color: #dc2626; font-size: 13px; margin: 8px 0; }
+.pr-success { background: #dcfce7; color: #15803d; padding: 14px; border-radius: 8px; font-size: 14px; }
+.pr-back {
+  display: inline-block;
+  font-size: 13px;
+  color: #64748b;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.pr-back:hover { color: #0c1e3e; }
