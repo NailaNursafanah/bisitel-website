@@ -167,7 +167,7 @@ export default function Home() {
             <h2 className="section-title">Product</h2>
             <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi.</p>
           </div>
-          <div className="grid grid-3 fade">
+          <div className="grid grid-2 fade">
             {produk.map((item, i) => (
               <div className="card" key={item[0]}>
                 <div className="card-idx">{String(i + 1).padStart(2, '0')}</div>
@@ -199,87 +199,32 @@ export default function Home() {
         </div>
       </section>
 
-   {/* ================= KEUNGGULAN ================= */}
+      {/* ================= KEUNGGULAN ================= */}
       <section id="keunggulan" className="bg-dark">
         <div className="wrap">
-          <div className="keunggulan-layout">
-            <div className="keunggulan-text fade">
-              <div className="kicker">Fitur Unggulan</div>
-              <h2 className="section-title" style={{ textAlign: 'left' }}>Mobile Banking &amp; Collection</h2>
-              <p className="section-desc" style={{ textAlign: 'left', margin: '0 0 28px' }}>
-                Transaksi &amp; penagihan langsung dari smartphone, kapan saja dan di mana saja.
-              </p>
-
-              <div className="feature-block">
-                <h3>Mobile Banking</h3>
-                <ul>
-                  <li>Transfer antar rekening &amp; antar bank</li>
-                  <li>Cek saldo &amp; mutasi rekening real-time</li>
-                  <li>Pembayaran &amp; pembelian (PPOB)</li>
-                  <li>Riwayat transaksi lengkap</li>
-                </ul>
-              </div>
-
-              <div className="feature-block">
-                <h3>Mobile Collection</h3>
-                <ul>
-                  <li>Penagihan pinjaman &amp; setoran lapangan</li>
-                  <li>Pencarian data nasabah cepat</li>
-                  <li>Cetak struk via printer bluetooth</li>
-                  <li>Sinkronisasi otomatis ke server pusat</li>
-                </ul>
-              </div>
+          <div className="section-head fade">
+            <div className="kicker">Fitur Unggulan</div>
+            <h2 className="section-title">Mobile Banking &amp; Collection</h2>
+            <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
+          </div>
+          <div className="grid grid-2 fade">
+            <div className="card">
+              <h3>Mobile Banking</h3>
+              <ul>
+                <li>Transfer antar rekening &amp; antar bank</li>
+                <li>Cek saldo &amp; mutasi rekening real-time</li>
+                <li>Pembayaran &amp; pembelian (PPOB)</li>
+                <li>Riwayat transaksi lengkap</li>
+              </ul>
             </div>
-
-            <div className="keunggulan-visual fade">
-              <div className="phone-glow" />
-
-              <div className="phone-mock phone-mock-back">
-                <div className="phone-screen">
-                  <div className="code-topbar">
-                    <span className="code-dot dot-red" />
-                    <span className="code-dot dot-yellow" />
-                    <span className="code-dot dot-green" />
-                    <span className="code-filename">MobileCollection.tsx</span>
-                  </div>
-                  <pre className="code-body">
-<span className="c-kw">import</span> <span className="c-var">React</span> <span className="c-kw">from</span> <span className="c-str">'react'</span>;{'\n'}
-<span className="c-kw">import</span> {'{'} <span className="c-var">View</span>, <span className="c-var">Text</span> {'}'} <span className="c-kw">from</span> <span className="c-str">'react-native'</span>;{'\n\n'}
-<span className="c-kw">const</span> <span className="c-fn">MobileCollection</span> = () =&gt; {'{'}{'\n'}
-{'  '}<span className="c-kw">const</span> [<span className="c-var">data</span>, <span className="c-var">setData</span>] = <span className="c-fn">useState</span>([]);{'\n\n'}
-{'  '}<span className="c-kw">const</span> <span className="c-fn">ambilNasabah</span> = <span className="c-kw">async</span> () =&gt; {'{'}{'\n'}
-{'    '}<span className="c-kw">const</span> <span className="c-var">res</span> = <span className="c-kw">await</span> <span className="c-var">api</span>.<span className="c-fn">get</span>(<span className="c-str">'/nasabah'</span>);{'\n'}
-{'    '}<span className="c-fn">setData</span>(<span className="c-var">res</span>.<span className="c-var">data</span>);{'\n'}
-{'  '}{'}'};{'\n'}
-{'}'};
-                  </pre>
-                </div>
-              </div>
-
-              <div className="phone-mock phone-mock-front">
-                <div className="phone-screen">
-                  <div className="code-topbar">
-                    <span className="code-dot dot-red" />
-                    <span className="code-dot dot-yellow" />
-                    <span className="code-dot dot-green" />
-                    <span className="code-filename">MobileBanking.tsx</span>
-                  </div>
-                  <pre className="code-body">
-<span className="c-kw">const</span> <span className="c-fn">MobileBanking</span> = () =&gt; {'{'}{'\n'}
-{'  '}<span className="c-kw">const</span> [<span className="c-var">saldo</span>, <span className="c-var">setSaldo</span>] = <span className="c-fn">useState</span>(0);{'\n\n'}
-{'  '}<span className="c-fn">useEffect</span>(() =&gt; {'{'}{'\n'}
-{'    '}<span className="c-fn">ambilSaldo</span>();{'\n'}
-{'  '}{'}'}, []);{'\n\n'}
-{'  '}<span className="c-kw">return</span> ({'\n'}
-{'    '}&lt;<span className="c-tag">View</span>&gt;{'\n'}
-{'      '}&lt;<span className="c-tag">Text</span>&gt;<span className="c-str">Saldo Anda</span>&lt;/<span className="c-tag">Text</span>&gt;{'\n'}
-{'      '}&lt;<span className="c-tag">Text</span>&gt;{'{'}<span className="c-var">saldo</span>{'}'}&lt;/<span className="c-tag">Text</span>&gt;{'\n'}
-{'    '}&lt;/<span className="c-tag">View</span>&gt;{'\n'}
-{'  '});{'\n'}
-{'}'};
-                  </pre>
-                </div>
-              </div>
+            <div className="card">
+              <h3>Mobile Collection</h3>
+              <ul>
+                <li>Penagihan pinjaman &amp; setoran lapangan</li>
+                <li>Pencarian data nasabah cepat</li>
+                <li>Cetak struk via printer bluetooth</li>
+                <li>Sinkronisasi otomatis ke server pusat</li>
+              </ul>
             </div>
           </div>
         </div>
