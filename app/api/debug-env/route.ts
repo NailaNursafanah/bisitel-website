@@ -1,13 +1,26 @@
 import { NextResponse } from 'next/server';
+import pool from '@/lib/db';
 
 export async function GET() {
-  const host = process.env.DB_HOST || 'KOSONG';
-  return NextResponse.json({
-    db_host: host,
-    db_host_length: host.length,
+  const envInfo = {
+    db_host: process.env.DB_HOST || 'KOSONG',
+    db_host_length: (process.env.DB_HOST || '').length,
     db_port: process.env.DB_PORT || 'KOSONG',
-    db_user: process.env.DB_USER || 'KOSONG',
-    db_name: process.env.DB_NAME || 'KOSONG',
-    db_ssl: process.env.DB_SSL || 'KOSONG',
-  });
+  };
+
+  try {
+    const [rows] = await pool.query('SELECT 1 AS test');
+    return NextResponse.json({
+      status: 'KONEKSI BERHASIL',
+      env: envInfo,
+      result: rows,
+    });
+  } catch (err: any) {
+    return NextResponse.json({
+      status: 'KONEKSI GAGAL',
+      env: envInfo,
+      error_message: err.message,
+      error_code: err.code,
+    });
+  }
 }
