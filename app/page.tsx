@@ -127,33 +127,40 @@ export default function Home() {
       </section>
 
       {/* ================= TENTANG ================= */}
-      <section id="tentang" className="bg-alt fade">
+      <section id="tentang" className="about-section fade">
         <div className="wrap">
-          <div className="grid grid-2">
+          <div className="grid grid-2 about-grid">
             <div>
               <div className="kicker">Tentang Kami</div>
               <h2 className="section-title" style={{ marginBottom: 20 }}>PT. Biruni Kreasi Teknologi</h2>
               <p className="section-desc" style={{ maxWidth: 'none' }}>
                 PT. Biruni Kreasi Teknologi adalah perusahaan Information and Communication Technology (ICT)
-                yang berdiri sejak Februari 2015, digagas oleh para praktisi berpengalaman di bidangnya.
-                Kami menyediakan solusi teknologi perbankan yang terintegrasi bagi BPR, koperasi simpan pinjam,
+                yang berdiri sejak Februari 2015, digagas oleh para praktisi berpengalaman di bidangnya. Kami
+                menyediakan solusi teknologi perbankan yang terintegrasi bagi BPR, koperasi simpan pinjam,
                 dan lembaga keuangan mikro — dengan profesionalisme, integritas, dan prinsip kemitraan sebagai
                 landasan utama setiap layanan yang kami berikan.
               </p>
             </div>
 
-            <div className="card">
-              <h3 style={{ marginBottom: 10 }}>Visi</h3>
-              <p style={{ color: 'var(--ink-soft)', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
-                Menjadi perusahaan penyedia jasa IT yang terdepan dan terpercaya dalam pengembangan
-                teknologi informasi, dengan selalu memberikan solusi inovatif bagi setiap mitra.
-              </p>
-              <h3 style={{ marginBottom: 10 }}>Misi</h3>
-              <ul style={{ color: 'var(--ink-soft)', fontSize: 14, lineHeight: 1.7, margin: 0, paddingLeft: 18 }}>
-                <li>Berorientasi kemitraan dengan semangat dan budaya profesional</li>
-                <li>Inovasi berkesinambungan yang efektif dan efisien dalam penanganan solusi</li>
-                <li>Mengakomodasi potensi SDM dan mengembangkan peluang bisnis di bidang teknologi informasi</li>
-              </ul>
+            <div className="about-card-stack">
+              <div className="about-card">
+                <div className="about-card-icon">V</div>
+                <h3>Visi</h3>
+                <p>
+                  Menjadi perusahaan penyedia jasa IT yang terdepan dan terpercaya dalam pengembangan
+                  teknologi informasi, dengan selalu memberikan solusi inovatif bagi setiap mitra.
+                </p>
+              </div>
+
+              <div className="about-card">
+                <div className="about-card-icon">M</div>
+                <h3>Misi</h3>
+                <ul className="about-list">
+                  <li>Berorientasi kemitraan dengan semangat dan budaya profesional</li>
+                  <li>Inovasi berkesinambungan yang efektif dan efisien dalam penanganan solusi</li>
+                  <li>Mengakomodasi potensi SDM dan mengembangkan peluang bisnis di bidang teknologi informasi</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -180,17 +187,23 @@ export default function Home() {
       </section>
 
       {/* ================= ARSITEKTUR ================= */}
-      <section id="arsitektur" className="bg-alt">
+      <section id="arsitektur" className="arch-section">
         <div className="wrap">
           <div className="section-head fade">
             <div className="kicker">Technology</div>
             <h2 className="section-title">Arsitektur Sistem</h2>
           </div>
-          <table className="fade">
+          <table className="arch-table">
             <tbody>
-              {arsitektur.map((row) => (
-                <tr key={row[0]}>
-                  <th style={{ width: 200 }}>{row[0]}</th>
+              {arsitektur.map((row, i) => (
+                <tr
+                  key={row[0]}
+                  className="fade arch-row"
+                  style={{ transitionDelay: `${i * 90}ms` } as React.CSSProperties}
+                >
+                  <th style={{ width: 200 }}>
+                    <span className="arch-label">{row[0]}</span>
+                  </th>
                   <td dangerouslySetInnerHTML={{ __html: row[1] }} />
                 </tr>
               ))}
@@ -289,27 +302,29 @@ export default function Home() {
             <p className="section-desc">Sebagian BPR dan koperasi yang menjalankan operasionalnya di atas BISITEL.</p>
           </div>
 
-          <div className="grid grid-4 fade">
-            {klien.map((item) => (
-              <div className="client-card" key={item.nama}>
-                <img
-                  src={`/images/klien/${item.logo}`}
-                  alt={item.nama}
-                  style={{ '--logo-scale': item.scale } as React.CSSProperties}
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    img.style.visibility = 'hidden';
-                    img.replaceWith(
-                      Object.assign(document.createElement('div'), {
-                        textContent: inisial(item.nama),
-                        style: 'font-family:"Fraunces",serif;font-size:22px;font-weight:600;color:var(--ink-soft);',
-                      })
-                    );
-                  }}
-                />
-                <div className="client-overlay">{item.nama}</div>
-              </div>
-            ))}
+          <div className="marquee-wrap fade">
+            <div className="marquee-track">
+              {[...klien, ...klien].map((item, i) => (
+                <div className="client-card" key={item.nama + i}>
+                  <img
+                    src={`/images/klien/${item.logo}`}
+                    alt={item.nama}
+                    style={{ '--logo-scale': item.scale } as React.CSSProperties}
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      img.style.visibility = 'hidden';
+                      img.replaceWith(
+                        Object.assign(document.createElement('div'), {
+                          textContent: inisial(item.nama),
+                          style: 'font-family:"Fraunces",serif;font-size:22px;font-weight:600;color:var(--ink-soft);',
+                        })
+                      );
+                    }}
+                  />
+                  <div className="client-overlay">{item.nama}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="card fade" style={{ marginTop: 32, padding: 28 }}>

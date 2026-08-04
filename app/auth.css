@@ -1,27 +1,37 @@
-.login-container {
+/* ===== AUTH (LOGIN & REGISTER) — dipakai bareng oleh login.tsx & register.tsx ===== */
+
+.auth-container {
   min-height: 100vh;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at top, #16233f 0%, #0c1e3e 60%, #060f22 100%);
   padding: 20px;
   font-family: 'Inter', system-ui, sans-serif;
+  background-image:
+    linear-gradient(180deg, rgba(6,9,16,.30) 0%, rgba(7,11,21,.35) 55%, rgba(6,9,16,.45) 100%),
+    radial-gradient(60% 50% at 50% 15%, rgba(124,156,255,.14), transparent 70%),
+    url('/images/bisitel-bg2.png');
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
 }
 
-.login-form {
-  background: rgba(255, 255, 255, 0.03);
+.auth-form {
+  background: rgba(6, 9, 16, 0.55);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
   padding: 40px 36px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
 }
 
-.login-form h1 {
+.auth-form h1 {
   margin: 0 0 6px;
   font-size: 26px;
   font-weight: 700;
@@ -30,14 +40,14 @@
   font-family: 'Fraunces', serif;
 }
 
-.login-subtitle {
+.auth-subtitle {
   text-align: center;
-  color: #94a3b8;
+  color: #93A0BD;
   font-size: 13px;
   margin: 0 0 24px;
 }
 
-.login-form label {
+.auth-form label {
   margin-top: 14px;
   margin-bottom: 6px;
   font-size: 13px;
@@ -45,7 +55,7 @@
   color: #cbd5e1;
 }
 
-.login-form input {
+.auth-form input {
   padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
@@ -55,36 +65,43 @@
   transition: border-color .2s, background .2s;
 }
 
-.login-form input::placeholder { color: #64748b; }
+.auth-form input::placeholder {
+  color: #64748b;
+}
 
-.login-form input:focus {
+.auth-form input:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: #37E6C0;
   background: rgba(255, 255, 255, 0.07);
 }
 
-.login-form button {
+.auth-form button {
   margin-top: 26px;
   padding: 13px;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
-  color: #fff;
+  background: linear-gradient(120deg, #7C9CFF 0%, #A98BFF 45%, #37E6C0 100%);
+  color: #08101F;
   border: none;
   border-radius: 10px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: opacity .2s, transform .1s;
 }
 
-.login-form button:hover:not(:disabled) { opacity: 0.9; }
-.login-form button:active:not(:disabled) { transform: scale(0.98); }
+.auth-form button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
 
-.login-form button:disabled {
+.auth-form button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.auth-form button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.login-error {
+.auth-error {
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.3);
   color: #fca5a5;
@@ -94,17 +111,19 @@
   margin-bottom: 4px;
 }
 
-.login-footer {
+.auth-footer {
   margin-top: 22px;
   text-align: center;
   font-size: 13px;
-  color: #94a3b8;
+  color: #93A0BD;
 }
 
-.login-footer a {
-  color: #60a5fa;
+.auth-footer a {
+  color: #37E6C0;
   text-decoration: none;
   font-weight: 500;
 }
 
-.login-footer a:hover { text-decoration: underline; }
+.auth-footer a:hover {
+  text-decoration: underline;
+}

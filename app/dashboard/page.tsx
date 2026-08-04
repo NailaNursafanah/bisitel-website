@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FileText, Clock, CalendarCheck, CheckCircle2, LogOut, Home } from 'lucide-react';
+import {
+  FileText, Clock, CalendarCheck, CheckCircle2, LogOut,
+  LayoutGrid, PlusCircle, Trash2, CalendarDays,
+} from 'lucide-react';
 import './dashboard.css';
 
 type RequestItem = {
@@ -30,11 +33,16 @@ function formatJam(value: string | null) {
   return value.slice(0, 5).replace(':', '.');
 }
 
+const todayLabel = new Date().toLocaleDateString('id-ID', {
+  weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+});
+
 export default function DashboardUser() {
   const router = useRouter();
   const [data, setData] = useState<RequestItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   useEffect(() => {
     fetch('/api/requests/me')
@@ -60,21 +68,79 @@ export default function DashboardUser() {
     router.refresh();
   };
 
+  const handleDelete = async (id: number) => {
+    const confirmed = window.confirm('Yakin mau hapus project request ini? Data akan hilang permanen.');
+    if (!confirmed) return;
+
+    setDeletingId(id);
+    try {
+      const res = await fetch(`/api/requests/${id}`, { method: 'DELETE' });
+      const json = await res.json();
+
+      if (!res.ok) {
+        alert(json.message || 'Gagal menghapus data');
+        return;
+      }
+
+      setData((prev) => prev.filter((item) => item.id !== id));
+    } catch {
+      alert('Terjadi kesalahan saat menghapus data');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   return (
-    <div className="user-dashboard">
+    <div className="udb-shell">
+      <aside className="udb-sidebar">
+        <div className="udb-sidebar-waves" aria-hidden="true">
+          <svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20,120 C60,60 140,160 220,110 C300,60 360,140 420,90"
+              stroke="#60a5fa" strokeWidth="1.4" fill="none" opacity="0.3" />
+            <path d="M-20,260 C70,340 150,200 230,280 C310,350 370,240 420,300"
+              stroke="#3b82f6" strokeWidth="1.1" fill="none" opacity="0.24" />
+            <path d="M-20,480 C60,420 150,540 230,470 C310,410 370,500 420,450"
+              stroke="#93c5fd" strokeWidth="0.9" fill="none" opacity="0.2" />
+            <path d="M-20,650 C70,600 140,700 220,640 C300,580 370,660 420,620"
+              stroke="#60a5fa" strokeWidth="1.2" fill="none" opacity="0.16" />
+
+            <circle cx="70" cy="140" r="2" fill="#facc15" opacity="0.6" />
+            <circle cx="180" cy="95" r="1.4" fill="#93c5fd" opacity="0.5" />
+            <circle cx="260" cy="290" r="1.8" fill="#60a5fa" opacity="0.55" />
+            <circle cx="110" cy="310" r="1.3" fill="#facc15" opacity="0.4" />
+            <circle cx="320" cy="470" r="2" fill="#93c5fd" opacity="0.45" />
+            <circle cx="150" cy="500" r="1.4" fill="#3b82f6" opacity="0.5" />
+            <circle cx="240" cy="640" r="1.6" fill="#facc15" opacity="0.4" />
+            <circle cx="60" cy="670" r="1.3" fill="#93c5fd" opacity="0.5" />
+          </svg>
+        </div>
+
+        <div className="udb-logo">
+          <img src="/images/image.png" alt="BISITEL" className="udb-logo-img" />
+        </div>
+
+        <nav className="udb-nav">
+          <Link href="/dashboard" className="udb-nav-item udb-nav-active">
+            <LayoutGrid size={18} /> Dashboard
+          </Link>
+          <Link href="/project-request" className="udb-nav-item">
+            <PlusCircle size={18} /> Project Request
+          </Link>
+          <button onClick={handleLogout} className="udb-nav-item udb-nav-logout">
+            <LogOut size={18} /> Logout
+          </button>
+        </nav>
+      </aside>
+
       <main className="udb-content">
         <div className="udb-header">
           <div>
             <h1>Dashboard Saya</h1>
             <p>Daftar project request yang pernah kamu ajukan ke PT. Biruni Kreasi Teknologi.</p>
           </div>
-          <div className="udb-actions">
-            <button onClick={() => router.push('/')} className="udb-btn-outline">
-              <Home size={16} /> Beranda
-            </button>
-            <button onClick={handleLogout} className="udb-btn-outline udb-btn-danger">
-              <LogOut size={16} /> Logout
-            </button>
+          <div className="udb-date-badge">
+            <CalendarDays size={16} />
+            {todayLabel}
           </div>
         </div>
 
@@ -83,21 +149,25 @@ export default function DashboardUser() {
             <FileText className="udb-card-icon" />
             <h3>Total Request</h3>
             <h2>{loading ? '-' : stats.total}</h2>
+            <span className="udb-card-caption">Semua request</span>
           </div>
           <div className="udb-card udb-card-orange">
             <Clock className="udb-card-icon" />
             <h3>Pending</h3>
             <h2>{loading ? '-' : stats.pending}</h2>
+            <span className="udb-card-caption">Menunggu respon</span>
           </div>
           <div className="udb-card udb-card-blue">
             <CalendarCheck className="udb-card-icon" />
             <h3>Scheduled</h3>
             <h2>{loading ? '-' : stats.scheduled}</h2>
+            <span className="udb-card-caption">Sudah dijadwalkan</span>
           </div>
           <div className="udb-card udb-card-green">
             <CheckCircle2 className="udb-card-icon" />
             <h3>Completed</h3>
             <h2>{loading ? '-' : stats.completed}</h2>
+            <span className="udb-card-caption">Project selesai</span>
           </div>
         </div>
 
@@ -125,10 +195,11 @@ export default function DashboardUser() {
                     <th>Jadwal Meeting</th>
                     <th>Catatan Admin</th>
                     <th>Diajukan</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {loading && <tr><td colSpan={5}>Memuat data...</td></tr>}
+                  {loading && <tr><td colSpan={6}>Memuat data...</td></tr>}
                   {!loading && data.map((r) => (
                     <tr key={r.id}>
                       <td>{r.jenis_project}</td>
@@ -144,6 +215,18 @@ export default function DashboardUser() {
                       </td>
                       <td>{r.catatan_admin || '-'}</td>
                       <td>{formatDate(r.created_at)}</td>
+                      <td>
+                        {r.status === 'Pending' && (
+                          <button
+                            onClick={() => handleDelete(r.id)}
+                            disabled={deletingId === r.id}
+                            className="udb-btn-delete"
+                            title="Hapus project request"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

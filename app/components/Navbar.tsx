@@ -28,7 +28,7 @@ export default function Navbar() {
           <a href="/#arsitektur">Technology</a>
           <a href="/#keunggulan">Keunggulan</a>
           <a href="/#klien">Client</a>
-          <Link href="/project-request">Project Request</Link>
+          <Link href="/project-request">Project</Link>
           {!loading && user && <Link href="/dashboard">Dashboard</Link>}
         </div>
 

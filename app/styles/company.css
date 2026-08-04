@@ -314,22 +314,12 @@ nav {
   grid-template-columns: 1fr;
 }
 
-.grid-4 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 @media(min-width:640px) {
   .grid-2 {
     grid-template-columns: 1fr 1fr;
   }
   .grid-3 {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media(min-width:900px) {
-  .grid-4 {
-    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -386,6 +376,108 @@ nav {
   color: #B4BEDA;
   font-size: 14px;
   line-height: 1.8;
+}
+
+/* ===== ABOUT SECTION (Tentang Kami) ===== */
+.about-section {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: -8%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(124,156,255,.12), transparent 70%);
+  pointer-events: none;
+}
+
+.about-grid {
+  align-items: start;
+}
+
+.about-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 26px 26px 30px;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gradient);
+}
+
+.about-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--bg);
+  background: var(--gradient);
+  margin-bottom: 14px;
+}
+
+.about-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.about-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-2);
+  font-weight: 700;
+  font-size: 13px;
 }
 
 /* ===== 6. TABEL ===== */
@@ -451,7 +543,108 @@ tr:last-child td {
   border-radius: 999px;
 }
 
-/* ===== 7. KLIEN ===== */
+/* ===== ARSITEKTUR SECTION (animasi, tanpa background image) ===== */
+.arch-section {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.arch-table {
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-table::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 45%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124,156,255,.14), transparent);
+  animation: shimmer-sweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes shimmer-sweep {
+  0%   { left: -60%; }
+  45%  { left: 115%; }
+  100% { left: 115%; }
+}
+
+.arch-row {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity .55s ease, transform .55s ease, background-color .25s ease;
+}
+.arch-row.show {
+  opacity: 1;
+  transform: none;
+}
+
+.arch-row th {
+  position: relative;
+}
+.arch-row th::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gradient);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform .3s ease;
+}
+.arch-row:hover th::before { transform: scaleY(1); }
+
+.arch-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arch-label::before {
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent-2);
+  flex-shrink: 0;
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(55,230,192,.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(55,230,192,0); }
+  100% { box-shadow: 0 0 0 0 rgba(55,230,192,0); }
+}
+
+/* ===== 7. KLIEN (MARQUEE) ===== */
+.marquee-wrap {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track .client-card {
+  flex: 0 0 auto;
+  width: 210px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 .client-card {
   position: relative;
   background: var(--white);

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import './register.css';
+import '../auth.css';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -64,12 +64,12 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="register-container">
-      <form className="register-form" onSubmit={handleSubmit}>
+    <div className="auth-container">
+      <form className="auth-form" onSubmit={handleSubmit}>
         <h1>Daftar Akun</h1>
-        <p className="register-subtitle">Buat akun untuk mulai mengajukan project ke kami</p>
+        <p className="auth-subtitle">Buat akun untuk mulai mengajukan project ke kami</p>
 
-        {error && <div className="register-error">{error}</div>}
+        {error && <div className="auth-error">{error}</div>}
 
         <label htmlFor="name">Nama Lengkap</label>
         <input
@@ -115,7 +115,7 @@ export default function RegisterPage() {
           {loading ? 'Memproses...' : 'Daftar'}
         </button>
 
-        <p className="register-footer">
+        <p className="auth-footer">
           Sudah punya akun? <Link href="/login">Login di sini</Link>
         </p>
       </form>

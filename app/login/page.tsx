@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import './login.css';
+import '../auth.css';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -46,12 +46,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="login-container">
-      <form className="login-form" onSubmit={handleSubmit}>
+    <div className="auth-container">
+      <form className="auth-form" onSubmit={handleSubmit}>
         <h1>Login</h1>
-        <p className="login-subtitle">Masuk untuk mengajukan dan memantau project kamu</p>
+        <p className="auth-subtitle">Masuk untuk mengajukan dan memantau project kamu</p>
 
-        {error && <div className="login-error">{error}</div>}
+        {error && <div className="auth-error">{error}</div>}
 
         <label htmlFor="email">Email</label>
         <input
@@ -77,10 +77,10 @@ export default function LoginPage() {
           {loading ? 'Memproses...' : 'Login'}
         </button>
 
-        <p className="login-footer">
+        <p className="auth-footer">
           Belum punya akun? <Link href="/register">Daftar di sini</Link>
         </p>
-        <p className="login-footer">
+        <p className="auth-footer">
           <Link href="/">← Kembali ke Beranda</Link>
         </p>
       </form>

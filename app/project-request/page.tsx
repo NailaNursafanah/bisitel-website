@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { User, Mail, Phone, Building2, Briefcase, FileText, Clock3, Video, MapPin } from 'lucide-react';
 import './project-request.css';
 
 export default function ProjectRequestPage() {
@@ -39,7 +40,22 @@ export default function ProjectRequestPage() {
   };
 
   return (
-   <div className="pr-page">
+    <div className="pr-page">
+      <div className="pr-waves" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <path d="M0,200 C300,100 500,300 800,220 C1100,140 1300,260 1600,180"
+            stroke="#3b82f6" strokeWidth="1.5" fill="none" opacity="0.35" />
+          <path d="M0,320 C280,420 560,220 860,340 C1140,450 1360,300 1600,380"
+            stroke="#60a5fa" strokeWidth="1.2" fill="none" opacity="0.28" />
+          <path d="M0,550 C300,470 520,650 820,560 C1120,470 1340,600 1600,520"
+            stroke="#3b82f6" strokeWidth="1" fill="none" opacity="0.22" />
+          <path d="M0,700 C260,640 540,760 840,680 C1140,600 1380,720 1600,660"
+            stroke="#60a5fa" strokeWidth="1.4" fill="none" opacity="0.18" />
+          <path d="M0,120 C320,60 600,160 900,90 C1200,20 1400,120 1600,70"
+            stroke="#93c5fd" strokeWidth="0.8" fill="none" opacity="0.15" />
+        </svg>
+      </div>
+
       <div className="pr-card">
         <Link href="/" className="pr-back">← Kembali ke Beranda</Link>
         <h1>Ajukan Project Request</h1>
@@ -50,49 +66,91 @@ export default function ProjectRequestPage() {
           <form onSubmit={handleSubmit}>
             <div className="pr-field">
               <label>Nama Lengkap</label>
-              <input name="nama" value={form.nama} onChange={handleChange} required />
+              <div className="pr-input-wrap">
+                <User size={16} className="pr-input-icon" />
+                <input className="pr-input" name="nama" value={form.nama} onChange={handleChange}
+                  placeholder="Masukkan nama lengkap Anda" required />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Email</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} required />
+              <div className="pr-input-wrap">
+                <Mail size={16} className="pr-input-icon" />
+                <input className="pr-input" type="email" name="email" value={form.email} onChange={handleChange}
+                  placeholder="Masukkan email Anda" required />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>No. Telepon</label>
-              <input name="phone" value={form.phone} onChange={handleChange} required />
+              <div className="pr-input-wrap">
+                <Phone size={16} className="pr-input-icon" />
+                <input className="pr-input" name="phone" value={form.phone} onChange={handleChange}
+                  placeholder="Masukkan nomor telepon Anda" required />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Perusahaan (opsional)</label>
-              <input name="perusahaan" value={form.perusahaan} onChange={handleChange} />
+              <div className="pr-input-wrap">
+                <Building2 size={16} className="pr-input-icon" />
+                <input className="pr-input" name="perusahaan" value={form.perusahaan} onChange={handleChange}
+                  placeholder="Masukkan nama perusahaan Anda" />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Jenis Project</label>
-              <select name="jenis" value={form.jenis} onChange={handleChange} required>
-                <option value="">Pilih jenis project</option>
-                <option value="Website">Website</option>
-                <option value="Mobile App">Mobile App</option>
-                <option value="Desktop App">Desktop App</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
+              <div className="pr-input-wrap">
+                <Briefcase size={16} className="pr-input-icon" />
+                <select className="pr-input pr-select" name="jenis" value={form.jenis} onChange={handleChange} required>
+                  <option value="">Pilih jenis project</option>
+                  <option value="Website">Website</option>
+                  <option value="Mobile App">Mobile App</option>
+                  <option value="Desktop App">Desktop App</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Deskripsi Kebutuhan</label>
-              <textarea name="deskripsi" value={form.deskripsi} onChange={handleChange} rows={4} required />
+              <div className="pr-input-wrap pr-input-wrap-textarea">
+                <FileText size={16} className="pr-input-icon pr-input-icon-top" />
+                <textarea className="pr-input" name="deskripsi" value={form.deskripsi} onChange={handleChange}
+                  rows={4} placeholder="Ceritakan kebutuhan project Anda" required />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Timeline</label>
-              <input name="timeline" value={form.timeline} onChange={handleChange} placeholder="mis. 1-2 bulan" required />
+              <div className="pr-input-wrap">
+                <Clock3 size={16} className="pr-input-icon" />
+                <input className="pr-input" name="timeline" value={form.timeline} onChange={handleChange}
+                  placeholder="mis. 1-2 bulan" required />
+              </div>
             </div>
+
             <div className="pr-field">
               <label>Tipe Meeting</label>
-              <select name="meeting" value={form.meeting} onChange={handleChange}>
-                <option value="online">Online</option>
-                <option value="offline">Offline</option>
-              </select>
+              <div className="pr-input-wrap">
+                <Video size={16} className="pr-input-icon" />
+                <select className="pr-input pr-select" name="meeting" value={form.meeting} onChange={handleChange}>
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                </select>
+              </div>
             </div>
+
             {form.meeting === 'offline' && (
               <div className="pr-field">
                 <label>Alamat Meeting</label>
-                <input name="alamat" value={form.alamat} onChange={handleChange} required />
+                <div className="pr-input-wrap">
+                  <MapPin size={16} className="pr-input-icon" />
+                  <input className="pr-input" name="alamat" value={form.alamat} onChange={handleChange}
+                    placeholder="Masukkan alamat meeting" required />
+                </div>
               </div>
             )}
 
