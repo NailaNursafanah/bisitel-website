@@ -99,7 +99,7 @@ nav {
 .nav-inner {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 8px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -112,7 +112,7 @@ nav {
 .nav-links {
   display: none;
   gap: 30px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-soft);
 }
@@ -131,8 +131,8 @@ nav {
   display: inline-block;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 14px;
-  padding: 10px 22px;
+  font-size: 13px;
+  padding: 8px 18px;
   white-space: nowrap;
 }
 

@@ -31,17 +31,24 @@ function SunIcon() {
 }
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  // Default LIGHT
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     const saved = localStorage.getItem('bisitel-theme');
-    const initial = saved === 'light' ? 'light' : 'dark';
+
+    // Kalau belum pernah pilih tema -> LIGHT
+    const initial: 'dark' | 'light' =
+      saved === 'dark' ? 'dark' : 'light';
+
     setTheme(initial);
     document.documentElement.setAttribute('data-theme', initial);
   }, []);
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+    const next: 'dark' | 'light' =
+      theme === 'dark' ? 'light' : 'dark';
+
     setTheme(next);
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('bisitel-theme', next);
@@ -51,12 +58,12 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       aria-label="Ganti tema"
       aria-pressed={isDark}
       className="theme-switch"
       data-state={isDark ? 'on' : 'off'}
-      type="button"
     >
       <span className="theme-switch-track">
         <span className="theme-switch-thumb">

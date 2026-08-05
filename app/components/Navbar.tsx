@@ -21,7 +21,8 @@ export default function Navbar() {
   return (
     <nav>
       <div className="nav-inner">
-        <img src="/images/imageremov.png" alt="BISITEL" style={{ height: 80, width: 'auto' }} />
+        <img
+         src="/images/imageremov.png" alt="BISITEL" style={{ height: 60, width: 'auto' }}/>
 
         <div className="nav-links">
           <a href="/#tentang">About Us</a>
