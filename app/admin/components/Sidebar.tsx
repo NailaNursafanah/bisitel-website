@@ -43,7 +43,7 @@ export default function Sidebar() {
       </div>
 
       <div className="sidebar-logo">
-        <img src="/images/image.png" alt="BISITEL" className="sidebar-logo-img" />
+        <img src="/images/imageremov.png" alt="BISITEL" className="sidebar-logo-img" />
       </div>
 
       <ul className="sidebar-menu">

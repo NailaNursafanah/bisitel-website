@@ -197,3 +197,8 @@ td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-a
   .udb-cards { grid-template-columns: repeat(2, 1fr); }
   .udb-content { padding: 24px 16px; }
 }
+.udb-logo, .udb-logo-img, .udb-nav, .udb-nav-item, .udb-nav-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}

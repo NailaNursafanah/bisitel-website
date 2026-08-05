@@ -116,7 +116,7 @@ export default function DashboardUser() {
         </div>
 
         <div className="udb-logo">
-          <img src="/images/image.png" alt="BISITEL" className="udb-logo-img" />
+          <img src="/images/imageremov.png" alt="BISITEL" className="udb-logo-img" />
         </div>
 
         <nav className="udb-nav">
