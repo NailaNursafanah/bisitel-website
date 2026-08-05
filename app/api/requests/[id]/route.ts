@@ -19,7 +19,7 @@ export async function DELETE(req: Request, context: { params: Promise<{ id: stri
   const { id } = await context.params;
 
   const cookieStore = await cookies();
-  const token = cookieStore.get('user_token')?.value; // sesuaikan nama cookie user kamu
+  const token = cookieStore.get('user_session')?.value;
 
   if (!token) {
     return NextResponse.json({ message: 'Belum login' }, { status: 401 });
