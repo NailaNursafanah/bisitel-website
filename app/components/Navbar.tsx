@@ -38,7 +38,7 @@ export default function Navbar() {
             <Link href="/login" className="btn btn-outline">Login</Link>
           )}
           {!loading && user && (
-            <span style={{ fontSize: 14, color: 'var(--ink)' }}>Welcome, {user.name}</span>
+            <span style={{ fontSize: 14, color: 'var(--ink)' }}>{user.name}</span>
           )}
         </div>
       </div>
