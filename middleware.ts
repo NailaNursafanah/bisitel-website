@@ -29,5 +29,10 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/dashboard/:path*', '/project-request/:path*'],
+  matcher: [
+    '/admin/:path*', 
+    '/dashboard/:path*', 
+    '/project-request',      // Tambahin baris ini biar rute utamanya kebaca
+    '/project-request/:path*'
+  ],
 };
