@@ -858,3 +858,220 @@ footer a:hover {
   opacity: 0;
   transform: translateY(-15px);
 }
+
+/* ===== 10. LIGHT THEME (Blue, Gold & Cream White Identity) ===== */
+[data-theme="light"] {
+  --bg: #FFFFFF;
+  --bg-alt: #FFFFFF;
+  --bg-deep: #0B2A6B;
+  --surface: rgba(11,42,107,.045);
+  --surface-solid: #FFFFFF;
+  --border: rgba(11,42,107,.10);
+  --border-strong: rgba(11,42,107,.20);
+  --ink: #1C2438;
+  --ink-soft: #5B6478;
+  --ink-dim: #8A93A8;
+  --accent: #2F5FE0;
+  --accent-2: #B9852E;
+  --gold: #B9852E;
+  --gradient: linear-gradient(120deg, #2F5FE0 0%, #4C7EF0 50%, #1478C8 100%);
+}
+
+/* Heading & elemen yang tadinya hardcode putih (aman di dark, invisible di light) */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] th {
+  color: var(--ink);
+}
+
+[data-theme="light"] th {
+  background: rgba(47,95,224,.06);
+}
+
+/* Navbar: latar jadi putih transparan, logo jangan dipaksa putih lagi */
+[data-theme="light"] nav {
+  background:#FFFFFF;
+}
+[data-theme="light"] .nav-inner img {
+  filter: none;
+}
+
+/* Tombol utama: teks putih di atas gradient biru */
+[data-theme="light"] .btn-primary {
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(47,95,224,.45);
+}
+[data-theme="light"] .btn-primary:hover {
+  box-shadow: 0 12px 28px -8px rgba(47,95,224,.6);
+}
+
+/* Badge status: warna emas, senada aksen baru */
+[data-theme="light"] .status-ok {
+  background: rgba(185,133,46,.14);
+}
+
+/* ===== Section .bg-dark (Keunggulan) jadi TERANG juga — cuma footer yang gelap ===== */
+[data-theme="light"] .bg-dark {
+  background: var(--bg-alt);
+}
+[data-theme="light"] .bg-dark::before {
+  background: radial-gradient(circle, rgba(47,95,224,.08), transparent 70%);
+}
+[data-theme="light"] .bg-dark h1,
+[data-theme="light"] .bg-dark h2,
+[data-theme="light"] .bg-dark h3 {
+  color: var(--ink);
+}
+[data-theme="light"] .bg-dark .section-desc {
+  color: var(--ink-soft);
+}
+[data-theme="light"] .bg-dark .card {
+  background: var(--surface-solid);
+  border-color: var(--border);
+}
+[data-theme="light"] .bg-dark .card h3 {
+  color: var(--ink);
+}
+[data-theme="light"] .bg-dark .card p,
+[data-theme="light"] .bg-dark ul {
+  color: var(--ink-soft);
+}
+[data-theme="light"] .bg-dark .kicker {
+  color: var(--accent-2);
+}
+
+/* Footer: TETAP navy gelap (satu-satunya yang gelap), teks wajib terang */
+[data-theme="light"] footer {
+  color: #C7D3F0;
+}
+[data-theme="light"] footer p,
+[data-theme="light"] footer li {
+  color: #B9C6EA;
+}
+[data-theme="light"] footer h4 {
+  color: #F0C674 ;
+}
+[data-theme="light"] footer a:hover {
+  color: #F0C674;
+}
+[data-theme="light"] .bottom-line {
+  color: #8FA0C9;
+}
+
+/* ===== TOMBOL TOGGLE (switch, 1 tombol — ON = dark, OFF = light) ===== */
+.theme-switch {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-switch-track {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.theme-switch[data-state="on"] .theme-switch-track {
+  background: var(--bg-deep);
+  border-color: rgba(124,156,255,.4);
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: transform .25s ease;
+}
+
+.theme-switch[data-state="on"] .theme-switch-thumb {
+  transform: translateX(26px);
+}
+
+.theme-switch:hover .theme-switch-track {
+  border-color: var(--accent);
+}
+
+/* ===== SHINE SWEEP — Product cards ===== */
+#produk .card {
+  position: relative;
+  overflow: hidden;
+}
+
+#produk .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(124,156,255,.35) 35%,
+    rgba(169,139,255,.45) 50%,
+    rgba(227,179,97,.35) 65%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: card-shine 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes card-shine {
+  0%   { left: -150%; }
+  55%  { left: 150%; }
+  100% { left: 150%; }
+}
+
+
+/* ===== SHINE SWEEP — Product cards ===== */
+#produk .card {
+  position: relative;
+  overflow: hidden;
+}
+
+#produk .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(124,156,255,.55) 30%,
+    rgba(255,255,255,.65) 48%,
+    rgba(227,179,97,.55) 65%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: card-shine 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes card-shine {
+  0%   { left: -150%; }
+  55%  { left: 150%; }
+  100% { left: 150%; }
+}

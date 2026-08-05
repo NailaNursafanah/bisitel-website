@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import ThemeToggle from './ThemeToggle';
 
 type UserInfo = { id: number; name: string; email: string } | null;
 
@@ -26,13 +27,14 @@ export default function Navbar() {
           <a href="/#tentang">About Us</a>
           <a href="/#produk">Product</a>
           <a href="/#arsitektur">Technology</a>
-          <a href="/#keunggulan">Keunggulan</a>
+          <a href="/#keunggulan">Advantages</a>
           <a href="/#klien">Client</a>
           <Link href="/project-request">Project</Link>
           {!loading && user && <Link href="/dashboard">Dashboard</Link>}
         </div>
 
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          <ThemeToggle />
           <a href="/#kontak" className="btn btn-outline">Contact</a>
           {!loading && !user && (
             <Link href="/login" className="btn btn-outline">Login</Link>

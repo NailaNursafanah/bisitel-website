@@ -377,7 +377,7 @@ export default function Home() {
               <li><a href="#tentang">About Us</a></li>
               <li style={{ marginTop: 6 }}><a href="#produk">Product</a></li>
               <li style={{ marginTop: 6 }}><a href="#arsitektur">Technology</a></li>
-              <li style={{ marginTop: 6 }}><a href="#keunggulan">Keunggulan</a></li>
+              <li style={{ marginTop: 6 }}><a href="#keunggulan">Advantages</a></li>
               <li style={{ marginTop: 6 }}><a href="#klien">Client</a></li>
             </ul>
           </div>
