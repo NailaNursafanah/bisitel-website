@@ -4,8 +4,16 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  FileText, Clock, CalendarCheck, CheckCircle2, LogOut,
-  LayoutGrid, PlusCircle, Trash2, CalendarDays,
+  FileText,
+  Clock,
+  CalendarCheck,
+  CheckCircle2,
+  LogOut,
+  LayoutGrid,
+  PlusCircle,
+  Trash2,
+  CalendarDays,
+  Home,
 } from 'lucide-react';
 import './dashboard.css';
 
@@ -129,6 +137,11 @@ export default function DashboardUser() {
           <button onClick={handleLogout} className="udb-nav-item udb-nav-logout">
             <LogOut size={18} /> Logout
           </button>
+          {/* Kembali ke Beranda */}
+          <Link href="/" className="udb-nav-item udb-nav-home">
+           <Home size={18} />
+           <span>Home</span>
+        </Link>
         </nav>
       </aside>
 

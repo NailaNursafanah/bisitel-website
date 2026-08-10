@@ -77,7 +77,7 @@
   object-fit: contain;
 }
 
-.udb-nav { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+.udb-nav { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px;   flex: 1; }
 
 .udb-nav-item {
   display: flex; align-items: center; gap: 12px;
@@ -104,6 +104,26 @@
 .udb-nav-logout svg { color: #fca5a5; }
 .udb-nav-logout:hover { color: #fecaca; }
 .udb-nav-logout:hover svg { color: #fecaca; }
+
+.udb-nav-home {
+  margin-top: auto;
+  color: #b7c4dd;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  padding-top: 18px;
+}
+
+.udb-nav-home svg {
+  color: #8ba0c4;
+}
+
+.udb-nav-home:hover {
+  color: #ffffff;
+}
+
+.udb-nav-home:hover svg {
+  color: #93c5fd;
+}
 
 /* Content */
 .udb-content { flex: 1; padding: 32px 40px; max-width: 1180px; }
