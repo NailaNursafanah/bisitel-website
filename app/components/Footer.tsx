@@ -36,7 +36,7 @@ export default function Footer() {
         <div>
           <h4>Tautan Cepat</h4>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            <li><Link href="/about">About Us</Link></li>
+            <li><Link href="/#tentang">About Us</Link></li>
             <li style={{ marginTop: 6 }}><Link href="/#produk">Product</Link></li>
             <li style={{ marginTop: 6 }}><Link href="/#arsitektur">Technology</Link></li>
             <li style={{ marginTop: 6 }}><Link href="/#keunggulan">Advantages</Link></li>

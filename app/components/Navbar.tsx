@@ -40,13 +40,9 @@ export default function Navbar() {
       <div className="nav-inner">
 
         {/* LOGO */}
-        <Link href="/" className="nav-brand">
-          <img
-            src="/images/imageremov.png"
-            alt="BISITEL"
-          />
-        </Link>
-
+        <a href="/" className="nav-brand">
+        <img src="/images/imageremov.png" alt="BISITEL"/>
+        </a>
         {/* MENU */}
         <div className="nav-links">
           {LINKS.map((link) => (
