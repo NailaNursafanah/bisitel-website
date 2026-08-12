@@ -20,10 +20,10 @@ export default function Footer() {
               Graha Biruni Pondok Hijau Permai Jl. Kenanga Utara 1 Blok G2/22 - Bekasi Timur
             </li>
             <li style={{ marginTop: 14 }}>
-              Telp. <a href="tel:081212761988">0812-1276-1988</a>
+             <a href="tel:081212761988">+62 812-1276-1988</a>
             </li>
             <li style={{ marginTop: 6 }}>
-              Email: <a href="mailto:support@bisitel.com">support@bisitel.com</a>
+             <a href="mailto:support@bisitel.com">support@bisitel.com</a>
             </li>
             <li style={{ marginTop: 6 }}>
               <a href="https://www.bisitel.com" target="_blank" rel="noopener noreferrer">
@@ -39,8 +39,8 @@ export default function Footer() {
             <li><Link href="/about">About Us</Link></li>
             <li style={{ marginTop: 6 }}><Link href="/#produk">Product</Link></li>
             <li style={{ marginTop: 6 }}><Link href="/#arsitektur">Technology</Link></li>
-            <li style={{ marginTop: 6 }}><Link href="/#keunggulan">Keunggulan</Link></li>
-            <li style={{ marginTop: 6 }}><Link href="/#klien">Client</Link></li>
+            <li style={{ marginTop: 6 }}><Link href="/#keunggulan">Advantages</Link></li>
+            <li style={{ marginTop: 6 }}><Link href="/#kontak">Contact</Link></li>
           </ul>
         </div>
       </div>
