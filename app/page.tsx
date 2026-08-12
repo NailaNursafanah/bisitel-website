@@ -297,7 +297,7 @@ const misiItems = [
 
 const aboutStats = [
   { icon: 'bank', num: '2015', label: 'Tahun Berdiri', desc: 'Pengalaman lebih dari 9 tahun di industri perbankan' },
-  { icon: 'users', num: '100+', label: 'Mitra Terpercaya', desc: 'BPR, Koperasi, dan Lembaga Keuangan Mikro' },
+  { icon: 'users', num: '60+', label: 'Mitra Terpercaya', desc: 'BPR, Koperasi, dan Lembaga Keuangan Mikro' },
   { icon: 'box', num: '1M+', label: 'Transaksi per Hari', desc: 'Dipercaya untuk memproses jutaan transaksi setiap hari' },
   { icon: 'shieldCheck', num: '100%', label: 'Komitmen Kami', desc: 'Integritas, keamanan, dan kualitas adalah prioritas utama' },
 ] as const;
