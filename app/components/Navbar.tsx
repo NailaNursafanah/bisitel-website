@@ -12,6 +12,7 @@ type UserInfo = {
 const LINKS = [
   { href: '/#tentang', label: 'About Us' },
   { href: '/#produk', label: 'Product' },
+  { href: '/#klien', label: 'Client' },
   { href: '/#arsitektur', label: 'Technology' },
   { href: '/#keunggulan', label: 'Advantages' },
   { href: '/#kontak', label: 'Contact' },

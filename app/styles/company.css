@@ -339,6 +339,110 @@ nav {
 .about-list li { position: relative; padding-left: 22px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; }
 .about-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
 
+/* ===== ABOUT — versi baru (icon Visi/Misi, CTA, foto gedung, stats bar) ===== */
+.about-title-accent { color: var(--accent); }
+.about-underline {
+  display: block;
+  width: 46px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin: 16px 0 26px;
+}
+
+/* Panel paragraf dengan background foto gedung — ganti path di style backgroundImage pada page.tsx */
+.about-bg-panel {
+  position: relative;
+  margin-top: 18px;
+  border-radius: 10px;
+  padding: 30px 32px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bg-deep);
+  overflow: hidden;
+}
+.about-bg-panel p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: 54ch;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+
+/* Header ikon di kartu Visi/Misi (menggantikan label teks polos) */
+.about-card-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.about-card-icon-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.about-card-icon-circle-dark {
+  background: rgba(255,255,255,.08);
+}
+
+/* Kartu Misi gelap */
+.about-card-dark {
+  background: var(--bg-deep);
+  border-color: rgba(255,255,255,.1);
+}
+.about-card-dark .about-card-icon { color: var(--gold); }
+
+/* Daftar Misi dengan ikon bulat */
+.about-misi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.about-misi-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: #A9B4CC;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.about-misi-icon {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.08);
+  color: var(--gold);
+}
+
+/* Bar statistik di bawah section About */
+.about-stats-bar {
+  margin-top: 56px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 700px) { .about-stats-bar { grid-template-columns: repeat(4, 1fr); } }
+
+.about-stat-item { display: flex; align-items: flex-start; gap: 14px; }
+.about-stat-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt);
+  color: var(--gold);
+}
+.about-stat-num { font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 600; color: var(--accent); line-height: 1; }
+.about-stat-label { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+.about-stat-desc { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+
 /* ================= PRODUK (ledger rows) ================= */
 .grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
 .grid-2 { grid-template-columns: 1fr; }
@@ -461,7 +565,6 @@ nav {
   .tech-timeline { grid-template-columns: 1fr; }
 }
 
-/* ===== Keunggulan: kartu ditumpuk + ilustrasi kartu kredit ===== */
 /* ===== Keunggulan: list bernomor + ilustrasi kartu kredit ===== */
 .keunggulan-layout {
   display: grid;
@@ -809,22 +912,34 @@ nav {
   box-shadow: 0 20px 40px -24px rgba(11,23,48,.25);
 }
 
+.spec-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.spec-card-icon-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt);
+  color: var(--gold);
+  flex-shrink: 0;
+}
 .spec-card-index {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--gold);
   font-weight: 600;
-  display: block;
-  margin-bottom: 14px;
+  color: var(--gold);
 }
-
-.spec-card-icon {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--gradient);
-  color: #fff;
-  margin-bottom: 16px;
+.spec-card-index-rule {
+  width: 16px; height: 1px;
+  background: var(--gold);
+  opacity: .5;
+  display: inline-block;
 }
 
 .spec-card h3 { font-size: 16px; margin-bottom: 8px; }
@@ -842,6 +957,85 @@ nav {
 }
 .spec-nav:hover { border-color: var(--gold); color: var(--gold); }
 
+/* ===== Produk — header + ilustrasi ===== */
+.produk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.produk-head-text { flex: 1 1 420px; max-width: 560px; }
+.produk-title-accent { color: var(--accent); }
+
+.produk-head-art {
+  position: relative;
+  flex: 0 0 auto;
+  width: 220px;
+  height: 220px;
+  display: none;
+}
+@media (min-width: 860px) { .produk-head-art { display: block; } }
+
+.produk-art-ring {
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 50%;
+}
+.produk-art-core {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  border-radius: 22px;
+  background: var(--gradient);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 24px 50px -20px rgba(11,23,48,.35);
+  animation: art-float 6s ease-in-out infinite;
+}
+.produk-art-badge {
+  position: absolute;
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  box-shadow: 0 16px 28px -16px rgba(0,0,0,.25);
+}
+.produk-art-badge-1 { top: 0; left: 6%; animation: art-float 4.5s ease-in-out infinite; }
+.produk-art-badge-2 { top: 8%; right: 0; animation: art-float 5s ease-in-out infinite .3s; }
+.produk-art-badge-3 { bottom: 4%; right: 8%; animation: art-float 4.8s ease-in-out infinite .6s; }
+.produk-art-badge-4 { bottom: 0; left: 0; animation: art-float 5.4s ease-in-out infinite .9s; }
+
+/* ===== Produk — strip fitur bawah ===== */
+.produk-features {
+  margin-top: 40px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 700px) { .produk-features { grid-template-columns: repeat(4, 1fr); } }
+
+.produk-feature { display: flex; align-items: flex-start; gap: 14px; }
+.produk-feature-icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  color: var(--gold);
+}
+.produk-feature h4 { font-family: 'Fraunces', serif; font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
+.produk-feature p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+
 /* ================= KLIEN — marquee auto-scroll ================= */
 .client-marquee {
   overflow: hidden;
@@ -849,13 +1043,28 @@ nav {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
+.client-strip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .client-track {
   display: flex;
   gap: 16px;
   width: max-content;
   animation: marquee 32s linear infinite;
 }
+.client-track-reverse {
+  animation-name: marquee-reverse;
+  animation-duration: 36s;
+}
 .client-marquee:hover .client-track { animation-play-state: paused; }
+
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
 .client-card {
   flex: 0 0 auto;
@@ -1079,19 +1288,97 @@ a:focus-visible, button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ================= CLIENT STRIP (antara Product & Technology) ================= */
-.client-strip {
-  padding: 36px 0;
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+/* ================= CLIENT / CUSTOMER ================= */
+.client-head {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  align-items: center;
 }
+@media (min-width: 860px) { .client-head { grid-template-columns: 1.05fr 1fr; } }
+
+.client-head-accent { color: var(--accent); }
+
+.client-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (min-width: 480px) and (max-width: 859px) { .client-stats-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.client-stat-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 18px;
+}
+.client-stat-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt);
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.client-stat-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.client-stat-label { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.client-stat-desc { font-size: 11.5px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+
+.client-marquee-panel {
+  margin-top: 48px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 40px 32px 32px;
+  box-shadow: 0 20px 50px -30px rgba(11,23,48,.15);
+}
+
 .client-strip-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-dim);
-  margin: 0 0 24px;
+  margin: 0 0 28px;
 }
+.client-strip-label::before,
+.client-strip-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.client-cta-bar {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.client-cta-bar-text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 48ch;
+}
+.client-cta-bar-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  color: var(--gold);
+}
+.client-cta-bar-text p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.client-cta-bar-text p strong { color: var(--ink); }

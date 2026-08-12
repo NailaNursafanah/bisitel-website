@@ -5,19 +5,6 @@ import Link from 'next/link';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
-const produk = [
-  ['eMBare', 'Platform core banking end-to-end untuk BPR/S, koperasi simpan pinjam, dan lembaga keuangan mikro modular dan selalu update dengan regulasi terbaru'],
-  ['Payment Point', 'Solusi profit sharing untuk pembayaran & pembelian online: pulsa, listrik, tiket, asuransi, BPJS, hingga kredit motor'],
-  ['Payment Collection', 'Penagihan & setoran tabungan door-to-door secara real time via HP Android dengan cetak struk bluetooth'],
-  ['Mobile Banking', 'Transaksi keuangan langsung dari HP cek saldo, mutasi rekening, hingga pembayaran tagihan'],
-  ['Custom Software', 'Pengembangan software yang disesuaikan dengan kebutuhan dan kondisi spesifik klien'],
-  ['Internet Solution', 'Web design, portal, dan e-commerce sebagai media bisnis yang cepat, murah, dan mudah'],
-  ['LOS/FOS', 'Aplikasi analisa dan pengelolaan pinjaman agar proses pemberian kredit lebih tepat sasaran'],
-  ['SLIK OJK', 'Integrasi pelaporan Sistem Layanan Informasi Keuangan sesuai ketentuan OJK'],
-  ['Hardware Solution', 'Pengadaan perangkat hardware sesuai kebutuhan operasional klien'],
-  ['Instalasi Jaringan', 'Pengadaan dan pemasangan jaringan LAN/MAN/WAN sesuai kebutuhan klien'],
-];
-
 const arsitektur = [
   { label: 'Konsep', desc: '3-Tier Web Architecture', icon: 'layers' },
   { label: 'Operating System', desc: 'Server: Linux Debian / CentOS · Client: Linux, Windows', icon: 'server' },
@@ -158,6 +145,177 @@ const keunggulanIcons: Record<string, ReactElement> = {
   ),
 };
 
+/* ================= ABOUT — icons & data baru ================= */
+const aboutIcons: Record<string, ReactElement> = {
+  eye: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  ),
+  target: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    </svg>
+  ),
+  users: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3 20c1-3.4 3.2-5 6-5s5 1.6 6 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M16 4.8c1.4.4 2.4 1.6 2.4 3.2 0 1.6-1 2.8-2.4 3.2M18.5 15.3c2 .5 3.2 1.9 3.5 4.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  bulb: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 18h6M10 21h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M12 3a6.5 6.5 0 0 0-3.6 11.9c.6.4 1 1.1 1 1.9v.2h5.2v-.2c0-.8.4-1.5 1-1.9A6.5 6.5 0 0 0 12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  ),
+  bank: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 9.5 12 4l9 5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4.5 9.5v9.5M9 9.5v9.5M15 9.5v9.5M19.5 9.5v9.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M2.5 19h19" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  box: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.5 8 12 3.5 20.5 8 12 12.5 3.5 8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M3.5 8v8L12 20.5 20.5 16V8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M12 12.5V20.5" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  ),
+  shieldCheck: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 3l7 3v6c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  arrow: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  heart: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 20s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 11c-2.5 4.65-9.5 9-9.5 9Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  ),
+};
+
+/* ================= PRODUK — icons & data ================= */
+const produkIcons: Record<string, ReactElement> = {
+  bank: aboutIcons.bank,
+  mobile: keunggulanIcons.phone,
+  code: techIcons.code,
+  document: tksIcons.document,
+  shieldCheck: aboutIcons.shieldCheck,
+  cpu: techIcons.cpu,
+  device: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="7.5" y="6" width="9" height="6" rx="1" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="9" cy="16" r="1" fill="currentColor" />
+      <circle cx="12" cy="16" r="1" fill="currentColor" />
+      <circle cx="15" cy="16" r="1" fill="currentColor" />
+    </svg>
+  ),
+  card: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3 9.5h18" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M6 14.5h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  globe: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 12h17M12 3.5c2.6 2.3 4 5.3 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.3-4-8.5s1.4-6.2 4-8.5Z" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  ),
+  network: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="5" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="19" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M6.6 7.2 10.5 16.4M17.4 7.2 13.5 16.4M7 6h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+};
+
+const produkFeatureIcons: Record<string, ReactElement> = {
+  shield: keunggulanIcons.shield,
+  bolt: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 3 5 13.5h5.5L11 21l8-11.5h-5.5L13 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  ),
+  bars: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="13" width="4" height="7" rx="1" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="10" y="8" width="4" height="12" rx="1" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="16" y="4" width="4" height="16" rx="1" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  ),
+  headset: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="3" y="13" width="4" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="17" y="13" width="4" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M20 19v1a3 3 0 0 1-3 3h-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+};
+
+const produk = [
+  ['eMBare', 'Platform core banking end-to-end untuk BPR/S, koperasi simpan pinjam, dan lembaga keuangan mikro modular dan selalu update dengan regulasi terbaru', 'bank'],
+  ['Payment Point', 'Solusi profit sharing untuk pembayaran & pembelian online: pulsa, listrik, tiket, asuransi, BPJS, hingga kredit motor', 'device'],
+  ['Payment Collection', 'Penagihan & setoran tabungan door-to-door secara real time via HP Android dengan cetak struk bluetooth', 'card'],
+  ['Mobile Banking', 'Transaksi keuangan langsung dari HP cek saldo, mutasi rekening, hingga pembayaran tagihan', 'mobile'],
+  ['Custom Software', 'Pengembangan software yang disesuaikan dengan kebutuhan dan kondisi spesifik klien', 'code'],
+  ['Internet Solution', 'Web design, portal, dan e-commerce sebagai media bisnis yang cepat, murah, dan mudah', 'globe'],
+  ['LOS/FOS', 'Aplikasi analisa dan pengelolaan pinjaman agar proses pemberian kredit lebih tepat sasaran', 'document'],
+  ['SLIK OJK', 'Integrasi pelaporan Sistem Layanan Informasi Keuangan sesuai ketentuan OJK', 'shieldCheck'],
+  ['Hardware Solution', 'Pengadaan perangkat hardware sesuai kebutuhan operasional klien', 'cpu'],
+  ['Instalasi Jaringan', 'Pengadaan dan pemasangan jaringan LAN/MAN/WAN sesuai kebutuhan klien', 'network'],
+];
+
+const produkFeatures = [
+  { icon: 'shield', title: 'Aman & Terpercaya', desc: 'Sistem berlapis dengan standar keamanan perbankan.' },
+  { icon: 'bolt', title: 'Terintegrasi', desc: 'Seluruh modul saling terhubung secara real-time.' },
+  { icon: 'bars', title: 'Fleksibel & Skalabel', desc: 'Dapat disesuaikan dengan kebutuhan dan pertumbuhan bisnis Anda.' },
+  { icon: 'headset', title: 'Support 24/7', desc: 'Tim profesional siap membantu kapan saja Anda butuh.' },
+] as const;
+
+const misiItems = [
+  { icon: 'users', text: 'Berorientasi kemitraan dengan semangat dan budaya profesional' },
+  { icon: 'bulb', text: 'Inovasi berkesinambungan yang efektif dan efisien dalam penanganan solusi' },
+  { icon: 'target', text: 'Mengakomodasi potensi SDM dan mengembangkan peluang bisnis di bidang teknologi informasi' },
+] as const;
+
+const aboutStats = [
+  { icon: 'bank', num: '2015', label: 'Tahun Berdiri', desc: 'Pengalaman lebih dari 9 tahun di industri perbankan' },
+  { icon: 'users', num: '100+', label: 'Mitra Terpercaya', desc: 'BPR, Koperasi, dan Lembaga Keuangan Mikro' },
+  { icon: 'box', num: '1M+', label: 'Transaksi per Hari', desc: 'Dipercaya untuk memproses jutaan transaksi setiap hari' },
+  { icon: 'shieldCheck', num: '100%', label: 'Komitmen Kami', desc: 'Integritas, keamanan, dan kualitas adalah prioritas utama' },
+] as const;
+
+const clientStatIcons: Record<string, ReactElement> = {
+  bank: aboutIcons.bank,
+  shieldCheck: aboutIcons.shieldCheck,
+  users: aboutIcons.users,
+  trending: tksIcons.trending,
+};
+
+const clientStats = [
+  { icon: 'bank', num: '100+', label: 'Institusi', desc: 'Telah menggunakan BISITEL' },
+  { icon: 'shieldCheck', num: '6+', label: 'Tahun Pengalaman', desc: 'Melayani industri keuangan' },
+  { icon: 'users', num: '60+', label: 'Pengguna Aktif', desc: 'Di seluruh platform kami' },
+  { icon: 'trending', num: '99.9%', label: 'Uptime System', desc: 'Andal & selalu tersedia' },
+] as const;
+
 const keunggulanList = [
   {
     num: '01',
@@ -210,6 +368,27 @@ const klien = [
 
 function inisial(nama: string) {
   return nama.replace(/^(BPR|Koperasi)\s+/i, '').slice(0, 2).toUpperCase();
+}
+
+function ClientLogo({ item }: { item: (typeof klien)[number] }) {
+  return (
+    <div className="client-card" title={item.nama}>
+      <img
+        src={`/images/klien/${item.logo}`}
+        alt={item.nama}
+        style={{ '--logo-scale': item.scale ?? 1 } as React.CSSProperties}
+        onError={(e) => {
+          const img = e.currentTarget;
+          img.replaceWith(
+            Object.assign(document.createElement('div'), {
+              textContent: inisial(item.nama),
+              className: 'fallback',
+            })
+          );
+        }}
+      />
+    </div>
+  );
 }
 
 export default function Home() {
@@ -272,13 +451,15 @@ export default function Home() {
       {/* ================= ABOUT US ================= */}
       <section id="tentang" className="fade">
         <div className="wrap">
-
           <div className="about-layout">
 
             {/* KIRI */}
             <div className="about-intro">
               <div className="kicker">Tentang Kami</div>
-              <h2 className="section-title">BISITEL</h2>
+              <h2 className="section-title about-title">
+                Tentang <span className="about-title-accent">BISITEL</span>
+              </h2>
+              <span className="about-underline" aria-hidden="true" />
 
               <p className="about-lede">
                 <strong>BISITEL</strong> adalah platform core banking end-to-end
@@ -289,21 +470,34 @@ export default function Home() {
                 teknologi perbankan.
               </p>
 
-              <p>
-                Kami membantu BPR, koperasi simpan pinjam, dan lembaga keuangan
-                mikro mendigitalisasi seluruh proses transaksi finansial — mulai
-                dari operasional teller harian hingga pelaporan kepatuhan ke OJK —
-                dengan profesionalisme, integritas, dan prinsip kemitraan sebagai
-                landasan utama setiap layanan yang kami berikan.
-              </p>
+              {/* Ganti url(...) dengan path foto gedung kamu.
+                  Tips: pakai foto orientasi landscape/lebar (bukan foto gedung yang tinggi/portrait),
+                  supaya tidak ter-crop terlalu zoom saat mengisi panel ini. */}
+              <div
+                className="about-bg-panel"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(100deg, rgba(11,23,48,.90) 0%, rgba(11,23,48,.68) 55%, rgba(11,23,48,.40) 100%), url('/images/about/gedung.jpg')",
+                }}
+              >
+                <p>
+                  Kami membantu BPR, koperasi simpan pinjam, dan lembaga keuangan
+                  mikro mendigitalisasi seluruh proses transaksi finansial — mulai
+                  dari operasional teller harian hingga pelaporan kepatuhan ke OJK —
+                  dengan profesionalisme, integritas, dan prinsip kemitraan sebagai
+                  landasan utama setiap layanan yang kami berikan.
+                </p>
+              </div>
             </div>
 
             {/* KANAN */}
             <div className="about-card-stack">
 
               <div className="about-card">
-                <div className="about-card-icon">Visi</div>
-
+                <div className="about-card-icon-row">
+                  <span className="about-card-icon-circle">{aboutIcons.eye}</span>
+                  <span className="about-card-icon">Visi</span>
+                </div>
                 <p>
                   Menjadi perusahaan penyedia jasa IT yang terdepan dan terpercaya
                   dalam pengembangan teknologi informasi, dengan selalu memberikan
@@ -311,27 +505,36 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="about-card">
-                <div className="about-card-icon">Misi</div>
-
-                <ul className="about-list">
-                  <li>
-                    Berorientasi kemitraan dengan semangat dan budaya profesional
-                  </li>
-
-                  <li>
-                    Inovasi berkesinambungan yang efektif dan efisien dalam
-                    penanganan solusi
-                  </li>
-
-                  <li>
-                    Mengakomodasi potensi SDM dan mengembangkan peluang bisnis di
-                    bidang teknologi informasi
-                  </li>
+              <div className="about-card about-card-dark">
+                <div className="about-card-icon-row">
+                  <span className="about-card-icon-circle about-card-icon-circle-dark">{aboutIcons.target}</span>
+                  <span className="about-card-icon">Misi</span>
+                </div>
+                <ul className="about-misi-list">
+                  {misiItems.map((item) => (
+                    <li key={item.text}>
+                      <span className="about-misi-icon">{aboutIcons[item.icon]}</span>
+                      {item.text}
+                    </li>
+                  ))}
                 </ul>
               </div>
 
             </div>
+          </div>
+
+          {/* STATS BAR */}
+          <div className="about-stats-bar fade">
+            {aboutStats.map((s) => (
+              <div className="about-stat-item" key={s.label}>
+                <span className="about-stat-icon">{aboutIcons[s.icon]}</span>
+                <div>
+                  <div className="about-stat-num">{s.num}</div>
+                  <div className="about-stat-label">{s.label}</div>
+                  <div className="about-stat-desc">{s.desc}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -339,10 +542,23 @@ export default function Home() {
       {/* ================= PRODUK ================= */}
       <section id="produk">
         <div className="wrap">
-          <div className="section-head fade">
-            <div className="kicker">Layanan Kami</div>
-            <h2 className="section-title">Product</h2>
-            <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi.</p>
+          <div className="section-head produk-head fade">
+            <div className="produk-head-text">
+              <div className="kicker">Layanan Kami</div>
+              <h2 className="section-title">
+                Produk <span className="produk-title-accent">Unggulan</span>
+              </h2>
+              <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi secara end-to-end.</p>
+            </div>
+
+            <div className="produk-head-art" aria-hidden="true">
+              <span className="produk-art-ring" />
+              <span className="produk-art-core">{aboutIcons.box}</span>
+              <span className="produk-art-badge produk-art-badge-1">{aboutIcons.bank}</span>
+              <span className="produk-art-badge produk-art-badge-2">{keunggulanIcons.phone}</span>
+              <span className="produk-art-badge produk-art-badge-3">{produkIcons.card}</span>
+              <span className="produk-art-badge produk-art-badge-4">{tksIcons.trending}</span>
+            </div>
           </div>
 
           <div className="spec-carousel fade">
@@ -360,7 +576,13 @@ export default function Home() {
             <div className="spec-track" ref={produkTrackRef}>
               {produk.map((item, i) => (
                 <div className="spec-card" key={item[0]}>
-                  <span className="spec-card-index">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="spec-card-top">
+                    <span className="spec-card-icon-circle">{produkIcons[item[2]]}</span>
+                    <span className="spec-card-index">
+                      {String(i + 1).padStart(2, '0')}
+                      <span className="spec-card-index-rule" />
+                    </span>
+                  </div>
                   <h3>{item[0]}</h3>
                   <p>{item[1]}</p>
                 </div>
@@ -378,35 +600,85 @@ export default function Home() {
               </svg>
             </button>
           </div>
-        </div>
-      </section>
 
-      {/* ================= CLIENT STRIP (antara Product & Technology) ================= */}
-      <div className="client-strip">
-        <p className="client-strip-label">Dipercaya Oleh</p>
-        <div className="client-marquee">
-          <div className="client-track">
-            {[...klien, ...klien].map((item, i) => (
-              <div className="client-card" key={`${item.nama}-${i}`} title={item.nama}>
-                <img
-                  src={`/images/klien/${item.logo}`}
-                  alt={item.nama}
-                  style={{ '--logo-scale': item.scale ?? 1 } as React.CSSProperties}
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    img.replaceWith(
-                      Object.assign(document.createElement('div'), {
-                        textContent: inisial(item.nama),
-                        className: 'fallback',
-                      })
-                    );
-                  }}
-                />
+          <div className="produk-features fade">
+            {produkFeatures.map((f) => (
+              <div className="produk-feature" key={f.title}>
+                <div className="produk-feature-icon">{produkFeatureIcons[f.icon]}</div>
+                <div>
+                  <h4>{f.title}</h4>
+                  <p>{f.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* ================= CLIENT / CUSTOMER ================= */}
+      <section id="klien" className="bg-alt">
+        <div className="wrap">
+          <div className="client-head fade">
+            <div className="client-head-text">
+              <div className="kicker">Customer Kami</div>
+              <h2 className="section-title">
+                Dipercaya oleh Berbagai <span className="client-head-accent">Institusi</span>
+              </h2>
+              <p className="section-desc">
+                BISITEL telah menjadi mitra terpercaya bagi berbagai bank, koperasi,
+                dan lembaga keuangan di seluruh Indonesia dalam mendukung
+                transformasi digital dan operasional mereka.
+              </p>
+            </div>
+
+            <div className="client-stats-grid">
+              {clientStats.map((s) => (
+                <div className="client-stat-card" key={s.label}>
+                  <span className="client-stat-icon">{clientStatIcons[s.icon]}</span>
+                  <div className="client-stat-num">{s.num}</div>
+                  <div className="client-stat-label">{s.label}</div>
+                  <div className="client-stat-desc">{s.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="client-marquee-panel fade">
+            <p className="client-strip-label">Beberapa institusi yang telah mempercayai BISITEL</p>
+
+            <div className="client-strip-rows">
+              <div className="client-marquee">
+                <div className="client-track">
+                  {[...klien, ...klien].map((item, i) => (
+                    <ClientLogo item={item} key={`row1-${item.nama}-${i}`} />
+                  ))}
+                </div>
+              </div>
+
+              <div className="client-marquee">
+                <div className="client-track client-track-reverse">
+                  {[...klien, ...klien].map((item, i) => (
+                    <ClientLogo item={item} key={`row2-${item.nama}-${i}`} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="client-cta-bar">
+              <div className="client-cta-bar-text">
+                <span className="client-cta-bar-icon">{aboutIcons.heart}</span>
+                <p>
+                  Bergabunglah dengan institusi lainnya yang telah merasakan{' '}
+                  <strong>manfaat solusi BISITEL.</strong>
+                </p>
+              </div>
+              <a href="/#kontak" className="btn btn-primary">
+                Hubungi Kami {aboutIcons.arrow}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ================= TECHNOLOGY ================= */}
       <section id="arsitektur" className="bg-alt">
@@ -435,86 +707,85 @@ export default function Home() {
       </section>
 
       {/* ================= KEUNGGULAN ================= */}
-      {/* ================= KEUNGGULAN ================= */}
-<section id="keunggulan" className="bg-alt">
-  <div className="wrap">
-    <div className="section-head fade">
-      <div className="kicker">Fitur Unggulan</div>
-      <h2 className="section-title">Mobile Banking &amp; Collection</h2>
-      <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
-    </div>
+      <section id="keunggulan" className="bg-alt">
+        <div className="wrap">
+          <div className="section-head fade">
+            <div className="kicker">Fitur Unggulan</div>
+            <h2 className="section-title">Mobile Banking &amp; Collection</h2>
+            <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
+          </div>
 
-    <div className="keunggulan-layout fade">
-      <div className="keunggulan-list">
-        {keunggulanList.map((group) => (
-          <div className="keunggulan-group" key={group.num}>
-            <div className="keunggulan-group-icon">{keunggulanIcons[group.icon]}</div>
-            <div className="keunggulan-group-body">
-              <div className="keunggulan-group-head">
-                <span className="keunggulan-group-num">{group.num}</span>
-                <h3>{group.title}</h3>
+          <div className="keunggulan-layout fade">
+            <div className="keunggulan-list">
+              {keunggulanList.map((group) => (
+                <div className="keunggulan-group" key={group.num}>
+                  <div className="keunggulan-group-icon">{keunggulanIcons[group.icon]}</div>
+                  <div className="keunggulan-group-body">
+                    <div className="keunggulan-group-head">
+                      <span className="keunggulan-group-num">{group.num}</span>
+                      <h3>{group.title}</h3>
+                    </div>
+                    <ul className="keunggulan-check-list">
+                      {group.items.map((item) => (
+                        <li key={item}>
+                          <span className="keunggulan-check-icon">{keunggulanIcons.check}</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="keunggulan-art" aria-hidden="true">
+              <div className="art-glow" />
+              <div className="lux-card">
+                <div className="lux-card-pattern" />
+                <div className="lux-card-top">
+                  <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="0.5" width="31" height="23" rx="4.5" fill="url(#chipGrad)" stroke="rgba(255,255,255,.3)" />
+                    <line x1="10.5" y1="0.5" x2="10.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
+                    <line x1="21.5" y1="0.5" x2="21.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
+                    <line x1="0.5" y1="12" x2="31.5" y2="12" stroke="rgba(11,23,48,.3)" />
+                    <defs>
+                      <linearGradient id="chipGrad" x1="0" y1="0" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#F0D9A6" />
+                        <stop offset="1" stopColor="#B8863E" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span className="lux-card-brand">BISITEL</span>
+                </div>
+                <div className="lux-card-number">•••• •••• •••• ••••</div>
+                <div className="lux-card-bottom">
+                  <div>
+                    <span className="lux-card-label">Cardholder</span>
+                    <span className="lux-card-value">PT Biruni Kreasi Teknologi</span>
+                  </div>
+                  <div>
+                    <span className="lux-card-label">Valid</span>
+                    <span className="lux-card-value">08/29</span>
+                  </div>
+                </div>
               </div>
-              <ul className="keunggulan-check-list">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <span className="keunggulan-check-icon">{keunggulanIcons.check}</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
 
-      <div className="keunggulan-art" aria-hidden="true">
-        <div className="art-glow" />
-        <div className="lux-card">
-          <div className="lux-card-pattern" />
-          <div className="lux-card-top">
-            <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0.5" y="0.5" width="31" height="23" rx="4.5" fill="url(#chipGrad)" stroke="rgba(255,255,255,.3)" />
-              <line x1="10.5" y1="0.5" x2="10.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
-              <line x1="21.5" y1="0.5" x2="21.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
-              <line x1="0.5" y1="12" x2="31.5" y2="12" stroke="rgba(11,23,48,.3)" />
-              <defs>
-                <linearGradient id="chipGrad" x1="0" y1="0" x2="32" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#F0D9A6" />
-                  <stop offset="1" stopColor="#B8863E" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <span className="lux-card-brand">BISITEL</span>
+              <div className="art-badge badge-shield">{keunggulanIcons.shield}</div>
+              <div className="art-badge badge-person">{keunggulanIcons.person}</div>
+            </div>
           </div>
-          <div className="lux-card-number">•••• •••• •••• ••••</div>
-          <div className="lux-card-bottom">
-            <div>
-              <span className="lux-card-label">Cardholder</span>
-              <span className="lux-card-value">PT Biruni Kreasi Teknologi</span>
-            </div>
-            <div>
-              <span className="lux-card-label">Valid</span>
-              <span className="lux-card-value">08/29</span>
-            </div>
+
+          <div className="keunggulan-features fade">
+            {keunggulanFeatures.map((f) => (
+              <div className="keunggulan-feature" key={f.title}>
+                <div className="keunggulan-feature-icon">{keunggulanIcons[f.icon]}</div>
+                <h4>{f.title}</h4>
+                <p>{f.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="art-badge badge-shield">{keunggulanIcons.shield}</div>
-        <div className="art-badge badge-person">{keunggulanIcons.person}</div>
-      </div>
-    </div>
-
-    <div className="keunggulan-features fade">
-      {keunggulanFeatures.map((f) => (
-        <div className="keunggulan-feature" key={f.title}>
-          <div className="keunggulan-feature-icon">{keunggulanIcons[f.icon]}</div>
-          <h4>{f.title}</h4>
-          <p>{f.desc}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* ================= TKS ================= */}
       <section id="tks" className="bg-alt">
