@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import ThemeToggle from './ThemeToggle';
 
 type UserInfo = {
   id: number;
@@ -37,15 +36,18 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="navbar">
+    <nav>
       <div className="nav-inner">
 
-        {/* ================= LOGO ================= */}
-        <Link href="/" className="nav-logo">
-          <img src="/images/imageremov.png" alt="BISITEL" />
+        {/* LOGO */}
+        <Link href="/" className="nav-brand">
+          <img
+            src="/images/imageremov.png"
+            alt="BISITEL"
+          />
         </Link>
 
-        {/* ================= MENU ================= */}
+        {/* MENU */}
         <div className="nav-links">
           {LINKS.map((link) => (
             <a key={link.href} href={link.href}>
@@ -53,34 +55,40 @@ export default function Navbar() {
             </a>
           ))}
 
-          {/* DASHBOARD HANYA MUNCUL JIKA SUDAH LOGIN */}
+          {/* DASHBOARD */}
           {!loading && user && (
-            <Link href="/dashboard" className="nav-dashboard">
+            <Link
+              href="/dashboard"
+              className="nav-dashboard"
+            >
               Dashboard
             </Link>
           )}
         </div>
 
-        {/* ================= ACTIONS ================= */}
+        {/* ACTIONS */}
         <div className="nav-actions">
 
-          {/* THEME */}
-          <ThemeToggle />
-
-          {/* SUDAH LOGIN */}
+          {/* USER SUDAH LOGIN */}
           {!loading && user && (
-            <Link href="/dashboard" className="nav-user">
+            <Link
+              href="/dashboard"
+              className="nav-user"
+            >
               <span className="nav-user-dot" />
-              {user.name}
+              <span>{user.name}</span>
             </Link>
           )}
 
-          {/* BELUM LOGIN */}
+          {/* USER BELUM LOGIN */}
           {!loading && !user && (
-            <Link href="/login" className="btn btn-login btn-sm">
+            <Link
+              href="/login"
+              className="btn btn-login btn-sm"
+            >
               <svg
-                width="14"
-                height="14"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -101,7 +109,7 @@ export default function Navbar() {
                 />
               </svg>
 
-              Login
+              <span>Login</span>
             </Link>
           )}
 
