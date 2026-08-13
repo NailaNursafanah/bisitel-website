@@ -462,7 +462,7 @@ export default function Home() {
             <h1>Infrastruktur digital untuk <em>lembaga keuangan mikro</em> Indonesia</h1>
             <div className="cta-row">
               <a href="#produk" className="btn btn-primary">Lihat Produk</a>
-              <Link href="/about" className="btn btn-outline">Pelajari Lebih Lanjut</Link>
+              <Link href="/#tentang" className="btn btn-outline">Pelajari Lebih Lanjut</Link>
             </div>
 
             <div className="hero-stats">
