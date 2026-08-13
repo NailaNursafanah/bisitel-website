@@ -6,11 +6,11 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
 const arsitektur = [
-  { label: 'Konsep', desc: '3-Tier Web Architecture', icon: 'layers' },
-  { label: 'Operating System', desc: 'Server: Linux Debian / CentOS · Client: Linux, Windows', icon: 'server' },
-  { label: 'Database', desc: 'MySQL 5', icon: 'database' },
-  { label: 'Development Tools', desc: 'Java Web, ZKoss Framework', icon: 'code' },
-  { label: 'Hardware', desc: 'Server HP Proliant DL120 G9 · Client Pentium Core2Duo, RAM 4GB · Jaringan LAN & Internet FO, VPN over Internet', icon: 'cpu' },
+  { label: 'Konsep', desc: '3-Tier Web Architecture', tag: 'Web Architecture', icon: 'layers' },
+  { label: 'Operating System', desc: 'Server: Linux Debian / CentOS · Client: Linux, Windows', tag: 'Linux, Windows', icon: 'server' },
+  { label: 'Database', desc: 'MySQL 5', tag: 'MySQL 5', icon: 'database' },
+  { label: 'Development Tools', desc: 'Java Web, ZKoss Framework', tag: 'Java, ZKoss', icon: 'code' },
+  { label: 'Hardware', desc: 'Server HP Proliant DL120 G9 · Client Pentium Core2Duo, RAM 4GB · Jaringan LAN & Internet FO, VPN over Internet', tag: 'Enterprise Grade', icon: 'cpu' },
 ] as const;
 
 const tks = [
@@ -205,6 +205,31 @@ const aboutIcons: Record<string, ReactElement> = {
   ),
 };
 
+/* ================= TECHNOLOGY — ikon fitur bawah ================= */
+const techFeatureIcons: Record<string, ReactElement> = {
+  shieldCheck: aboutIcons.shieldCheck,
+  rocket: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-8 5-10Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="12" cy="9.5" r="2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9 16l-3 3M15 16l3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  speed: keunggulanIcons.speed,
+  cloud: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.1 4 4 0 0 0 7 18Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  ),
+};
+
+const techFeatures = [
+  { icon: 'shieldCheck', title: 'Keamanan Terjamin', desc: 'Multi layer security, enkripsi data, dan kontrol akses ketat.' },
+  { icon: 'rocket', title: 'Skalabilitas Tinggi', desc: 'Infrastruktur modular yang mudah berkembang sesuai kebutuhan.' },
+  { icon: 'speed', title: 'Performa Optimal', desc: 'Infrastruktur modern untuk performa sistem terbaik.' },
+  { icon: 'cloud', title: 'High Availability', desc: 'Sistem andal, minim downtime, dan selalu tersedia.' },
+] as const;
+
 /* ================= PRODUK — icons & data ================= */
 const produkIcons: Record<string, ReactElement> = {
   bank: aboutIcons.bank,
@@ -241,6 +266,12 @@ const produkIcons: Record<string, ReactElement> = {
       <circle cx="19" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
       <circle cx="12" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
       <path d="M6.6 7.2 10.5 16.4M17.4 7.2 13.5 16.4M7 6h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  clock: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M12 7.5V12l3.2 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
 };
@@ -550,15 +581,6 @@ export default function Home() {
               </h2>
               <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi secara end-to-end.</p>
             </div>
-
-            <div className="produk-head-art" aria-hidden="true">
-              <span className="produk-art-ring" />
-              <span className="produk-art-core">{aboutIcons.box}</span>
-              <span className="produk-art-badge produk-art-badge-1">{aboutIcons.bank}</span>
-              <span className="produk-art-badge produk-art-badge-2">{keunggulanIcons.phone}</span>
-              <span className="produk-art-badge produk-art-badge-3">{produkIcons.card}</span>
-              <span className="produk-art-badge produk-art-badge-4">{tksIcons.trending}</span>
-            </div>
           </div>
 
           <div className="spec-carousel fade">
@@ -683,10 +705,12 @@ export default function Home() {
       {/* ================= TECHNOLOGY ================= */}
       <section id="arsitektur" className="bg-alt">
         <div className="wrap">
-          <div className="section-head fade">
-            <div className="kicker">Technology</div>
-            <h2 className="section-title">Arsitektur Sistem</h2>
-            <p className="section-desc">Dirancang dengan arsitektur modern dan skalabel untuk memastikan keandalan, keamanan, dan performa terbaik.</p>
+          <div className="section-head tech-head fade">
+            <div className="tech-head-text">
+              <div className="kicker">Technology</div>
+              <h2 className="section-title">Arsitektur Sistem</h2>
+              <p className="section-desc">Dirancang dengan arsitektur modern dan skalabel untuk memastikan keandalan, keamanan, dan performa terbaik.</p>
+            </div>
           </div>
 
           <div className="fade">
@@ -695,13 +719,28 @@ export default function Home() {
               {arsitektur.map((item, i) => (
                 <div className="tech-timeline-item" key={item.label}>
                   <span className="tech-timeline-num">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="tech-timeline-icon">{techIcons[item.icon]}</div>
-                  <h3>{item.label}</h3>
-                  <span className="tech-timeline-rule" aria-hidden="true" />
-                  <p>{item.desc}</p>
+                  <div className="tech-card">
+                    <div className="tech-timeline-icon">{techIcons[item.icon]}</div>
+                    <h3>{item.label}</h3>
+                    <span className="tech-timeline-rule" aria-hidden="true" />
+                    <p>{item.desc}</p>
+                    <span className="tech-tag">{item.tag}</span>
+                  </div>
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="produk-features fade">
+            {techFeatures.map((f) => (
+              <div className="produk-feature" key={f.title}>
+                <div className="produk-feature-icon">{techFeatureIcons[f.icon]}</div>
+                <div>
+                  <h4>{f.title}</h4>
+                  <p>{f.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

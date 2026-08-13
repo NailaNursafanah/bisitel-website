@@ -483,7 +483,17 @@ nav {
 .bg-deep .grid { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.1); }
 .bg-deep ul { margin: 16px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.85; }
 
-/* ===== Technology — horizontal timeline ===== */
+/* ===== Technology — header ===== */
+.tech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.tech-head-text { flex: 1 1 420px; max-width: 560px; }
+
+/* ===== Technology — horizontal timeline dengan card ===== */
 .tech-timeline {
   position: relative;
   display: grid;
@@ -526,6 +536,24 @@ nav {
   margin-bottom: 22px;
 }
 
+/* Kartu berbingkai yang membungkus konten tiap langkah arsitektur */
+.tech-card {
+  width: 100%;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .25s ease;
+}
+.tech-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -24px rgba(11,23,48,.22);
+  border-color: var(--gold);
+}
+
 .tech-timeline-icon {
   width: 56px;
   height: 56px;
@@ -555,6 +583,18 @@ nav {
   font-size: 13px;
   line-height: 1.65;
   margin: 0;
+}
+
+.tech-tag {
+  margin-top: 16px;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  padding: 6px 13px;
+  border-radius: 999px;
 }
 
 @media (max-width: 900px) {
@@ -957,7 +997,7 @@ nav {
 }
 .spec-nav:hover { border-color: var(--gold); color: var(--gold); }
 
-/* ===== Produk — header + ilustrasi ===== */
+/* ===== Produk — header ===== */
 .produk-head {
   display: flex;
   align-items: center;
@@ -968,49 +1008,7 @@ nav {
 .produk-head-text { flex: 1 1 420px; max-width: 560px; }
 .produk-title-accent { color: var(--accent); }
 
-.produk-head-art {
-  position: relative;
-  flex: 0 0 auto;
-  width: 220px;
-  height: 220px;
-  display: none;
-}
-@media (min-width: 860px) { .produk-head-art { display: block; } }
-
-.produk-art-ring {
-  position: absolute;
-  inset: 10px;
-  border: 1.5px dashed var(--border-strong);
-  border-radius: 50%;
-}
-.produk-art-core {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 120px; height: 120px;
-  border-radius: 22px;
-  background: var(--gradient);
-  display: flex; align-items: center; justify-content: center;
-  color: #fff;
-  box-shadow: 0 24px 50px -20px rgba(11,23,48,.35);
-  animation: art-float 6s ease-in-out infinite;
-}
-.produk-art-badge {
-  position: absolute;
-  width: 40px; height: 40px;
-  border-radius: 11px;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  color: var(--gold);
-  box-shadow: 0 16px 28px -16px rgba(0,0,0,.25);
-}
-.produk-art-badge-1 { top: 0; left: 6%; animation: art-float 4.5s ease-in-out infinite; }
-.produk-art-badge-2 { top: 8%; right: 0; animation: art-float 5s ease-in-out infinite .3s; }
-.produk-art-badge-3 { bottom: 4%; right: 8%; animation: art-float 4.8s ease-in-out infinite .6s; }
-.produk-art-badge-4 { bottom: 0; left: 0; animation: art-float 5.4s ease-in-out infinite .9s; }
-
-/* ===== Produk — strip fitur bawah ===== */
+/* ===== Produk — strip fitur bawah (dipakai ulang oleh section Technology) ===== */
 .produk-features {
   margin-top: 40px;
   background: var(--bg-alt);
@@ -1098,10 +1096,6 @@ nav {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
-.client-stats { display: flex; gap: 48px; margin-top: 36px; }
-.client-stat .num { font-family: var(--font-mono); font-size: 2.1rem; font-weight: 600; color: var(--ink); }
-.client-stat .label { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
 
 /* ================= CTA BANNER (full-bleed) ================= */
 .cta-banner-full {
