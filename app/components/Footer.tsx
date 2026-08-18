@@ -5,6 +5,48 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer id="kontak">
+      {/* ============ CTA: Siap memulai proyek digitalisasi ============ */}
+      <div className="wrap cta-banner cta-banner-with-visual">
+        <div className="cta-banner-text">
+          <span className="kicker">Let&apos;s Work Together</span>
+          <h2>
+            Siap memulai proyek <em>digitalisasi</em> bersama kami?
+          </h2>
+          <p>
+            Kami siap membantu mewujudkan kebutuhan sistem keuangan Anda menjadi
+            solusi digital yang nyata.
+          </p>
+
+          <div className="cta-banner-actions">
+            <Link href="/project-request" className="btn btn-primary">
+              Project Request
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </Link>
+
+            <a href="#produk" className="cta-play-link">
+              <span className="cta-play-icon">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              Lihat Produk Kami
+            </a>
+          </div>
+        </div>
+
+        <div className="cta-banner-visual">
+          <div className="cta-banner-glow" aria-hidden="true" />
+          <img
+            src="/images/dashboard-laptop.png"
+            alt="BISITEL Dashboard preview"
+            className="cta-laptop-img"
+          />
+        </div>
+      </div>
+
+      {/* ============ Footer links ============ */}
       <div className="wrap foot-grid">
         <div>
           <img src="/images/imageremov.png" alt="BISITEL" style={{ height: 42, width: 'auto' }} />

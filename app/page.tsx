@@ -320,6 +320,14 @@ const produkFeatures = [
   { icon: 'headset', title: 'Support 24/7', desc: 'Tim profesional siap membantu kapan saja Anda butuh.' },
 ] as const;
 
+/* ================= HERO — 4 kartu fitur di bawah (reuse ikon dari produkFeatureIcons) ================= */
+const heroFeatures = [
+  { icon: 'bolt', title: 'Terintegrasi', desc: 'Semua modul bisnis dalam satu platform terintegrasi.' },
+  { icon: 'shield', title: 'Aman & Terpercaya', desc: 'Keamanan data berlapis dengan standar enterprise.' },
+  { icon: 'bars', title: 'Fleksibel & Scalable', desc: 'Mudah disesuaikan dan siap tumbuh bersama bisnis Anda.' },
+  { icon: 'headset', title: 'Support 24/7', desc: 'Tim profesional siap membantu kapan saja Anda butuh.' },
+] as const;
+
 const misiItems = [
   { icon: 'users', text: 'Berorientasi kemitraan dengan semangat dan budaya profesional' },
   { icon: 'bulb', text: 'Inovasi berkesinambungan yang efektif dan efisien dalam penanganan solusi' },
@@ -347,28 +355,50 @@ const clientStats = [
   { icon: 'trending', num: '99.9%', label: 'Uptime System', desc: 'Andal & selalu tersedia' },
 ] as const;
 
-const keunggulanList = [
+/* ================= KEUNGGULAN — data card (Mobile Banking & Mobile Collection) ================= */
+const keunggulanCards = [
   {
     num: '01',
+    icon: 'bank',
+    title: 'Core Banking',
+    desc: 'Platform core banking end-to-end yang lengkap, andal, dan sesuai regulasi untuk mendukung seluruh operasional bank.',
+    items: [
+      'Pembukaan rekening',
+      'Tabungan, Deposito & Kredit',
+      'General Ledger & Akuntansi',
+      'Manajemen SDM & Cabang',
+      'Laporan keuangan & OJK',
+    ],
+    photo: '/images/produk/core-banking.png',
+    photoAlt: 'Tampilan aplikasi Core Banking BISITEL',
+  },
+  {
+    num: '02',
     icon: 'phone',
     title: 'Mobile Banking',
+    desc: 'Transaksi keuangan langsung dari smartphone, kapan saja dan di mana saja.',
     items: [
       'Transfer antar rekening & antar bank',
       'Cek saldo & mutasi rekening real-time',
       'Pembayaran & pembelian (PPOB)',
       'Riwayat transaksi lengkap',
     ],
+    photo: '/images/produk/mobile-banking.png',
+    photoAlt: 'Tampilan aplikasi Mobile Banking BISITEL',
   },
   {
-    num: '02',
+    num: '03',
     icon: 'clipboard',
     title: 'Mobile Collection',
+    desc: 'Penagihan & collection langsung dari lapangan untuk efisiensi tim Anda.',
     items: [
       'Penagihan pinjaman & setoran lapangan',
       'Pencarian data nasabah cepat',
       'Cetak struk via printer bluetooth',
       'Sinkronisasi otomatis ke server pusat',
     ],
+    photo: '/images/produk/mobile-collection.png',
+    photoAlt: 'Struk pembayaran dan kartu Mobile Collection BISITEL',
   },
 ] as const;
 
@@ -452,29 +482,92 @@ export default function Home() {
 
       {/* ================= HERO ================= */}
       <section className="hero">
-        <video autoPlay muted loop playsInline className="hero-video">
-          <source src="/videos/videoopening.mp4" type="video/mp4" />
-          Browser tidak mendukung video.
-        </video>
-        <div className="wrap hero-grid">
-          <div className="fade">
-            <div className="eyebrow">Core Banking Platform</div>
-            <h1>Infrastruktur digital untuk <em>lembaga keuangan mikro</em> Indonesia</h1>
-            <div className="cta-row">
-              <a href="#produk" className="btn btn-primary">Lihat Produk</a>
-              <Link href="/#tentang" className="btn btn-outline">Pelajari Lebih Lanjut</Link>
+        <div className="wrap">
+          <div className="hero-layout">
+            <div className="hero-content fade">
+              <div className="eyebrow">Core Banking Platform</div>
+              <h1>Infrastruktur digital untuk <em>lembaga keuangan mikro</em> Indonesia</h1>
+              <p className="hero-lede">
+                Platform terintegrasi yang aman, andal, dan fleksibel untuk mendorong
+                pertumbuhan bisnis keuangan mikro Anda.
+              </p>
+
+              <div className="cta-row">
+                <a href="#produk" className="btn btn-primary">
+                  Lihat Produk
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+                <Link href="/#tentang" className="btn btn-outline">
+                  <span className="btn-play-icon">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  Pelajari Lebih Lanjut
+                </Link>
+              </div>
+<div className="hero-trusted">
+  <span className="hero-trusted-label">
+    Dipercaya oleh lembaga keuangan terkemuka
+  </span>
+
+  <div className="hero-trusted-marquee">
+    <div className="hero-trusted-track">
+      {[
+        'image13.jpeg',
+        'image14.jpeg',
+        'image15.png',
+        'image16.png',
+        'image17.png',
+        'image18.jpeg',
+        'image19.png',
+        'image20.png',
+        'image21.png',
+        'image22.png',
+        'image23.png',
+        'image24.png',
+        'image25.png',
+        'image26.png',
+        'KOPERASI 5 GARUDA.png',
+        'PT BANK PERKEREDITAN RAKYAT BPR ARTHAGUNA SEJAHTERA.webp',
+        'PT BANK PERKEREDITAN RAKYAT NARIBI PERKASA BANKNYA UMKM.png',
+        'PT BANK PERKEREDITAN RAKYAT TATA KARYA INDONESIA.png',
+        'PT BPR BANTORU PERINTIS.png',
+        'PT BPR VARIA CENTRALARTHA.webp',
+      ].map((logo, i) => (
+        <div className="hero-trusted-logo" key={`${logo}-${i}`}>
+          <img
+            src={`/images/klien/${logo}`}
+            alt="Partner BISITEL"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
             </div>
 
-            <div className="hero-stats">
-              <div className="hero-stat">
-                <div className="num">6+</div>
-                <div className="label">Tahun Pengalaman</div>
+            <div className="hero-visual fade" aria-hidden="true">
+           <div className="hero-visual-glow" />
+
+          <div className="hero-visual-frame">
+          <video className="hero-visual-video" src="/videos/videoB.mp4" autoPlay muted loop playsInline preload="auto"/>
+  </div>
+</div>
+          </div>
+
+          <div className="hero-features fade">
+            {heroFeatures.map((f) => (
+              <div className="hero-feature" key={f.title}>
+                <div className="hero-feature-icon">{produkFeatureIcons[f.icon]}</div>
+                <div>
+                  <h4>{f.title}</h4>
+                  <p>{f.desc}</p>
+                </div>
               </div>
-              <div className="hero-stat">
-                <div className="num">60+</div>
-                <div className="label">Perusahaan Pengguna</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -495,26 +588,17 @@ export default function Home() {
               <p className="about-lede">
                 <strong>BISITEL</strong> adalah platform core banking end-to-end
                 yang dikembangkan oleh{' '}
-                <strong>PT. Biruni Kreasi Teknologi</strong> — perusahaan
+                <strong>PT. Biruni Kreasi Teknologi.</strong> perusahaan
                 Information and Communication Technology (ICT) yang berdiri sejak
                 Februari 2015, digagas oleh para praktisi berpengalaman di bidang
                 teknologi perbankan.
               </p>
 
-              {/* Ganti url(...) dengan path foto gedung kamu.
-                  Tips: pakai foto orientasi landscape/lebar (bukan foto gedung yang tinggi/portrait),
-                  supaya tidak ter-crop terlalu zoom saat mengisi panel ini. */}
-              <div
-                className="about-bg-panel"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(100deg, rgba(11,23,48,.90) 0%, rgba(11,23,48,.68) 55%, rgba(11,23,48,.40) 100%), url('/images/about/gedung.jpg')",
-                }}
-              >
+              <div className="about-bg-panel">
                 <p>
                   Kami membantu BPR, koperasi simpan pinjam, dan lembaga keuangan
-                  mikro mendigitalisasi seluruh proses transaksi finansial — mulai
-                  dari operasional teller harian hingga pelaporan kepatuhan ke OJK —
+                  mikro mendigitalisasi seluruh proses transaksi finansial mulai
+                  dari operasional teller harian hingga pelaporan kepatuhan ke OJK
                   dengan profesionalisme, integritas, dan prinsip kemitraan sebagai
                   landasan utama setiap layanan yang kami berikan.
                 </p>
@@ -745,7 +829,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= KEUNGGULAN ================= */}
+      {/* ================= KEUNGGULAN (card grid: Mobile Banking & Mobile Collection) ================= */}
       <section id="keunggulan" className="bg-alt">
         <div className="wrap">
           <div className="section-head fade">
@@ -754,18 +838,21 @@ export default function Home() {
             <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
           </div>
 
-          <div className="keunggulan-layout fade">
-            <div className="keunggulan-list">
-              {keunggulanList.map((group) => (
-                <div className="keunggulan-group" key={group.num}>
-                  <div className="keunggulan-group-icon">{keunggulanIcons[group.icon]}</div>
-                  <div className="keunggulan-group-body">
-                    <div className="keunggulan-group-head">
-                      <span className="keunggulan-group-num">{group.num}</span>
-                      <h3>{group.title}</h3>
+          <div className="keunggulan-card-grid fade">
+            {keunggulanCards.map((c) => (
+              <div className="keunggulan-card" key={c.num}>
+                <div className="keunggulan-card-inner">
+                  <div className="keunggulan-card-text">
+                    <div className="keunggulan-card-top">
+                      <span className="keunggulan-card-num">{c.num}</span>
+                      <span className="keunggulan-card-icon">{keunggulanIcons[c.icon]}</span>
                     </div>
-                    <ul className="keunggulan-check-list">
-                      {group.items.map((item) => (
+
+                    <h3>{c.title}</h3>
+                    <p className="keunggulan-card-desc">{c.desc}</p>
+
+                    <ul className="keunggulan-card-checklist">
+                      {c.items.map((item) => (
                         <li key={item}>
                           <span className="keunggulan-check-icon">{keunggulanIcons.check}</span>
                           {item}
@@ -773,53 +860,26 @@ export default function Home() {
                       ))}
                     </ul>
                   </div>
-                </div>
-              ))}
-            </div>
 
-            <div className="keunggulan-art" aria-hidden="true">
-              <div className="art-glow" />
-              <div className="lux-card">
-                <div className="lux-card-pattern" />
-                <div className="lux-card-top">
-                  <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="0.5" y="0.5" width="31" height="23" rx="4.5" fill="url(#chipGrad)" stroke="rgba(255,255,255,.3)" />
-                    <line x1="10.5" y1="0.5" x2="10.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
-                    <line x1="21.5" y1="0.5" x2="21.5" y2="23.5" stroke="rgba(11,23,48,.3)" />
-                    <line x1="0.5" y1="12" x2="31.5" y2="12" stroke="rgba(11,23,48,.3)" />
-                    <defs>
-                      <linearGradient id="chipGrad" x1="0" y1="0" x2="32" y2="24" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#F0D9A6" />
-                        <stop offset="1" stopColor="#B8863E" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span className="lux-card-brand">BISITEL</span>
-                </div>
-                <div className="lux-card-number">•••• •••• •••• ••••</div>
-                <div className="lux-card-bottom">
-                  <div>
-                    <span className="lux-card-label">Cardholder</span>
-                    <span className="lux-card-value">PT Biruni Kreasi Teknologi</span>
-                  </div>
-                  <div>
-                    <span className="lux-card-label">Valid</span>
-                    <span className="lux-card-value">08/29</span>
+                  <div className="keunggulan-card-photo">
+                    <img src={c.photo} alt={c.photoAlt} />
                   </div>
                 </div>
               </div>
-
-              <div className="art-badge badge-shield">{keunggulanIcons.shield}</div>
-              <div className="art-badge badge-person">{keunggulanIcons.person}</div>
-            </div>
+            ))}
           </div>
 
           <div className="keunggulan-features fade">
             {keunggulanFeatures.map((f) => (
               <div className="keunggulan-feature" key={f.title}>
-                <div className="keunggulan-feature-icon">{keunggulanIcons[f.icon]}</div>
-                <h4>{f.title}</h4>
-                <p>{f.desc}</p>
+                <div className="keunggulan-feature-icon">
+                  {keunggulanIcons[f.icon]}
+                </div>
+
+                <div className="keunggulan-feature-text">
+                  <h4>{f.title}</h4>
+                  <p>{f.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -883,21 +943,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ================= CTA (full-bleed) ================= */}
-      <div className="cta-banner-full">
-        <div className="wrap cta-banner">
-          <div className="cta-banner-text">
-            <div className="kicker">Let&rsquo;s Work Together</div>
-            <h2>Siap memulai proyek digitalisasi bersama kami?</h2>
-            <p>Kami siap membantu mewujudkan kebutuhan sistem keuangan Anda menjadi solusi digital yang nyata.</p>
-          </div>
-          <div className="cta-banner-action">
-            <span className="cta-banner-note">Konsultasi tanpa biaya</span>
-            <Link href="/project-request" className="btn btn-primary">Project Request ↗</Link>
-          </div>
-        </div>
-      </div>
 
       <Footer />
     </>
