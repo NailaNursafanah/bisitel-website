@@ -4,15 +4,13 @@ import { useEffect, useRef, type ReactElement } from 'react';
 import Link from 'next/link';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-
 const arsitektur = [
-  { label: 'Konsep', desc: '3-Tier Web Architecture', tag: 'Web Architecture', icon: 'layers' },
-  { label: 'Operating System', desc: 'Server: Linux Debian / CentOS · Client: Linux, Windows', tag: 'Linux, Windows', icon: 'server' },
-  { label: 'Database', desc: 'MySQL 5', tag: 'MySQL 5', icon: 'database' },
-  { label: 'Development Tools', desc: 'Java Web, ZKoss Framework', tag: 'Java, ZKoss', icon: 'code' },
-  { label: 'Hardware', desc: 'Server HP Proliant DL120 G9 · Client Pentium Core2Duo, RAM 4GB · Jaringan LAN & Internet FO, VPN over Internet', tag: 'Enterprise Grade', icon: 'cpu' },
+  { label: 'Konsep', desc: '3-Tier Web Architecture yang modular dan fleksibel untuk berbagai kebutuhan bisnis perbankan.', tag: 'Web Architecture', icon: 'layers' },
+  { label: 'Operating System', desc: 'Server Linux (RHEL / CentOS / Ubuntu) dan Windows Server untuk performa dan stabilitas optimal.', tag: 'Linux, Windows', icon: 'server' },
+  { label: 'Database', desc: 'MySQL 8 dengan performa tinggi, replikasi, dan keamanan data terjamin.', tag: 'MySQL 8', icon: 'database' },
+  { label: 'Development Tools', desc: 'Java (JDK), J2EE Framework, Spring Framework, REST API, dan berbagai library modern untuk pengembangan cepat dan terstandar.', tag: 'Java, Spring, REST API', icon: 'code' },
+  { label: 'Hardware', desc: 'Server HP ProLiant Gen10/Gen11, Client Premium (Core i7/i9), RAM 32GB+, Storage SSD RAID, Jaringan LAN & Internet FO, VPN over Internet.', tag: 'Enterprise Grade', icon: 'cpu' },
 ] as const;
-
 const tks = [
   { label: 'Permodalan', kode: 'CAR', acuan: '≥ 12.0', nilai: '40,69', icon: 'wallet' },
   { label: 'Kualitas Aktiva', kode: 'KAP', acuan: '≤ 10.35', nilai: '7,66', icon: 'document' },
@@ -336,7 +334,7 @@ const misiItems = [
 
 const aboutStats = [
   { icon: 'bank', num: '2015', label: 'Tahun Berdiri', desc: 'Pengalaman lebih dari 9 tahun di industri perbankan' },
-  { icon: 'users', num: '60+', label: 'Mitra Terpercaya', desc: 'BPR, Koperasi, dan Lembaga Keuangan Mikro' },
+  { icon: 'users', num: '100+', label: 'Mitra Terpercaya', desc: 'BPR, Koperasi, dan Lembaga Keuangan Mikro' },
   { icon: 'box', num: '1M+', label: 'Transaksi per Hari', desc: 'Dipercaya untuk memproses jutaan transaksi setiap hari' },
   { icon: 'shieldCheck', num: '100%', label: 'Komitmen Kami', desc: 'Integritas, keamanan, dan kualitas adalah prioritas utama' },
 ] as const;
@@ -350,8 +348,8 @@ const clientStatIcons: Record<string, ReactElement> = {
 
 const clientStats = [
   { icon: 'bank', num: '100+', label: 'Institusi', desc: 'Telah menggunakan BISITEL' },
-  { icon: 'shieldCheck', num: '6+', label: 'Tahun Pengalaman', desc: 'Melayani industri keuangan' },
-  { icon: 'users', num: '60+', label: 'Pengguna Aktif', desc: 'Di seluruh platform kami' },
+  { icon: 'shieldCheck', num: '9+', label: 'Tahun Pengalaman', desc: 'Melayani industri keuangan' },
+  { icon: 'users', num: '1M+', label: 'Pengguna Aktif', desc: 'Di seluruh platform kami' },
   { icon: 'trending', num: '99.9%', label: 'Uptime System', desc: 'Andal & selalu tersedia' },
 ] as const;
 
@@ -382,6 +380,8 @@ const keunggulanCards = [
       'Cek saldo & mutasi rekening real-time',
       'Pembayaran & pembelian (PPOB)',
       'Riwayat transaksi lengkap',
+      'Notifikasi transaksi real-time',
+      'Keamanan berlapis',
     ],
     photo: '/images/produk/mobile-banking.png',
     photoAlt: 'Tampilan aplikasi Mobile Banking BISITEL',
@@ -396,12 +396,12 @@ const keunggulanCards = [
       'Pencarian data nasabah cepat',
       'Cetak struk via printer bluetooth',
       'Sinkronisasi otomatis ke server pusat',
+      'Monitoring & tracking real-time',
     ],
     photo: '/images/produk/mobile-collection.png',
     photoAlt: 'Struk pembayaran dan kartu Mobile Collection BISITEL',
   },
 ] as const;
-
 const keunggulanFeatures = [
   { icon: 'shield', title: 'Aman & Terpercaya', desc: 'Sistem terjamin dengan keamanan berlapis.' },
   { icon: 'speed', title: 'Cepat & Real-time', desc: 'Transaksi diproses instan kapan pun dibutuhkan.' },
@@ -451,7 +451,56 @@ function ClientLogo({ item }: { item: (typeof klien)[number] }) {
     </div>
   );
 }
-
+function DecorativeVisual() {
+  return (
+    <div className="produk-head-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cubeGlow2" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stopColor="#B9C7F2" stopOpacity=".55" />
+            <stop offset="100%" stopColor="#B9C7F2" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="200" cy="150" rx="180" ry="140" fill="url(#cubeGlow2)" />
+        <ellipse cx="200" cy="160" rx="185" ry="88" fill="none" stroke="#2C4A8C" strokeOpacity=".28" strokeWidth="1.4" strokeDasharray="3 7" />
+        <ellipse cx="200" cy="222" rx="105" ry="18" fill="#2C4A8C" opacity=".10" />
+        <path d="M200 194 L300 220 L200 246 L100 220 Z" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
+        <path d="M200 60 L170 76 L200 92 L230 76 Z" fill="#D6DFFA" />
+        <path d="M230 76 L260 92 L230 108 L200 92 Z" fill="#C3D0F7" />
+        <path d="M170 76 L140 92 L170 108 L200 92 Z" fill="#C3D0F7" />
+        <path d="M200 92 L230 108 L200 124 L170 108 Z" fill="#AFC0F2" />
+        <path d="M140 92 L170 108 L170 150 L140 134 Z" fill="#7E93DE" />
+        <path d="M170 108 L200 124 L200 166 L170 150 Z" fill="#6A82D6" />
+        <path d="M140 134 L170 150 L170 192 L140 176 Z" fill="#6A82D6" />
+        <path d="M170 150 L200 166 L200 208 L170 192 Z" fill="#5872CC" />
+        <path d="M230 108 L260 92 L260 134 L230 150 Z" fill="#4C64BE" />
+        <path d="M200 124 L230 108 L230 150 L200 166 Z" fill="#3E54AC" />
+        <path d="M230 150 L260 134 L260 176 L230 192 Z" fill="#3E54AC" />
+        <path d="M200 166 L230 150 L230 192 L200 208 Z" fill="#33469C" />
+        <g>
+          <rect x="72" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <path d="M85 68.5 h18 M87 68.5 v-9 M94 68.5 v-9 M101 68.5 v-9 M85 59.5 L94 52 L103 59.5" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <g>
+          <rect x="288" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="302" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
+          <line x1="308" y1="72" x2="312" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+        <g>
+          <rect x="44" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="55" y="203" width="22" height="16" rx="2.5" stroke="#2C4A8C" strokeWidth="1.6" />
+          <line x1="55" y1="209" x2="77" y2="209" stroke="#2C4A8C" strokeWidth="1.6" />
+          <line x1="59" y1="215" x2="66" y2="215" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+        <g>
+          <rect x="316" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <circle cx="338" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
+          <path d="M338 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </svg>
+    </div>
+  );
+}
 export default function Home() {
   const produkTrackRef = useRef<HTMLDivElement>(null);
   const scrollProduk = (dir: number) => {
@@ -572,100 +621,186 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= ABOUT US ================= */}
-      <section id="tentang" className="fade">
-        <div className="wrap">
-          <div className="about-layout">
+{/* ================= ABOUT US ================= */}
+<section id="tentang" className="fade">
+  <div className="wrap">
 
-            {/* KIRI */}
-            <div className="about-intro">
-              <div className="kicker">Tentang Kami</div>
-              <h2 className="section-title about-title">
-                Tentang <span className="about-title-accent">BISITEL</span>
-              </h2>
-              <span className="about-underline" aria-hidden="true" />
 
-              <p className="about-lede">
-                <strong>BISITEL</strong> adalah platform core banking end-to-end
-                yang dikembangkan oleh{' '}
-                <strong>PT. Biruni Kreasi Teknologi.</strong> perusahaan
-                Information and Communication Technology (ICT) yang berdiri sejak
-                Februari 2015, digagas oleh para praktisi berpengalaman di bidang
-                teknologi perbankan.
-              </p>
+    <div className="about-layout">
 
-              <div className="about-bg-panel">
-                <p>
-                  Kami membantu BPR, koperasi simpan pinjam, dan lembaga keuangan
-                  mikro mendigitalisasi seluruh proses transaksi finansial mulai
-                  dari operasional teller harian hingga pelaporan kepatuhan ke OJK
-                  dengan profesionalisme, integritas, dan prinsip kemitraan sebagai
-                  landasan utama setiap layanan yang kami berikan.
-                </p>
-              </div>
-            </div>
+      {/* KIRI */}
+      <div className="about-intro">
+        <div className="kicker">Tentang Kami</div>
+        <h2 className="section-title about-title">
+          Tentang <span className="about-title-accent">BISITEL</span>
+        </h2>
+        <span className="about-underline" aria-hidden="true" />
 
-            {/* KANAN */}
-            <div className="about-card-stack">
+        <p className="about-lede">
+          <strong>BISITEL</strong> adalah platform core banking end-to-end
+          yang dikembangkan oleh{' '}
+          <strong>PT. Biruni Kreasi Teknologi</strong> — perusahaan
+          Information and Communication Technology (ICT) yang berdiri sejak
+          Februari 2015, digagas oleh para praktisi berpengalaman di bidang
+          teknologi perbankan.
+        </p>
 
-              <div className="about-card">
-                <div className="about-card-icon-row">
-                  <span className="about-card-icon-circle">{aboutIcons.eye}</span>
-                  <span className="about-card-icon">Visi</span>
-                </div>
-                <p>
-                  Menjadi perusahaan penyedia jasa IT yang terdepan dan terpercaya
-                  dalam pengembangan teknologi informasi, dengan selalu memberikan
-                  solusi inovatif bagi setiap mitra.
-                </p>
-              </div>
+        <div className="about-bg-panel">
+          <p>
+            Kami membantu BPR, koperasi simpan pinjam, dan lembaga keuangan
+            mikro mendigitalisasi seluruh proses transaksi finansial — mulai
+            dari operasional teller harian hingga pelaporan kepatuhan ke OJK
+            — dengan profesionalisme, integritas, dan prinsip kemitraan
+            sebagai landasan utama setiap layanan yang kami berikan.
+          </p>
+        </div>
 
-              <div className="about-card about-card-dark">
-                <div className="about-card-icon-row">
-                  <span className="about-card-icon-circle about-card-icon-circle-dark">{aboutIcons.target}</span>
-                  <span className="about-card-icon">Misi</span>
-                </div>
-                <ul className="about-misi-list">
-                  {misiItems.map((item) => (
-                    <li key={item.text}>
-                      <span className="about-misi-icon">{aboutIcons[item.icon]}</span>
-                      {item.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <Link href="/#kontak" className="btn btn-primary about-cta">
+          Lebih Dekat dengan Kami
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </Link>
+      </div>
 
-            </div>
+      {/* KANAN */}
+      <div className="about-card-stack">
+
+        <div className="about-card about-card-visi">
+          <div className="about-card-icon-row">
+            <span className="about-card-icon-circle">{aboutIcons.eye}</span>
+            <span className="about-card-icon">Visi</span>
           </div>
+          <p>
+            Menjadi perusahaan penyedia jasa IT yang terdepan dan terpercaya
+            dalam pengembangan teknologi informasi, dengan selalu memberikan
+            solusi inovatif bagi setiap mitra.
+          </p>
+          <img
+            src="/images/about-mountain.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              right: '-10px',
+              bottom: '-10px',
+              width: '175px',
+              height: '180px',
+              opacity: 0.55,
+              pointerEvents: 'none',
+            }}
+          />
+        </div>
 
-          {/* STATS BAR */}
-          <div className="about-stats-bar fade">
-            {aboutStats.map((s) => (
-              <div className="about-stat-item" key={s.label}>
-                <span className="about-stat-icon">{aboutIcons[s.icon]}</span>
-                <div>
-                  <div className="about-stat-num">{s.num}</div>
-                  <div className="about-stat-label">{s.label}</div>
-                  <div className="about-stat-desc">{s.desc}</div>
-                </div>
-              </div>
+        <div className="about-card about-card-dark">
+          <div className="about-card-icon-row">
+            <span className="about-card-icon-circle about-card-icon-circle-dark">{aboutIcons.target}</span>
+            <span className="about-card-icon">Misi</span>
+          </div>
+          <ul className="about-misi-list">
+            {misiItems.map((item) => (
+              <li key={item.text}>
+                <span className="about-misi-icon">{aboutIcons[item.icon]}</span>
+                {item.text}
+              </li>
             ))}
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    {/* STATS BAR */}
+    <div className="about-stats-bar fade">
+      {aboutStats.map((s) => (
+        <div className="about-stat-item" key={s.label}>
+          <span className="about-stat-icon">{aboutIcons[s.icon]}</span>
+          <div>
+            <div className="about-stat-num">{s.num}</div>
+            <div className="about-stat-label">{s.label}</div>
+            <div className="about-stat-desc">{s.desc}</div>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* ================= PRODUK ================= */}
       <section id="produk">
         <div className="wrap">
           <div className="section-head produk-head fade">
-            <div className="produk-head-text">
-              <div className="kicker">Layanan Kami</div>
-              <h2 className="section-title">
-                Produk <span className="produk-title-accent">Unggulan</span>
-              </h2>
-              <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi secara end-to-end.</p>
-            </div>
-          </div>
+  <div className="produk-head-text">
+    <div className="kicker">Layanan Kami</div>
+    <h2 className="section-title">
+      Produk <span className="produk-title-accent">Unggulan</span>
+    </h2>
+    <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi secara end-to-end.</p>
+  </div>
+
+ <div className="produk-head-visual" aria-hidden="true">
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cubeGlow" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stopColor="#B9C7F2" stopOpacity=".55" />
+        <stop offset="100%" stopColor="#B9C7F2" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+
+    {/* glow */}
+    <ellipse cx="200" cy="150" rx="180" ry="140" fill="url(#cubeGlow)" />
+
+    {/* orbit */}
+    <ellipse cx="200" cy="160" rx="185" ry="88" fill="none" stroke="#2C4A8C" strokeOpacity=".28" strokeWidth="1.4" strokeDasharray="3 7" />
+
+    {/* platform shadow */}
+    <ellipse cx="200" cy="222" rx="105" ry="18" fill="#2C4A8C" opacity=".10" />
+
+    {/* platform */}
+    <path d="M200 194 L300 220 L200 246 L100 220 Z" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
+
+    {/* ===== cube top face (4 facets) ===== */}
+    <path d="M200 60 L170 76 L200 92 L230 76 Z" fill="#D6DFFA" />
+    <path d="M230 76 L260 92 L230 108 L200 92 Z" fill="#C3D0F7" />
+    <path d="M170 76 L140 92 L170 108 L200 92 Z" fill="#C3D0F7" />
+    <path d="M200 92 L230 108 L200 124 L170 108 Z" fill="#AFC0F2" />
+
+    {/* ===== cube left face (4 facets) ===== */}
+    <path d="M140 92 L170 108 L170 150 L140 134 Z" fill="#7E93DE" />
+    <path d="M170 108 L200 124 L200 166 L170 150 Z" fill="#6A82D6" />
+    <path d="M140 134 L170 150 L170 192 L140 176 Z" fill="#6A82D6" />
+    <path d="M170 150 L200 166 L200 208 L170 192 Z" fill="#5872CC" />
+
+    {/* ===== cube right face (4 facets) ===== */}
+    <path d="M230 108 L260 92 L260 134 L230 150 Z" fill="#4C64BE" />
+    <path d="M200 124 L230 108 L230 150 L200 166 Z" fill="#3E54AC" />
+    <path d="M230 150 L260 134 L260 176 L230 192 Z" fill="#3E54AC" />
+    <path d="M200 166 L230 150 L230 192 L200 208 Z" fill="#33469C" />
+
+    {/* ===== badges ===== */}
+    <g>
+      <rect x="72" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+      <path d="M85 68.5 h18 M87 68.5 v-9 M94 68.5 v-9 M101 68.5 v-9 M85 59.5 L94 52 L103 59.5" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    <g>
+      <rect x="288" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+      <rect x="302" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
+      <line x1="308" y1="72" x2="312" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
+    </g>
+    <g>
+      <rect x="44" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+      <rect x="55" y="203" width="22" height="16" rx="2.5" stroke="#2C4A8C" strokeWidth="1.6" />
+      <line x1="55" y1="209" x2="77" y2="209" stroke="#2C4A8C" strokeWidth="1.6" />
+      <line x1="59" y1="215" x2="66" y2="215" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
+    </g>
+    <g>
+      <rect x="316" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+      <circle cx="338" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
+      <path d="M338 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  </svg>
+</div>
+</div>
 
           <div className="spec-carousel fade">
             <button
@@ -679,21 +814,19 @@ export default function Home() {
               </svg>
             </button>
 
-            <div className="spec-track" ref={produkTrackRef}>
-              {produk.map((item, i) => (
-                <div className="spec-card" key={item[0]}>
-                  <div className="spec-card-top">
-                    <span className="spec-card-icon-circle">{produkIcons[item[2]]}</span>
-                    <span className="spec-card-index">
-                      {String(i + 1).padStart(2, '0')}
-                      <span className="spec-card-index-rule" />
-                    </span>
-                  </div>
-                  <h3>{item[0]}</h3>
-                  <p>{item[1]}</p>
-                </div>
-              ))}
-            </div>
+           <div className="spec-track" ref={produkTrackRef}>
+  {produk.map((item, i) => (
+    <div className="spec-card" key={item[0]}>
+      <span className="spec-card-index">
+  {String(i + 1).padStart(2, '0')}
+  <span className="spec-card-index-rule" />
+</span>
+<span className="spec-card-icon-circle">{produkIcons[item[2]]}</span>
+      <h3>{item[0]}</h3>
+      <p>{item[1]}</p>
+    </div>
+  ))}
+</div>
 
             <button
               type="button"
@@ -815,76 +948,77 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="produk-features fade">
-            {techFeatures.map((f) => (
-              <div className="produk-feature" key={f.title}>
-                <div className="produk-feature-icon">{techFeatureIcons[f.icon]}</div>
-                <div>
-                  <h4>{f.title}</h4>
-                  <p>{f.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <div className="produk-features tech-features-strip fade">
+  {techFeatures.map((f) => (
+    <div className="produk-feature" key={f.title}>
+      <div className="produk-feature-icon">{techFeatureIcons[f.icon]}</div>
+      <div>
+        <h4>{f.title}</h4>
+        <p>{f.desc}</p>
+      </div>
+    </div>
+  ))}
+</div>
         </div>
       </section>
 
       {/* ================= KEUNGGULAN (card grid: Mobile Banking & Mobile Collection) ================= */}
-      <section id="keunggulan" className="bg-alt">
-        <div className="wrap">
-          <div className="section-head fade">
-            <div className="kicker">Fitur Unggulan</div>
-            <h2 className="section-title">Mobile Banking &amp; Collection</h2>
-            <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
-          </div>
+      {/* ================= KEUNGGULAN (card grid: Mobile Banking & Mobile Collection) ================= */}
+<section id="keunggulan" className="bg-alt">
+  <div className="wrap">
+    <div className="section-head produk-head fade">
+      <div className="produk-head-text">
+        <div className="kicker">Fitur Unggulan</div>
+        <h2 className="section-title">Mobile Banking &amp; Collection</h2>
+        <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
+      </div>
+      <DecorativeVisual />
+    </div>
 
-          <div className="keunggulan-card-grid fade">
-            {keunggulanCards.map((c) => (
-              <div className="keunggulan-card" key={c.num}>
-                <div className="keunggulan-card-inner">
-                  <div className="keunggulan-card-text">
-                    <div className="keunggulan-card-top">
-                      <span className="keunggulan-card-num">{c.num}</span>
-                      <span className="keunggulan-card-icon">{keunggulanIcons[c.icon]}</span>
-                    </div>
+    <div className="keunggulan-card-grid fade">
+      {keunggulanCards.map((c) => (
+        <div className="keunggulan-card" key={c.num}>
+          <div className="keunggulan-card-inner">
+  <div className="keunggulan-card-text">
+    <div className="keunggulan-card-badges">
+      <span className="keunggulan-card-num">{c.num}</span>
+      <span className="keunggulan-card-icon">{keunggulanIcons[c.icon]}</span>
+    </div>
 
-                    <h3>{c.title}</h3>
-                    <p className="keunggulan-card-desc">{c.desc}</p>
+    <h3>{c.title}</h3>
+    <p className="keunggulan-card-desc">{c.desc}</p>
 
-                    <ul className="keunggulan-card-checklist">
-                      {c.items.map((item) => (
-                        <li key={item}>
-                          <span className="keunggulan-check-icon">{keunggulanIcons.check}</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+    <ul className="keunggulan-card-checklist">
+      {c.items.map((item) => (
+        <li key={item}>
+          <span className="keunggulan-check-icon">{keunggulanIcons.check}</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
 
-                  <div className="keunggulan-card-photo">
-                    <img src={c.photo} alt={c.photoAlt} />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+  <div className="keunggulan-card-photo">
+    <img src={c.photo} alt={c.photoAlt} />
+  </div>
+</div>
+        </div>
+      ))}
+    </div>
 
-          <div className="keunggulan-features fade">
-            {keunggulanFeatures.map((f) => (
-              <div className="keunggulan-feature" key={f.title}>
-                <div className="keunggulan-feature-icon">
-                  {keunggulanIcons[f.icon]}
-                </div>
-
-                <div className="keunggulan-feature-text">
-                  <h4>{f.title}</h4>
-                  <p>{f.desc}</p>
-                </div>
-              </div>
-            ))}
+    <div className="produk-features fade">
+      {produkFeatures.map((f) => (
+        <div className="produk-feature" key={f.title}>
+          <div className="produk-feature-icon">{produkFeatureIcons[f.icon]}</div>
+          <div>
+            <h4>{f.title}</h4>
+            <p>{f.desc}</p>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* ================= TKS ================= */}
       <section id="tks" className="bg-alt">
