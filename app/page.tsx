@@ -1,5 +1,6 @@
 'use client';
 
+import HeroLogo3D from './components/HeroLogo3D';
 import { useEffect, useRef, type ReactElement } from 'react';
 import Link from 'next/link';
 import Navbar from './components/Navbar';
@@ -357,6 +358,7 @@ const clientStats = [
 const keunggulanCards = [
   {
     num: '01',
+    slug: 'core-banking',
     icon: 'bank',
     title: 'Core Banking',
     desc: 'Platform core banking end-to-end yang lengkap, andal, dan sesuai regulasi untuk mendukung seluruh operasional bank.',
@@ -372,6 +374,7 @@ const keunggulanCards = [
   },
   {
     num: '02',
+    slug: 'mobile-banking',
     icon: 'phone',
     title: 'Mobile Banking',
     desc: 'Transaksi keuangan langsung dari smartphone, kapan saja dan di mana saja.',
@@ -388,6 +391,7 @@ const keunggulanCards = [
   },
   {
     num: '03',
+    slug: 'mobile-collection',
     icon: 'clipboard',
     title: 'Mobile Collection',
     desc: 'Penagihan & collection langsung dari lapangan untuk efisiensi tim Anda.',
@@ -402,6 +406,7 @@ const keunggulanCards = [
     photoAlt: 'Struk pembayaran dan kartu Mobile Collection BISITEL',
   },
 ] as const;
+
 const keunggulanFeatures = [
   { icon: 'shield', title: 'Aman & Terpercaya', desc: 'Sistem terjamin dengan keamanan berlapis.' },
   { icon: 'speed', title: 'Cepat & Real-time', desc: 'Transaksi diproses instan kapan pun dibutuhkan.' },
@@ -461,46 +466,60 @@ function DecorativeVisual() {
             <stop offset="100%" stopColor="#B9C7F2" stopOpacity="0" />
           </radialGradient>
         </defs>
+
+        {/* glow lembut di belakang */}
         <ellipse cx="200" cy="150" rx="180" ry="140" fill="url(#cubeGlow2)" />
-        <ellipse cx="200" cy="160" rx="185" ry="88" fill="none" stroke="#2C4A8C" strokeOpacity=".28" strokeWidth="1.4" strokeDasharray="3 7" />
-        <ellipse cx="200" cy="222" rx="105" ry="18" fill="#2C4A8C" opacity=".10" />
-        <path d="M200 194 L300 220 L200 246 L100 220 Z" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
-        <path d="M200 60 L170 76 L200 92 L230 76 Z" fill="#D6DFFA" />
-        <path d="M230 76 L260 92 L230 108 L200 92 Z" fill="#C3D0F7" />
-        <path d="M170 76 L140 92 L170 108 L200 92 Z" fill="#C3D0F7" />
-        <path d="M200 92 L230 108 L200 124 L170 108 Z" fill="#AFC0F2" />
-        <path d="M140 92 L170 108 L170 150 L140 134 Z" fill="#7E93DE" />
-        <path d="M170 108 L200 124 L200 166 L170 150 Z" fill="#6A82D6" />
-        <path d="M140 134 L170 150 L170 192 L140 176 Z" fill="#6A82D6" />
-        <path d="M170 150 L200 166 L200 208 L170 192 Z" fill="#5872CC" />
-        <path d="M230 108 L260 92 L260 134 L230 150 Z" fill="#4C64BE" />
-        <path d="M200 124 L230 108 L230 150 L200 166 Z" fill="#3E54AC" />
-        <path d="M230 150 L260 134 L260 176 L230 192 Z" fill="#3E54AC" />
-        <path d="M200 166 L230 150 L230 192 L200 208 Z" fill="#33469C" />
+
+        {/* orbit putus-putus */}
+        <ellipse cx="200" cy="158" rx="140" ry="118" fill="none" stroke="#2C4A8C" strokeOpacity=".22" strokeWidth="1.4" strokeDasharray="3 7" />
+
+        {/* garis penghubung ke tiap badge */}
+        <path d="M200 150 L94 64" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
+        <path d="M200 150 L306 64" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
+        <path d="M200 150 L66 214" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
+        <path d="M200 150 L334 214" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
+
+        {/* platform bawah + shadow */}
+        <ellipse cx="200" cy="222" rx="82" ry="14" fill="#2C4A8C" opacity=".10" />
+        <rect x="140" y="192" width="120" height="30" rx="15" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
+
+        {/* logo mengambang di tengah */}
+        <g filter="url(#logoShadow)">
+          <rect x="164" y="112" width="72" height="72" rx="20" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.4" />
+          <rect x="184" y="132" width="14" height="14" rx="3" fill="#2C4A8C" />
+          <rect x="202" y="132" width="14" height="14" rx="3" fill="#2C4A8C" />
+          <rect x="184" y="150" width="14" height="14" rx="3" fill="#8C6A2F" />
+          <rect x="202" y="150" width="14" height="14" rx="3" fill="#B8863E" />
+        </g>
+
+        {/* badge — bank (kiri atas) */}
         <g>
           <rect x="72" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
           <path d="M85 68.5 h18 M87 68.5 v-9 M94 68.5 v-9 M101 68.5 v-9 M85 59.5 L94 52 L103 59.5" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </g>
+        {/* badge — mobile (kanan atas) */}
         <g>
-          <rect x="288" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <rect x="302" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
-          <line x1="308" y1="72" x2="312" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="284" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="298" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
+          <line x1="304" y1="72" x2="308" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
         </g>
+        {/* badge — card (kiri bawah) */}
         <g>
           <rect x="44" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
           <rect x="55" y="203" width="22" height="16" rx="2.5" stroke="#2C4A8C" strokeWidth="1.6" />
           <line x1="55" y1="209" x2="77" y2="209" stroke="#2C4A8C" strokeWidth="1.6" />
           <line x1="59" y1="215" x2="66" y2="215" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
         </g>
+        {/* badge — clock (kanan bawah) */}
         <g>
-          <rect x="316" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <circle cx="338" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
-          <path d="M338 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="312" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <circle cx="334" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
+          <path d="M334 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </svg>
     </div>
   );
-}
+}   
 export default function Home() {
   const produkTrackRef = useRef<HTMLDivElement>(null);
   const scrollProduk = (dir: number) => {
@@ -598,11 +617,10 @@ export default function Home() {
 </div>
             </div>
 
-            <div className="hero-visual fade" aria-hidden="true">
-           <div className="hero-visual-glow" />
-
-          <div className="hero-visual-frame">
-          <video className="hero-visual-video" src="/videos/videoB.mp4" autoPlay muted loop playsInline preload="auto"/>
+<div className="hero-visual fade" aria-hidden="true">
+   <div className="hero-visual-glow" />
+  <div className="hero-visual-frame">
+  <HeroLogo3D />
   </div>
 </div>
           </div>
@@ -969,7 +987,7 @@ export default function Home() {
     <div className="section-head produk-head fade">
       <div className="produk-head-text">
         <div className="kicker">Fitur Unggulan</div>
-        <h2 className="section-title">Mobile Banking &amp; Collection</h2>
+        <h2 className="section-title">Produk Unggulan</h2>
         <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
       </div>
       <DecorativeVisual />
@@ -977,7 +995,7 @@ export default function Home() {
 
     <div className="keunggulan-card-grid fade">
       {keunggulanCards.map((c) => (
-        <div className="keunggulan-card" key={c.num}>
+  <div className="keunggulan-card" id={`keunggulan-${c.slug}`} key={c.num}>
           <div className="keunggulan-card-inner">
   <div className="keunggulan-card-text">
     <div className="keunggulan-card-badges">

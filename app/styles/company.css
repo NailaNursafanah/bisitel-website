@@ -191,17 +191,25 @@ nav {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+  min-height: 760px;
   background-color: #07142f;
+  background:
+    radial-gradient(circle at 76% 50%, rgba(33, 92, 210, .22) 0%, rgba(33, 92, 210, .08) 22%, transparent 48%),
+    radial-gradient(circle at 88% 68%, rgba(20, 96, 255, .12) 0%, transparent 35%),
+    linear-gradient(115deg, #06142f 0%, #071936 46%, #031027 100%);
 }
 
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/images/bg-home.png");
-  background-size: cover;
-  background-position: center right;
-  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle at 72% 50%, rgba(46, 105, 255, .16) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 42%, rgba(74, 142, 255, .13) 0 1px, transparent 2px),
+    url("/images/bg-home.png");
+  background-size: 150px 150px, 210px 210px, cover;
+  background-position: 0 0, 30px 70px, center right;
+  background-repeat: repeat, repeat, no-repeat;
   opacity: .72;
   pointer-events: none;
   z-index: 0;
@@ -212,13 +220,13 @@ nav {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
-      rgba(7, 20, 47, .96) 0%,
-      rgba(7, 20, 47, .72) 38%,
-      rgba(7, 20, 47, .20) 72%,
-      rgba(7, 20, 47, .08) 100%
-    );
+    linear-gradient(90deg,
+      rgba(5, 17, 43, .98) 0%,
+      rgba(5, 17, 43, .82) 31%,
+      rgba(5, 17, 43, .30) 55%,
+      rgba(5, 17, 43, .04) 82%,
+      rgba(5, 17, 43, .08) 100%),
+    radial-gradient(circle at 76% 55%, transparent 0 25%, rgba(2, 12, 30, .18) 62%, rgba(2, 12, 30, .35) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -231,9 +239,19 @@ nav {
   position: relative;
   z-index: 1;
 }
-@media (min-width: 900px) { .hero-layout { grid-template-columns: 1.05fr .95fr; } }
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: .94fr 1.06fr;
+    gap: 18px;
+    min-height: 570px;
+  }
+}
 
-.hero-content { max-width: 560px; }
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 590px;
+}
 
 .hero .eyebrow {
   display: inline-flex;
@@ -359,10 +377,49 @@ nav {
 /* ===== Hero — visual kanan (video B berputar) ===== */
 .hero-visual {
   position: relative;
+  min-height: 570px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 300px;
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      rgba(34, 105, 255, .34) 0%,
+      rgba(20, 78, 190, .20) 24%,
+      rgba(20, 78, 190, .08) 48%,
+      transparent 72%);
+  filter: blur(22px);
+  z-index: -2;
+  pointer-events: none;
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 720px;
+  height: 340px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(21, 91, 255, .18) 0%,
+      rgba(21, 91, 255, .06) 34%,
+      transparent 70%);
+  filter: blur(14px);
+  z-index: -2;
+  pointer-events: none;
 }
 .hero-visual-glow {
   position: absolute;
@@ -371,44 +428,71 @@ nav {
   background: radial-gradient(circle, rgba(184,134,62,.25), transparent 70%);
   filter: blur(10px);
 }
-
 .hero-visual-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 660 / 530;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid rgba(184, 134, 62, 0.35);
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.04),
-              0 30px 60px -20px rgba(0,0,0,0.6),
-              0 0 40px -10px rgba(184, 134, 62, 0.25);
-}
-
-.hero-visual-frame video { width: 100%; height: 100%; object-fit: cover; }
-
-.hero-visual-frame::before,
-.hero-visual-frame::after {
-  content: "";
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border: 2px solid var(--gold);
-  pointer-events: none;
-  z-index: 2;
+  width: min(100%, 700px);
+  height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .hero-visual-frame::before {
-  top: -1px; left: -1px;
-  border-right: none; border-bottom: none;
-  border-top-left-radius: 20px;
-}
-.hero-visual-frame::after {
-  bottom: -1px; right: -1px;
-  border-left: none; border-top: none;
-  border-bottom-right-radius: 20px;
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 430px;
+  height: 430px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27, 104, 255, .13), transparent 68%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
 }
 
+/* Wrapper yang berasal dari HeroLogo3D.tsx */
+.hero-visual-frame > div:first-child {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 570px;
+  background: transparent !important;
+  overflow: visible;
+  z-index: 1;
+}
+.hero-visual-frame > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 5% 8% 3%;
+  background:
+    radial-gradient(circle at 50% 53%, rgba(61, 128, 255, .18), transparent 38%),
+    radial-gradient(circle at 50% 75%, rgba(0, 123, 255, .12), transparent 42%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-visual-frame canvas {
+  position: relative !important;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  background: transparent !important;
+}
+/* Jangan pernah memberi frame putih/gelap ke Canvas. */
+.hero-visual-frame,
+.hero-visual-frame > div,
+.hero-visual-frame canvas {
+  border-radius: 0 !important;
+}
 .hero-features {
-  margin-top: 64px;
+  margin-top: 8px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
@@ -584,6 +668,7 @@ nav {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
+  box-shadow: 0 20px 50px -32px rgba(11,23,48,.15);
 }
 @media (min-width: 700px) { .about-stats-bar { grid-template-columns: repeat(4, 1fr); } }
 
@@ -632,7 +717,6 @@ nav {
   border-bottom: 1px solid rgba(255,255,255,.10);
 }
 
-.about-stats-bar { box-shadow: 0 20px 50px -32px rgba(11,23,48,.15); }
 .about-stat-item:nth-child(1) .about-stat-icon { background:#FDEEDD; color:#C97B2E; }
 .about-stat-item:nth-child(2) .about-stat-icon { background:#E4EBFB; color:#2C4A8C; }
 .about-stat-item:nth-child(3) .about-stat-icon { background:#EFEAFB; color:#7048C7; }
@@ -896,13 +980,10 @@ nav {
 .keunggulan-card:nth-child(3) .keunggulan-card-num,
 .keunggulan-card:nth-child(3) .keunggulan-card-icon { background:#E1F7EE; color:#1A9E6B; }
 
-/* ⬇️ TAMBAHKAN INI */
 .keunggulan-card:nth-child(1) .keunggulan-check-icon { background:#FDEEDD; color:#C97B2E; }
 .keunggulan-card:nth-child(2) .keunggulan-check-icon { background:#E4EBFB; color:#2C4A8C; }
 .keunggulan-card:nth-child(3) .keunggulan-check-icon { background:#E1F7EE; color:#1A9E6B; }
 
-.keunggulan-card h3 { font-size: 18px; margin-bottom: 8px; }
-.keunggulan-card-desc { color: var(--ink-soft); font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
 .keunggulan-card h3 { font-size: 18px; margin-bottom: 8px; }
 .keunggulan-card-desc { color: var(--ink-soft); font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
 
@@ -1165,21 +1246,12 @@ nav {
   to { transform: translateX(-50%); }
 }
 
-/* ================= CTA BANNER v2 — full-bleed wave, tanpa laptop ================= */
+/* ================= CTA BANNER v2 — full-bleed, background asli ================= */
 .cta-banner-outer {
   position: relative;
   overflow: hidden;
 }
-.cta-banner-outer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 1200px 600px at 78% 25%, rgba(184,134,62,.20), transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
 
-/* ⬇️ TAMBAHKAN INI */
 .cta-banner-v2 {
   position: relative;
   z-index: 1;
@@ -1320,20 +1392,27 @@ footer {
   overflow: hidden;
 }
 
-footer::before {
-  content: none;
-}
-
 footer .wrap { position: relative; z-index: 1; }
 footer img { filter: brightness(0) invert(1); opacity: .95; }
 
 .foot-grid {
+  position: relative;
   display: grid;
   gap: 36px;
   padding-bottom: 36px;
-  border-top: 1px solid rgba(184, 134, 62, .28);  /* ← ini bikin ada garis pemisah */
   border-bottom: 1px solid rgba(255,255,255,.09);
   padding-top: 32px;
+}
+
+.foot-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: rgba(184, 134, 62, .28);
 }
 
 @media (min-width: 820px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
@@ -1559,9 +1638,228 @@ a:focus-visible, button:focus-visible {
   padding: 4px 0;
 }
 .nav-dashboard:hover { color: var(--ink); }
+
 .cta-banner-outer--project {
+  position: relative;
+  background-color: #0B1730;
   background-image: url('/images/bg-project.png');
-  background-size: 100%;       /* naikin angka ini kalau masih kurang gede */
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}   
+  margin: -72px -24px 0;
+  padding-bottom: 24px; /* jaga jarak ke foot-grid di bawahnya */
+}
+
+.cta-banner-outer--project::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--bg-deep));
+  pointer-events: none;
+}
+/* ============================================================
+   BISITEL — HERO 3D / LUXURY B VISUAL
+   Badge & responsive rules untuk HeroLogo3D.tsx.
+   (Aturan dasar .hero / .hero-visual / .hero-visual-frame sudah
+   digabung ke bagian HERO di atas, tidak diduplikasi di sini lagi.)
+   ============================================================ */
+
+/* ============================================================
+   BADGE — dark glass card with a thin glowing connector line
+   back to the B, icon + title + short description underneath,
+   matching the gold/blue luxury reference.
+   ============================================================ */
+.b-badge {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 152px;
+  padding: 16px 16px 15px;
+  background: rgba(9, 22, 48, .58);
+  border: 1px solid rgba(90, 151, 255, .24);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #E4ECFF;
+  font-family: var(--font-sans);
+  text-align: left;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 12px 30px rgba(0,0,0,.20);
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Thin glowing line reaching from the badge toward the B. */
+.b-badge::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(90,160,255,0), rgba(90,160,255,.85));
+  box-shadow: 0 0 8px rgba(90,160,255,.55);
+  pointer-events: none;
+}
+
+.b-badge-tl::after,
+.b-badge-bl::after {
+  left: 100%;
+  transform-origin: left center;
+  transform: rotate(14deg);
+}
+
+.b-badge-tr::after,
+.b-badge-br::after {
+  right: 100%;
+  transform-origin: right center;
+  transform: rotate(-14deg);
+  background: linear-gradient(90deg, rgba(90,160,255,.85), rgba(90,160,255,0));
+}
+
+/* Small luminous node at the end of each connector line. */
+.b-badge-tl::before,
+.b-badge-tr::before,
+.b-badge-bl::before,
+.b-badge-br::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7CC0FF;
+  box-shadow: 0 0 0 3px rgba(86,156,255,.14), 0 0 14px rgba(79,157,255,.9);
+}
+
+.b-badge-tl::before,
+.b-badge-bl::before { left: calc(100% + 58px); }
+.b-badge-tr::before,
+.b-badge-br::before { right: calc(100% + 58px); }
+
+@media (max-width: 1180px) {
+  .b-badge::after,
+  .b-badge::before { display: none; }
+}
+
+.b-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(55, 123, 255, .14);
+  color: #6FB4FF;
+  flex-shrink: 0;
+}
+
+.b-badge-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+
+.b-badge-desc {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #9BB0DA;
+}
+
+.b-badge-tl { top: 15%; left: 5%; }
+.b-badge-tr { top: 15%; right: 5%; }
+.b-badge-bl { top: 60%; left: 2%; }
+.b-badge-br { top: 60%; right: 2%; }
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-top: 70px;
+  }
+
+  .hero-visual {
+    min-height: 500px;
+    margin-top: 10px;
+  }
+
+  .hero-visual-frame,
+  .hero-visual-frame > div:first-child {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  .b-badge {
+    display: flex;
+    width: 128px;
+    padding: 13px 13px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .hero-visual-frame,
+  .hero-visual-frame > div:first-child {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .b-badge {
+    width: 112px;
+    padding: 11px 11px 10px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .b-badge-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .b-badge-title { font-size: 12px; }
+  .b-badge-desc { font-size: 10px; }
+
+  .b-badge-tl { top: 12%; left: 0; }
+  .b-badge-tr { top: 12%; right: 0; }
+  .b-badge-bl { top: 64%; left: 0; }
+  .b-badge-br { top: 64%; right: 0; }
+}
+
+/* ============================================================
+   HERO DESKTOP — sedikit lebih cinematic
+   ============================================================ */
+@media (min-width: 1200px) {
+  .hero {
+    padding-top: 74px;
+    padding-bottom: 62px;
+  }
+
+  .hero-layout {
+    min-height: 650px;
+  }
+
+  .hero-visual {
+    min-height: 620px;
+  }
+
+  .hero-visual-frame,
+  .hero-visual-frame > div:first-child {
+    height: 620px;
+    min-height: 620px;
+  }
+
+  .b-badge-tl { top: 13%; left: 3%; }
+  .b-badge-tr { top: 13%; right: 3%; }
+  .b-badge-bl { top: 61%; left: 0; }
+  .b-badge-br { top: 61%; right: 0; }
+}
