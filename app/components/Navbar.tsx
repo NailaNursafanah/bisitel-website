@@ -64,7 +64,7 @@ export default function Navbar() {
 
         {/* LOGO */}
         <a href="/" className="nav-brand">
-          <img src="/images/imageremov.png" alt="BISITEL" />
+          <img src="/images/image2.png" alt="BISITEL" />
         </a>
 
         {/* MENU */}

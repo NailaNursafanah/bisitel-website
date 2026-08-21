@@ -80,37 +80,37 @@ section:not(.hero) {
 .section-desc { color: var(--ink-soft); max-width: 60ch; margin-top: 12px; line-height: 1.7; }
 .section-head { margin-bottom: 48px; }
 
-/* ================= NAVBAR ================= */
+/* ================= NAVBAR (blok tunggal — sudah digabung, tidak ada duplikat) ================= */
 nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: #07142f;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(184,134,62,.22);
 }
-
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 7px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
-.nav-brand img {
-  height: 47px;
-  max-width: 146px;
-}
 
+.nav-brand img {
+  height: 46px;
+  max-width: 220px;
+  filter: brightness(2.2) contrast(1.4) saturate(1.3) drop-shadow(0 0 6px rgba(255,255,255,.2));
+}
 .nav-links {
   display: none;
   gap: 34px;
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink-soft);
+  color: #D9B679;
 }
 
 @media (min-width: 900px) { .nav-links { display: flex; } }
@@ -124,8 +124,87 @@ nav {
   background: var(--gold);
   transition: width .25s ease;
 }
-.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover { color: var(--gold); }
 .nav-links a:hover::after { width: 100%; }
+
+/* ----- Dropdown "About" ----- */
+.nav-dropdown { position: relative; }
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  margin: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #D9B679 !important;
+  cursor: pointer;
+  position: relative;
+  opacity: 1 !important;
+}
+.nav-dropdown-trigger:hover { color: var(--gold) !important; }
+.nav-dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+.nav-dropdown-trigger:hover::after { width: 100%; }
+
+.nav-dropdown-chevron { transition: transform .2s ease; flex-shrink: 0; color: inherit; }
+.nav-dropdown-chevron.is-open { transform: rotate(180deg); }
+
+.nav-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 190px;
+  background: #16234F;
+  border: 1px solid rgba(200,166,110,.18);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 48px -20px rgba(0,0,0,.45);
+  z-index: 60;
+  animation: navDropdownIn .18s ease;
+}
+
+@keyframes navDropdownIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.nav-dropdown-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.nav-dropdown-underline { display: block; width: 100%; height: 1px; background: rgba(255,255,255,.10); margin: 10px 0 12px; }
+
+.nav-dropdown-items { display: flex; flex-direction: column; gap: 10px; }
+.nav-dropdown-items a { font-size: 13.5px; color: #A9B4CC; padding: 2px 0; }
+.nav-dropdown-items a:hover { color: var(--gold); }
+
+/* ----- Dashboard / user / actions ----- */
+.nav-dashboard {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #D9B679;
+  position: relative;
+  padding: 4px 0;
+}
+.nav-dashboard:hover { color: var(--gold); }
 
 .nav-user {
   display: flex;
@@ -133,9 +212,9 @@ nav {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: var(--ink-soft);
+  color: #A9B4CC;
 }
-.nav-user:hover { color: var(--ink); }
+.nav-user:hover { color: #fff; }
 .nav-user-dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--gold);
@@ -169,9 +248,9 @@ nav {
 .btn-outline:hover { background: var(--surface); border-color: var(--gold); }
 
 .btn-login {
-  background: var(--surface-solid);
-  border-color: var(--border-strong);
-  color: var(--ink);
+  background: rgba(255,255,255,.06);
+  border-color: rgba(200,166,110,.35);
+  color: #EFE3C9;
   border-radius: 30px;
 }
 .btn-login svg { color: var(--gold); }
@@ -186,12 +265,12 @@ nav {
 /* ================= HERO ================= */
 .hero {
   position: relative;
-  padding: 85px 24px 65px;
+  padding: 85px 24px 40px;
   display: block;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-  min-height: 760px;
+  min-height: 640px;
   background-color: #07142f;
   background:
     radial-gradient(circle at 76% 50%, rgba(33, 92, 210, .22) 0%, rgba(33, 92, 210, .08) 22%, transparent 48%),
@@ -243,7 +322,7 @@ nav {
   .hero-layout {
     grid-template-columns: .94fr 1.06fr;
     gap: 18px;
-    min-height: 570px;
+    min-height: 480px;
   }
 }
 
@@ -374,10 +453,10 @@ nav {
   .hero-trusted-track { animation: none; }
 }
 
-/* ===== Hero — visual kanan (video B berputar) ===== */
+/* ===== Hero — visual kanan (B 3D di atas pedestal) ===== */
 .hero-visual {
   position: relative;
-  min-height: 570px;
+  min-height: 460px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -428,10 +507,11 @@ nav {
   background: radial-gradient(circle, rgba(184,134,62,.25), transparent 70%);
   filter: blur(10px);
 }
+
 .hero-visual-frame {
   position: relative;
   width: min(100%, 700px);
-  height: 570px;
+  height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -460,7 +540,7 @@ nav {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 570px;
+  min-height: 460px;
   background: transparent !important;
   overflow: visible;
   z-index: 1;
@@ -1087,25 +1167,25 @@ nav {
 
 /* ================= PRODUCT — carousel ================= */
 .spec-carousel { display: flex; align-items: center; gap: 16px; }
-
 .spec-track {
   display: flex;
-  gap: 20px;
+  gap: 28px;              /* sebelumnya 20px */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   padding: 4px 2px;
 }
+
 .spec-track::-webkit-scrollbar { display: none; }
 .spec-card {
   flex: 0 0 auto;
   width: 280px;
   scroll-snap-align: start;
   background: var(--surface-solid);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid rgba(11,23,48,.06);   /* border lebih samar, bukan var(--border) */
+  border-radius: 18px;                     /* dikit lebih bulat, kesan kurang "kotak" */
   padding: 28px;
-  box-shadow: 0 16px 40px -26px rgba(11,23,48,.18);
+  box-shadow: 0 6px 18px -14px rgba(11,23,48,.10); /* shadow jauh lebih tipis dari sebelumnya */
   transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 .spec-card:hover {
@@ -1169,9 +1249,31 @@ nav {
   display: none;
   width: 340px;
   flex-shrink: 0;
+  position: relative;      /* baru */
 }
+.produk-head-visual::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: radial-gradient(circle at 50% 45%, rgba(44,74,140,.14), transparent 70%);
+  filter: blur(22px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.produk-title-accent { color: #1F3A7A; }
 @media (min-width: 900px) { .produk-head-visual { display: block; } }
 .produk-head-visual svg { width: 100%; height: auto; display: block; }
+
+/* ===== Produk Unggulan — visual khusus (ProdukUnggulanVisual.tsx) ===== */
+.pu-visual {
+  display: none;
+  width: 300px;
+  flex-shrink: 0;
+}
+@media (min-width: 900px) { .pu-visual { display: block; } }
+.pu-visual svg { width: 100%; height: auto; display: block; }
+
 /* ===== Produk — strip fitur bawah (dipakai ulang oleh Technology) ===== */
 .produk-features {
   margin-top: 40px;
@@ -1194,11 +1296,10 @@ nav {
   display: flex; align-items: center; justify-content: center;
   border: none;
 }
-.produk-feature:nth-child(1) .produk-feature-icon { background: #E4EBFB; color: #2C4A8C; }
-.produk-feature:nth-child(2) .produk-feature-icon { background: #EFEAFB; color: #7048C7; }
-.produk-feature:nth-child(3) .produk-feature-icon { background: #E1F7EE; color: #1A9E6B; }
-.produk-feature:nth-child(4) .produk-feature-icon { background: #FCE9F3; color: #D6488A; }
-
+.produk-feature:nth-child(1) .produk-feature-icon,
+.produk-feature:nth-child(2) .produk-feature-icon,
+.produk-feature:nth-child(3) .produk-feature-icon,
+.produk-feature:nth-child(4) .produk-feature-icon { background: #E4EBFB; color: #2C4A8C; }
 .produk-feature h4 { font-family: 'Fraunces', serif; font-size: 14.5px; margin: 0 0 4px; color: var(--ink); }
 .produk-feature p { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
 
@@ -1562,83 +1663,6 @@ a:focus-visible, button:focus-visible {
 .client-cta-bar-text p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
 .client-cta-bar-text p strong { color: var(--ink); }
 
-/* ================= NAVBAR — dropdown "About" ================= */
-.nav-dropdown { position: relative; }
-
-.nav-dropdown-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: none;
-  border: none;
-  padding: 4px 0;
-  margin: 0;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  cursor: pointer;
-  position: relative;
-}
-.nav-dropdown-trigger:hover { color: var(--ink); }
-.nav-dropdown-trigger::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: -2px;
-  width: 0; height: 1px;
-  background: var(--gold);
-  transition: width .25s ease;
-}
-.nav-dropdown-trigger:hover::after { width: 100%; }
-
-.nav-dropdown-chevron { transition: transform .2s ease; flex-shrink: 0; }
-.nav-dropdown-chevron.is-open { transform: rotate(180deg); }
-
-.nav-dropdown-panel {
-  position: absolute;
-  top: calc(100% + 16px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 190px;
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 20px;
-  box-shadow: 0 24px 48px -20px rgba(11,23,48,.22);
-  z-index: 60;
-  animation: navDropdownIn .18s ease;
-}
-
-@keyframes navDropdownIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
-}
-
-.nav-dropdown-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.nav-dropdown-underline { display: block; width: 100%; height: 1px; background: var(--border); margin: 10px 0 12px; }
-
-.nav-dropdown-items { display: flex; flex-direction: column; gap: 10px; }
-.nav-dropdown-items a { font-size: 13.5px; color: var(--ink-soft); padding: 2px 0; }
-.nav-dropdown-items a:hover { color: var(--gold); }
-
-.nav-dashboard {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  position: relative;
-  padding: 4px 0;
-}
-.nav-dashboard:hover { color: var(--ink); }
-
 .cta-banner-outer--project {
   position: relative;
   background-color: #0B1730;
@@ -1658,18 +1682,12 @@ a:focus-visible, button:focus-visible {
   background: linear-gradient(to bottom, transparent, var(--bg-deep));
   pointer-events: none;
 }
+
 /* ============================================================
    BISITEL — HERO 3D / LUXURY B VISUAL
    Badge & responsive rules untuk HeroLogo3D.tsx.
-   (Aturan dasar .hero / .hero-visual / .hero-visual-frame sudah
-   digabung ke bagian HERO di atas, tidak diduplikasi di sini lagi.)
    ============================================================ */
 
-/* ============================================================
-   BADGE — dark glass card with a thin glowing connector line
-   back to the B, icon + title + short description underneath,
-   matching the gold/blue luxury reference.
-   ============================================================ */
 .b-badge {
   position: absolute;
   display: flex;
@@ -1694,7 +1712,6 @@ a:focus-visible, button:focus-visible {
   pointer-events: none;
 }
 
-/* Thin glowing line reaching from the badge toward the B. */
 .b-badge::after {
   content: "";
   position: absolute;
@@ -1721,7 +1738,6 @@ a:focus-visible, button:focus-visible {
   background: linear-gradient(90deg, rgba(90,160,255,.85), rgba(90,160,255,0));
 }
 
-/* Small luminous node at the end of each connector line. */
 .b-badge-tl::before,
 .b-badge-tr::before,
 .b-badge-bl::before,
@@ -1781,7 +1797,7 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 900px) {
   .hero {
-    min-height: auto;
+    min-height: 82vh;
     padding-top: 70px;
   }
 
@@ -1841,21 +1857,21 @@ a:focus-visible, button:focus-visible {
 @media (min-width: 1200px) {
   .hero {
     padding-top: 74px;
-    padding-bottom: 62px;
+    padding-bottom: 36px;
   }
 
   .hero-layout {
-    min-height: 650px;
+    min-height: 540px;
   }
 
   .hero-visual {
-    min-height: 620px;
+    min-height: 520px;
   }
 
   .hero-visual-frame,
   .hero-visual-frame > div:first-child {
-    height: 620px;
-    min-height: 620px;
+    height: 520px;
+    min-height: 520px;
   }
 
   .b-badge-tl { top: 13%; left: 3%; }

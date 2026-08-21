@@ -10,81 +10,89 @@ import {
 import { useRef } from 'react';
 import * as THREE from 'three';
 
-const LAYER_COUNT = 3;
+/* ============================================================
+   CONFIG
+   ============================================================ */
 
-const BASE_SIZE = 2.9;
-const SIZE_STEP = 0.46;
-const LAYER_HEIGHT = 0.32;
-const LAYER_GAP = 0.06;
+const IDLE_SPIN = true;
+const IDLE_SPIN_SPEED = (Math.PI * 2) / 60;
+const REST_ROTATION_Y = -0.42;
 
-const GOLD = '#C89A4B';
-const NAVY = '#17366F';
-const NAVY_DEEP = '#071A3D';
+const GOLD = '#D9A84E';
+const GOLD_GLOW = '#FFC876';
+const NAVY = '#0E1F45';
+const NAVY_DEEP = '#08183A';
+const NAVY_TOP = '#0F2755';
 
 /* ============================================================
    3D B
+   - Sedikit diperkecil
+   - Posisi diturunkan
    ============================================================ */
 
 function LuxuryB() {
   const groupRef = useRef<THREE.Group>(null!);
 
   useFrame((_, delta) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += delta * ((Math.PI * 2) / 18);
+    if (groupRef.current && IDLE_SPIN) {
+      groupRef.current.rotation.y += delta * IDLE_SPIN_SPEED;
     }
   });
 
   return (
     <group
       ref={groupRef}
-      position={[0, 1.72, 0]}
-      scale={[1.05, 1.5, 1.05]}
+      position={[0, 1.48, 0]}
+      rotation={[0, REST_ROTATION_Y, 0]}
+      scale={[0.95, 1.34, 0.95]}
     >
-      {/* BLUE FACE */}
+      {/* NAVY FACE */}
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
           size={0.95}
-          height={0.36}
+          height={0.34}
           curveSegments={32}
           bevelEnabled
-          bevelThickness={0.055}
-          bevelSize={0.028}
-          bevelSegments={12}
+          bevelThickness={0.022}
+          bevelSize={0.01}
+          bevelSegments={6}
         >
           B
 
           <meshPhysicalMaterial
             color={NAVY}
-            metalness={0.72}
-            roughness={0.18}
-            clearcoat={1}
-            clearcoatRoughness={0.08}
-            envMapIntensity={2.2}
+            metalness={0.4}
+            roughness={0.32}
+            clearcoat={0.7}
+            clearcoatRoughness={0.18}
+            envMapIntensity={1.3}
           />
         </Text3D>
       </Center>
 
-      {/* GOLD OUTER EDGE */}
+      {/* GOLD RIM */}
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
           size={0.95}
-          height={0.385}
+          height={0.352}
           curveSegments={32}
           bevelEnabled
-          bevelThickness={0.065}
-          bevelSize={0.045}
-          bevelSegments={12}
+          bevelThickness={0.024}
+          bevelSize={0.012}
+          bevelSegments={6}
         >
           B
 
           <meshPhysicalMaterial
             color={GOLD}
-            metalness={0.9}
-            roughness={0.22}
+            emissive={GOLD_GLOW}
+            emissiveIntensity={0.35}
+            metalness={0.95}
+            roughness={0.18}
             side={THREE.BackSide}
-            envMapIntensity={2.4}
+            envMapIntensity={2.6}
           />
         </Text3D>
       </Center>
@@ -93,101 +101,66 @@ function LuxuryB() {
 }
 
 /* ============================================================
-   ROUNDED TIER
+   PEDESTAL TIER
    ============================================================ */
 
-function MarbleTier({
+function PedestalTier({
   size,
   height,
   y,
+  glow = false,
 }: {
   size: number;
   height: number;
   y: number;
+  glow?: boolean;
 }) {
-  /*
-    Ini bagian utama yang diubah.
-
-    Reference:
-    - kotak agak rounded
-    - bukan rounded berlebihan
-    - dark navy
-    - edge memantulkan cahaya biru
-  */
-
-  const radius = 0.075;
-  const smoothness = 5;
-
-  /*
-    Gold trim dibuat sangat tipis supaya tidak terlihat
-    seperti garis emas besar.
-  */
-  const trimHeight = 0.025;
+  const radius = 0.05;
+  const smoothness = 4;
+  const trimHeight = glow ? 0.05 : 0.03;
 
   return (
     <group position={[0, y, 0]}>
 
-      {/* =====================================================
-          MAIN DARK NAVY TIER
-          ===================================================== */}
-
+      {/* BADAN UTAMA */}
       <RoundedBox
         args={[size, height, size]}
         radius={radius}
         smoothness={smoothness}
         bevelSegments={4}
-        creaseAngle={0.5}
       >
         <meshPhysicalMaterial
           color={NAVY_DEEP}
-          metalness={0.48}
-          roughness={0.27}
-          clearcoat={0.85}
-          clearcoatRoughness={0.16}
-          envMapIntensity={1.8}
+          metalness={0.6}
+          roughness={0.16}
+          clearcoat={1}
+          clearcoatRoughness={0.08}
+          envMapIntensity={2.2}
         />
       </RoundedBox>
 
-
-      {/* =====================================================
-          SUBTLE BLUE TOP SURFACE
-          Membuat bagian atas tidak hitam mati,
-          tetapi juga tidak biru terang.
-          ===================================================== */}
-
+      {/* PERMUKAAN ATAS */}
       <RoundedBox
-        args={[
-          size - 0.025,
-          0.018,
-          size - 0.025,
-        ]}
-        radius={0.055}
-        smoothness={4}
+        args={[size - 0.03, 0.02, size - 0.03]}
+        radius={0.04}
+        smoothness={3}
         bevelSegments={3}
         position={[0, height / 2 - 0.012, 0]}
       >
         <meshPhysicalMaterial
-          color="#102C60"
-          metalness={0.42}
+          color={NAVY_TOP}
+          metalness={0.4}
           roughness={0.25}
           clearcoat={1}
           clearcoatRoughness={0.12}
-          envMapIntensity={1.7}
+          envMapIntensity={1.8}
         />
       </RoundedBox>
 
-
-      {/* =====================================================
-          GOLD BOTTOM EDGE
-          ===================================================== */}
-
+      {/* GOLD STRIP */}
       <RoundedBox
-        args={[
-          size + 0.012,
-          trimHeight,
-          size + 0.012,
-        ]}
-        radius={0.035}
+        args={[size + 0.02, trimHeight, size + 0.02]}
+        radius={0.03}
         smoothness={3}
         bevelSegments={3}
         position={[
@@ -198,74 +171,73 @@ function MarbleTier({
       >
         <meshPhysicalMaterial
           color={GOLD}
-          metalness={0.92}
-          roughness={0.2}
-          clearcoat={0.75}
-          clearcoatRoughness={0.12}
-          envMapIntensity={2.2}
+          emissive={GOLD_GLOW}
+          emissiveIntensity={glow ? 1.6 : 0.5}
+          metalness={0.95}
+          roughness={0.08}
+          clearcoat={1}
+          clearcoatRoughness={0.04}
+          envMapIntensity={2.8}
         />
       </RoundedBox>
 
+      {/* GOLD LIGHT */}
+      {glow && (
+        <pointLight
+          position={[0, -height / 2, size / 2 + 0.15]}
+          intensity={1.4}
+          distance={2.5}
+          color={GOLD_GLOW}
+        />
+      )}
     </group>
   );
 }
-
 
 /* ============================================================
-   STATIC TIERS
+   PEDESTAL
+   - Ukuran kotak diperkecil
+   - Tetap 2 tingkat
    ============================================================ */
 
-function StaticTiers() {
-  const layers = Array.from(
-    { length: LAYER_COUNT },
-    (_, i) => ({
-      size: BASE_SIZE - i * SIZE_STEP,
+function Pedestal() {
+  const BASE_SIZE = 2.75;
+  const BASE_HEIGHT = 0.30;
 
-      /*
-        Sedikit lebih rapat supaya hasilnya
-        seperti pedestal luxury pada reference.
-      */
-      y: i * (LAYER_HEIGHT + LAYER_GAP),
-
-      key: i,
-    })
-  );
+  const TOP_SIZE = 2.05;
+  const TOP_HEIGHT = 0.20;
 
   return (
-    <group rotation={[0, -0.45, 0]}>
-      {layers.map((layer) => (
-        <MarbleTier
-          key={layer.key}
-          size={layer.size}
-          height={LAYER_HEIGHT}
-          y={layer.y}
-        />
-      ))}
+    <group rotation={[0, REST_ROTATION_Y, 0]}>
+      <PedestalTier
+        size={BASE_SIZE}
+        height={BASE_HEIGHT}
+        y={0}
+        glow
+      />
+
+      <PedestalTier
+        size={TOP_SIZE}
+        height={TOP_HEIGHT}
+        y={BASE_HEIGHT / 2 + TOP_HEIGHT / 2}
+      />
     </group>
   );
 }
-
 
 /* ============================================================
    SCENE
+   - Seluruh objek diturunkan sedikit
    ============================================================ */
 
 function SceneWrapper() {
   return (
-    <group position={[0, -0.35, 0]}>
-
-      {/* B */}
-      <group rotation={[0, -0.45, 0]}>
-        <LuxuryB />
-      </group>
-
-      {/* 3 rounded tiers */}
-      <StaticTiers />
-
+    <group position={[0, -0.62, 0]}>
+      <LuxuryB />
+      <Pedestal />
     </group>
   );
 }
-
 
 /* ============================================================
    HERO LOGO 3D
@@ -281,11 +253,10 @@ export default function HeroLogo3D() {
         position: 'relative',
       }}
     >
-
       <Canvas
         camera={{
-          position: [3.8, 2.9, 8.1],
-          fov: 34,
+          position: [3.2, 2.15, 7.3],
+          fov: 30,
         }}
         gl={{
           alpha: true,
@@ -295,86 +266,54 @@ export default function HeroLogo3D() {
         style={{
           background: 'transparent',
           display: 'block',
+          position: 'relative',
+          zIndex: 1,
         }}
       >
+        {/* BASE LIGHT */}
+        <ambientLight intensity={0.24} />
 
-        {/* ==================================================
-            AMBIENT
-            ================================================== */}
-
-        <ambientLight intensity={0.22} />
-
-
-        {/* ==================================================
-            MAIN SOFT WHITE / BLUE LIGHT
-            ================================================== */}
-
+        {/* MAIN LIGHT */}
         <pointLight
           position={[3.5, 4.5, 5]}
-          intensity={2.8}
+          intensity={2.6}
           color="#DCE8FF"
         />
 
-
-        {/* ==================================================
-            BLUE LEFT RIM
-            ================================================== */}
-
+        {/* BLUE SIDE LIGHT */}
         <pointLight
           position={[-4, 1.5, 1]}
-          intensity={3.2}
-          color="#276BFF"
+          intensity={3.8}
+          color="#2E6BFF"
         />
 
-
-        {/* ==================================================
-            BLUE FRONT LIGHT
-            Membantu edge tier terlihat.
-            ================================================== */}
-
+        {/* FRONT BLUE LIGHT */}
         <pointLight
           position={[0, 0.2, 4]}
-          intensity={2.2}
+          intensity={2}
           color="#3978FF"
         />
 
-
-        {/* ==================================================
-            SOFT GOLD LIGHT
-            ================================================== */}
-
+        {/* GOLD LIGHT */}
         <pointLight
-          position={[2, 1.5, 2]}
-          intensity={0.9}
-          color="#C89A4B"
+          position={[2, 1.2, 2]}
+          intensity={1.1}
+          color={GOLD}
         />
 
-
-        {/* ==================================================
-            TOP LIGHT
-            ================================================== */}
-
+        {/* WHITE TOP LIGHT */}
         <directionalLight
           position={[-2, 6, 4]}
           intensity={0.9}
           color="#FFFFFF"
         />
 
-
-        {/* ==================================================
-            BLUE BACK/RIM LIGHT
-            ================================================== */}
-
+        {/* BLUE RIM LIGHT */}
         <directionalLight
           position={[4, 2, -4]}
-          intensity={1.4}
+          intensity={2}
           color="#245EFF"
         />
-
-
-        {/* ==================================================
-            ENVIRONMENT
-            ================================================== */}
 
         <Environment
           preset="apartment"
@@ -382,133 +321,8 @@ export default function HeroLogo3D() {
           background={false}
         />
 
-
-        {/* ==================================================
-            OBJECT
-            ================================================== */}
-
         <SceneWrapper />
-
       </Canvas>
-
-
-      {/* ======================================================
-          SECURE
-          ====================================================== */}
-
-      <div className="b-badge b-badge-tl">
-
-        <div className="b-badge-icon">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M12 3l7 3v6c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3Z"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        <span>Secure</span>
-
-      </div>
-
-
-      {/* ======================================================
-          MODULAR
-          ====================================================== */}
-
-      <div className="b-badge b-badge-tr">
-
-        <div className="b-badge-icon">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M9 6L3 12L9 18M15 6L21 12L15 18"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        <span>Modular</span>
-
-      </div>
-
-
-      {/* ======================================================
-          SCALABLE
-          ====================================================== */}
-
-      <div className="b-badge b-badge-bl">
-
-        <div className="b-badge-icon">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.1 4 4 0 0 0 7 18Z"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        <span>Scalable</span>
-
-      </div>
-
-
-      {/* ======================================================
-          RELIABLE
-          ====================================================== */}
-
-      <div className="b-badge b-badge-br">
-
-        <div className="b-badge-icon">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <rect
-              x="5"
-              y="10"
-              width="14"
-              height="10"
-              rx="2"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            />
-
-            <path
-              d="M8 10V7a4 4 0 0 1 8 0v3"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            />
-          </svg>
-        </div>
-
-        <span>Reliable</span>
-
-      </div>
-
     </div>
   );
 }

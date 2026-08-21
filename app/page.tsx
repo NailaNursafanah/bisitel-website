@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactElement } from 'react';
 import Link from 'next/link';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ProdukVisual from './components/ProdukVisual';
 const arsitektur = [
   { label: 'Konsep', desc: '3-Tier Web Architecture yang modular dan fleksibel untuk berbagai kebutuhan bisnis perbankan.', tag: 'Web Architecture', icon: 'layers' },
   { label: 'Operating System', desc: 'Server Linux (RHEL / CentOS / Ubuntu) dan Windows Server untuk performa dan stabilitas optimal.', tag: 'Linux, Windows', icon: 'server' },
@@ -456,70 +457,7 @@ function ClientLogo({ item }: { item: (typeof klien)[number] }) {
     </div>
   );
 }
-function DecorativeVisual() {
-  return (
-    <div className="produk-head-visual" aria-hidden="true">
-      <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="cubeGlow2" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stopColor="#B9C7F2" stopOpacity=".55" />
-            <stop offset="100%" stopColor="#B9C7F2" stopOpacity="0" />
-          </radialGradient>
-        </defs>
 
-        {/* glow lembut di belakang */}
-        <ellipse cx="200" cy="150" rx="180" ry="140" fill="url(#cubeGlow2)" />
-
-        {/* orbit putus-putus */}
-        <ellipse cx="200" cy="158" rx="140" ry="118" fill="none" stroke="#2C4A8C" strokeOpacity=".22" strokeWidth="1.4" strokeDasharray="3 7" />
-
-        {/* garis penghubung ke tiap badge */}
-        <path d="M200 150 L94 64" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
-        <path d="M200 150 L306 64" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
-        <path d="M200 150 L66 214" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
-        <path d="M200 150 L334 214" stroke="#2C4A8C" strokeOpacity=".3" strokeWidth="1.3" strokeDasharray="2 5" />
-
-        {/* platform bawah + shadow */}
-        <ellipse cx="200" cy="222" rx="82" ry="14" fill="#2C4A8C" opacity=".10" />
-        <rect x="140" y="192" width="120" height="30" rx="15" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
-
-        {/* logo mengambang di tengah */}
-        <g filter="url(#logoShadow)">
-          <rect x="164" y="112" width="72" height="72" rx="20" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.4" />
-          <rect x="184" y="132" width="14" height="14" rx="3" fill="#2C4A8C" />
-          <rect x="202" y="132" width="14" height="14" rx="3" fill="#2C4A8C" />
-          <rect x="184" y="150" width="14" height="14" rx="3" fill="#8C6A2F" />
-          <rect x="202" y="150" width="14" height="14" rx="3" fill="#B8863E" />
-        </g>
-
-        {/* badge — bank (kiri atas) */}
-        <g>
-          <rect x="72" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <path d="M85 68.5 h18 M87 68.5 v-9 M94 68.5 v-9 M101 68.5 v-9 M85 59.5 L94 52 L103 59.5" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        {/* badge — mobile (kanan atas) */}
-        <g>
-          <rect x="284" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <rect x="298" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
-          <line x1="304" y1="72" x2="308" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
-        </g>
-        {/* badge — card (kiri bawah) */}
-        <g>
-          <rect x="44" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <rect x="55" y="203" width="22" height="16" rx="2.5" stroke="#2C4A8C" strokeWidth="1.6" />
-          <line x1="55" y1="209" x2="77" y2="209" stroke="#2C4A8C" strokeWidth="1.6" />
-          <line x1="59" y1="215" x2="66" y2="215" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
-        </g>
-        {/* badge — clock (kanan bawah) */}
-        <g>
-          <rect x="312" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-          <circle cx="334" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
-          <path d="M334 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </svg>
-    </div>
-  );
-}   
 export default function Home() {
   const produkTrackRef = useRef<HTMLDivElement>(null);
   const scrollProduk = (dir: number) => {
@@ -756,68 +694,7 @@ export default function Home() {
     <p className="section-desc">Modul aplikasi yang mendukung seluruh siklus operasional bank atau koperasi secara end-to-end.</p>
   </div>
 
- <div className="produk-head-visual" aria-hidden="true">
-  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="cubeGlow" cx="50%" cy="45%" r="55%">
-        <stop offset="0%" stopColor="#B9C7F2" stopOpacity=".55" />
-        <stop offset="100%" stopColor="#B9C7F2" stopOpacity="0" />
-      </radialGradient>
-    </defs>
-
-    {/* glow */}
-    <ellipse cx="200" cy="150" rx="180" ry="140" fill="url(#cubeGlow)" />
-
-    {/* orbit */}
-    <ellipse cx="200" cy="160" rx="185" ry="88" fill="none" stroke="#2C4A8C" strokeOpacity=".28" strokeWidth="1.4" strokeDasharray="3 7" />
-
-    {/* platform shadow */}
-    <ellipse cx="200" cy="222" rx="105" ry="18" fill="#2C4A8C" opacity=".10" />
-
-    {/* platform */}
-    <path d="M200 194 L300 220 L200 246 L100 220 Z" fill="#F4F6FC" stroke="#DCE2F2" strokeWidth="1.2" />
-
-    {/* ===== cube top face (4 facets) ===== */}
-    <path d="M200 60 L170 76 L200 92 L230 76 Z" fill="#D6DFFA" />
-    <path d="M230 76 L260 92 L230 108 L200 92 Z" fill="#C3D0F7" />
-    <path d="M170 76 L140 92 L170 108 L200 92 Z" fill="#C3D0F7" />
-    <path d="M200 92 L230 108 L200 124 L170 108 Z" fill="#AFC0F2" />
-
-    {/* ===== cube left face (4 facets) ===== */}
-    <path d="M140 92 L170 108 L170 150 L140 134 Z" fill="#7E93DE" />
-    <path d="M170 108 L200 124 L200 166 L170 150 Z" fill="#6A82D6" />
-    <path d="M140 134 L170 150 L170 192 L140 176 Z" fill="#6A82D6" />
-    <path d="M170 150 L200 166 L200 208 L170 192 Z" fill="#5872CC" />
-
-    {/* ===== cube right face (4 facets) ===== */}
-    <path d="M230 108 L260 92 L260 134 L230 150 Z" fill="#4C64BE" />
-    <path d="M200 124 L230 108 L230 150 L200 166 Z" fill="#3E54AC" />
-    <path d="M230 150 L260 134 L260 176 L230 192 Z" fill="#3E54AC" />
-    <path d="M200 166 L230 150 L230 192 L200 208 Z" fill="#33469C" />
-
-    {/* ===== badges ===== */}
-    <g>
-      <rect x="72" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-      <path d="M85 68.5 h18 M87 68.5 v-9 M94 68.5 v-9 M101 68.5 v-9 M85 59.5 L94 52 L103 59.5" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-    <g>
-      <rect x="288" y="42" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-      <rect x="302" y="51" width="16" height="26" rx="3" stroke="#2C4A8C" strokeWidth="1.6" />
-      <line x1="308" y1="72" x2="312" y2="72" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
-    </g>
-    <g>
-      <rect x="44" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-      <rect x="55" y="203" width="22" height="16" rx="2.5" stroke="#2C4A8C" strokeWidth="1.6" />
-      <line x1="55" y1="209" x2="77" y2="209" stroke="#2C4A8C" strokeWidth="1.6" />
-      <line x1="59" y1="215" x2="66" y2="215" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" />
-    </g>
-    <g>
-      <rect x="316" y="192" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
-      <circle cx="338" cy="214" r="10.5" stroke="#2C4A8C" strokeWidth="1.6" />
-      <path d="M338 208 v6.5 l4.5 3" stroke="#2C4A8C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  </svg>
-</div>
+ <ProdukVisual />
 </div>
 
           <div className="spec-carousel fade">
@@ -987,10 +864,9 @@ export default function Home() {
     <div className="section-head produk-head fade">
       <div className="produk-head-text">
         <div className="kicker">Fitur Unggulan</div>
-        <h2 className="section-title">Produk Unggulan</h2>
+        <h2 className="section-title">Keunggulan Platform Kami</h2>
         <p className="section-desc">Transaksi & penagihan langsung dari smartphone, kapan saja dan di mana saja.</p>
       </div>
-      <DecorativeVisual />
     </div>
 
     <div className="keunggulan-card-grid fade">
