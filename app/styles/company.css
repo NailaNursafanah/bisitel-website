@@ -80,15 +80,15 @@ section:not(.hero) {
 .section-desc { color: var(--ink-soft); max-width: 60ch; margin-top: 12px; line-height: 1.7; }
 .section-head { margin-bottom: 48px; }
 
-/* ================= NAVBAR (blok tunggal — sudah digabung, tidak ada duplikat) ================= */
+/* ================= NAVBAR ================= */
 nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #07142f;
+  background: #030814;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(184,134,62,.22);
+  border-bottom: 1px solid rgba(46,107,255,.14);
 }
 .nav-inner {
   max-width: 1120px;
@@ -271,11 +271,11 @@ nav {
   max-width: 100%;
   overflow: hidden;
   min-height: 640px;
-  background-color: #07142f;
+  background-color: #030814;
   background:
-    radial-gradient(circle at 76% 50%, rgba(33, 92, 210, .22) 0%, rgba(33, 92, 210, .08) 22%, transparent 48%),
-    radial-gradient(circle at 88% 68%, rgba(20, 96, 255, .12) 0%, transparent 35%),
-    linear-gradient(115deg, #06142f 0%, #071936 46%, #031027 100%);
+    radial-gradient(circle at 76% 50%, rgba(33, 92, 210, .16) 0%, rgba(33, 92, 210, .06) 22%, transparent 48%),
+    radial-gradient(circle at 88% 68%, rgba(20, 96, 255, .09) 0%, transparent 35%),
+    linear-gradient(115deg, #030814 0%, #04101f 46%, #010509 100%);
 }
 
 .hero::before {
@@ -300,12 +300,12 @@ nav {
   inset: 0;
   background:
     linear-gradient(90deg,
-      rgba(5, 17, 43, .98) 0%,
-      rgba(5, 17, 43, .82) 31%,
-      rgba(5, 17, 43, .30) 55%,
-      rgba(5, 17, 43, .04) 82%,
-      rgba(5, 17, 43, .08) 100%),
-    radial-gradient(circle at 76% 55%, transparent 0 25%, rgba(2, 12, 30, .18) 62%, rgba(2, 12, 30, .35) 100%);
+      rgba(2, 6, 16, .98) 0%,
+      rgba(2, 6, 16, .85) 31%,
+      rgba(2, 6, 16, .35) 55%,
+      rgba(2, 6, 16, .06) 82%,
+      rgba(2, 6, 16, .10) 100%),
+    radial-gradient(circle at 76% 55%, transparent 0 25%, rgba(1, 6, 14, .22) 62%, rgba(1, 6, 14, .4) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -373,9 +373,22 @@ nav {
 .hero-lede { color: #C3CADD; font-size: 16px; line-height: 1.8; max-width: 46ch; margin: 0; }
 
 .cta-row { display: flex; justify-content: flex-start; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
-.hero .btn { border-radius: 999px; }
-.hero .btn-outline { border-color: rgba(255,255,255,.28); color: #fff; }
-.hero .btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+.hero .btn { border-radius: 999px; font-family: var(--font-sans); }
+
+.hero .btn-primary {
+  background: linear-gradient(135deg, #2E6BFF 0%, #1746C2 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 10px 26px -10px rgba(46, 107, 255, .55);
+}
+.hero .btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -12px rgba(46, 107, 255, .65);
+}
+
+.hero .btn-outline { border-color: rgba(255,255,255,.24); color: #fff; font-weight: 600; }
+.hero .btn-outline:hover { background: rgba(46,107,255,.1); border-color: #2E6BFF; }
 
 .btn-play-icon {
   display: inline-flex;
@@ -1169,7 +1182,7 @@ nav {
 .spec-carousel { display: flex; align-items: center; gap: 16px; }
 .spec-track {
   display: flex;
-  gap: 28px;              /* sebelumnya 20px */
+  gap: 28px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -1182,10 +1195,10 @@ nav {
   width: 280px;
   scroll-snap-align: start;
   background: var(--surface-solid);
-  border: 1px solid rgba(11,23,48,.06);   /* border lebih samar, bukan var(--border) */
-  border-radius: 18px;                     /* dikit lebih bulat, kesan kurang "kotak" */
+  border: 1px solid rgba(11,23,48,.06);
+  border-radius: 18px;
   padding: 28px;
-  box-shadow: 0 6px 18px -14px rgba(11,23,48,.10); /* shadow jauh lebih tipis dari sebelumnya */
+  box-shadow: 0 6px 18px -14px rgba(11,23,48,.10);
   transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 .spec-card:hover {
@@ -1249,7 +1262,7 @@ nav {
   display: none;
   width: 340px;
   flex-shrink: 0;
-  position: relative;      /* baru */
+  position: relative;
 }
 .produk-head-visual::before {
   content: "";
@@ -1671,7 +1684,7 @@ a:focus-visible, button:focus-visible {
   background-position: center;
   background-repeat: no-repeat;
   margin: -72px -24px 0;
-  padding-bottom: 24px; /* jaga jarak ke foot-grid di bawahnya */
+  padding-bottom: 24px;
 }
 
 .cta-banner-outer--project::after {
