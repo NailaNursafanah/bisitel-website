@@ -567,9 +567,10 @@ export default function Home() {
             {heroFeatures.map((f) => (
               <div className="hero-feature" key={f.title}>
                 <div className="hero-feature-icon">{produkFeatureIcons[f.icon]}</div>
-                <div>
+                <div className="hero-feature-body">
                   <h4>{f.title}</h4>
                   <p>{f.desc}</p>
+                  <span className="hero-feature-rule" aria-hidden="true" />
                 </div>
               </div>
             ))}

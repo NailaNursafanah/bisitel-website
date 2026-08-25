@@ -1,58 +1,51 @@
 'use client';
 
 import { Canvas, useFrame } from '@react-three/fiber';
-import {
-  Center,
-  Text3D,
-  Environment,
-  RoundedBox,
-} from '@react-three/drei';
+import { Center, Text3D, Environment } from '@react-three/drei';
+import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { useRef } from 'react';
 import * as THREE from 'three';
 
 /* ============================================================
-   CONFIG
-   - Skema warna diganti total: biru monokrom flat (tanpa gold),
-     mengikuti referensi "heronya elegan" dari instruktur.
+   CONFIG — FINAL v5
+   - B sekarang berputar penuh 360° terus-menerus.
+   - Posisi B diturunkan (lebih dekat ke podium).
+   - Badge: kotak + ikon + label, mengambang (floating) pelan,
+     dihubungkan ke B lewat garis elbow (siku) bertitik biru,
+     meniru referensi terbaru.
    ============================================================ */
 
-const IDLE_SPIN = true;
-const IDLE_SPIN_SPEED = (Math.PI * 2) / 60;
-const REST_ROTATION_Y = -0.42;
+const ROTATION_SPEED = 0.35; // rad/detik → ±1 putaran penuh tiap ~18 detik
 
-/* --- Palet biru monokrom (menggantikan GOLD/GOLD_GLOW) --- */
-const BLUE_DEEP = '#050C1E';   // dasar pedestal tergelap, hampir hitam
-const BLUE_BASE = '#1E56D6';   // badan B — biru cyan terang seperti kaca menyala
-const BLUE_RIM = '#4FD1FF';    // rim/aksen B & trim pedestal — cyan terang
-const BLUE_GLOW = '#8FE6FF';   // glow terang (menggantikan GOLD_GLOW)
-const NAVY_TOP = '#102550';
+export const BLUE_DEEP = '#01040D';
+export const NAVY_TOP = '#03081C';
 
-/* ============================================================
-   3D B
-   ============================================================ */
+// Wajah depan huruf B — digelapkan (dulu cyan terang)
+export const B_FACE_DARK = '#0A1B3D';
+export const B_FACE_DARK_DEEP = '#050D22';
+
+// Lapisan rim/edge — GOLD
+export const GOLD_EDGE = '#B8863E';
+export const GOLD_EDGE_BRIGHT = '#E4C98E';
+export const GOLD_GLOW = '#F0D9A6';
 
 function LuxuryB() {
   const groupRef = useRef<THREE.Group>(null!);
 
   useFrame((_, delta) => {
-    if (groupRef.current && IDLE_SPIN) {
-      groupRef.current.rotation.y += delta * IDLE_SPIN_SPEED;
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * ROTATION_SPEED;
     }
   });
 
   return (
-    <group
-      ref={groupRef}
-      position={[0, 1.48, 0]}
-      rotation={[0, REST_ROTATION_Y, 0]}
-      scale={[0.95, 1.34, 0.95]}
-    >
-      {/* BADAN B — biru gelap */}
+    <group ref={groupRef} position={[0, 1.25, 0]} scale={[1, 1.4, 1]}>
+      {/* Wajah depan — navy gelap, glossy */}
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
           size={0.95}
-          height={0.34}
+          height={0.36}
           curveSegments={32}
           bevelEnabled
           bevelThickness={0.022}
@@ -61,27 +54,27 @@ function LuxuryB() {
         >
           B
           <meshPhysicalMaterial
-            color={BLUE_BASE}
-            transmission={0.55}
+            color={B_FACE_DARK}
+            transmission={0.35}
             thickness={0.9}
             ior={1.4}
-            roughness={0.08}
-            metalness={0}
-            clearcoat={0.4}
+            roughness={0.1}
+            metalness={0.05}
+            clearcoat={0.6}
             clearcoatRoughness={0.1}
-            emissive={BLUE_RIM}
+            emissive={B_FACE_DARK_DEEP}
             emissiveIntensity={0.18}
-            envMapIntensity={0.9}
+            envMapIntensity={1.0}
           />
         </Text3D>
       </Center>
 
-      {/* RIM B — tepi biru menyala (edge-light, bukan kaca) */}
+      {/* Lapisan rim — gold, tampil di siluet/tepi huruf */}
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
           size={0.95}
-          height={0.352}
+          height={0.376}
           curveSegments={32}
           bevelEnabled
           bevelThickness={0.024}
@@ -90,13 +83,13 @@ function LuxuryB() {
         >
           B
           <meshPhysicalMaterial
-            color={BLUE_RIM}
-            emissive={BLUE_GLOW}
-            emissiveIntensity={0.9}
-            metalness={0.1}
-            roughness={0.25}
+            color={GOLD_EDGE}
+            emissive={GOLD_GLOW}
+            emissiveIntensity={1.1}
+            metalness={0.25}
+            roughness={0.22}
             side={THREE.BackSide}
-            envMapIntensity={0.6}
+            envMapIntensity={0.7}
           />
         </Text3D>
       </Center>
@@ -105,124 +98,76 @@ function LuxuryB() {
 }
 
 /* ============================================================
-   PEDESTAL TIER
+   PEDESTAL — rim gold, senada dengan huruf B
    ============================================================ */
 
-function PedestalTier({
-  size,
+function PedestalRing({
+  radius,
   height,
   y,
   glow = false,
 }: {
-  size: number;
+  radius: number;
   height: number;
   y: number;
   glow?: boolean;
 }) {
-  const radius = 0.05;
-  const smoothness = 4;
-  const trimHeight = glow ? 0.05 : 0.03;
-
   return (
     <group position={[0, y, 0]}>
-      {/* BADAN UTAMA */}
-      <RoundedBox
-        args={[size, height, size]}
-        radius={radius}
-        smoothness={smoothness}
-        bevelSegments={4}
-      >
+      <mesh>
+        <cylinderGeometry args={[radius, radius, height, 64]} />
         <meshPhysicalMaterial
           color={BLUE_DEEP}
-          metalness={0.3}
-          roughness={0.28}
-          clearcoat={0.4}
-          clearcoatRoughness={0.15}
+          metalness={0.4}
+          roughness={0.22}
+          clearcoat={0.5}
+          clearcoatRoughness={0.12}
           envMapIntensity={1.0}
         />
-      </RoundedBox>
+      </mesh>
 
-      {/* PERMUKAAN ATAS */}
-      <RoundedBox
-        args={[size - 0.03, 0.02, size - 0.03]}
-        radius={0.04}
-        smoothness={3}
-        bevelSegments={3}
-        position={[0, height / 2 - 0.012, 0]}
-      >
+      {/* rim tipis menyala gold di tepi bawah tiap tingkat */}
+      <mesh position={[0, -height / 2 + 0.008, 0]}>
+        <cylinderGeometry args={[radius + 0.015, radius + 0.015, 0.016, 64]} />
         <meshPhysicalMaterial
-          color={NAVY_TOP}
-          metalness={0.25}
-          roughness={0.32}
-          clearcoat={0.4}
-          clearcoatRoughness={0.15}
-          envMapIntensity={0.9}
-        />
-      </RoundedBox>
-
-      {/* STRIP AKSEN BIRU — menggantikan gold strip */}
-      <RoundedBox
-        args={[size + 0.02, trimHeight, size + 0.02]}
-        radius={0.03}
-        smoothness={3}
-        bevelSegments={3}
-        position={[0, -height / 2 + trimHeight / 2, 0]}
-      >
-        <meshPhysicalMaterial
-          color={BLUE_RIM}
-          emissive={BLUE_GLOW}
-          emissiveIntensity={glow ? 1.6 : 0.55}
-          metalness={0.2}
+          color={GOLD_EDGE}
+          emissive={GOLD_EDGE_BRIGHT}
+          emissiveIntensity={glow ? 2.2 : 0.85}
+          metalness={0.3}
           roughness={0.18}
           clearcoat={0.5}
           clearcoatRoughness={0.1}
-          envMapIntensity={1.0}
         />
-      </RoundedBox>
+      </mesh>
 
-      {/* BLUE LIGHT */}
       {glow && (
-        <pointLight
-          position={[0, -height / 2, size / 2 + 0.15]}
-          intensity={1.6}
-          distance={2.5}
-          color={BLUE_GLOW}
-        />
+        <pointLight position={[0, -height / 2, radius + 0.3]} intensity={1.4} distance={3.2} color={GOLD_GLOW} />
       )}
     </group>
   );
 }
 
-/* ============================================================
-   PEDESTAL
-   ============================================================ */
-
 function Pedestal() {
-  const BASE_SIZE = 2.75;
-  const BASE_HEIGHT = 0.3;
+  const T1_R = 1.15, T1_H = 0.14;
+  const T2_R = 0.88, T2_H = 0.12;
+  const T3_R = 0.64, T3_H = 0.10;
 
-  const TOP_SIZE = 2.05;
-  const TOP_HEIGHT = 0.2;
+  const y1 = 0;
+  const y2 = y1 + T1_H / 2 + T2_H / 2;
+  const y3 = y2 + T2_H / 2 + T3_H / 2;
 
   return (
-    <group rotation={[0, REST_ROTATION_Y, 0]}>
-      <PedestalTier size={BASE_SIZE} height={BASE_HEIGHT} y={0} glow />
-      <PedestalTier
-        size={TOP_SIZE}
-        height={TOP_HEIGHT}
-        y={BASE_HEIGHT / 2 + TOP_HEIGHT / 2}
-      />
+    <group>
+      <PedestalRing radius={T1_R} height={T1_H} y={y1} glow />
+      <PedestalRing radius={T2_R} height={T2_H} y={y2} />
+      <PedestalRing radius={T3_R} height={T3_H} y={y3} />
     </group>
   );
 }
 
-/* ============================================================
-   SCENE
-   ============================================================ */
-
 function SceneWrapper() {
   return (
-    <group position={[0, -0.62, 0]}>
+    <group position={[0, -0.6, 0]}>
       <LuxuryB />
       <Pedestal />
     </group>
@@ -230,42 +175,41 @@ function SceneWrapper() {
 }
 
 /* ============================================================
-   BADGE ICONS — Secure / Module / Scalable / Reliable
-   Mengelilingi B, sesuai referensi instruktur. Style CSS
-   (.b-badge, .b-badge-tl dst) sudah ada di globals.css.
+   BADGE ICONS
    ============================================================ */
 
 const badgeIcons = {
   secure: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M12 3l7 3v6c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   module: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M9 6L3 12L9 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M15 6L21 12L15 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.5 8 12 3.5 20.5 8 12 12.5 3.5 8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M3.5 8v8L12 20.5 20.5 16V8" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M12 12.5V20.5" stroke="currentColor" strokeWidth="1.7" />
     </svg>
   ),
   scalable: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.1 4 4 0 0 0 7 18Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 20V14M10 20V9M16 20V12M22 20V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   ),
   reliable: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="5" y="10.5" width="14" height="9" rx="2" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 3l7 3v6c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V6l7-3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
 };
 
+// Ikon + label + posisi
 const badges = [
-  { pos: 'b-badge-tl', title: 'Secure', icon: badgeIcons.secure },
-  { pos: 'b-badge-tr', title: 'Modular', icon: badgeIcons.module },
-  { pos: 'b-badge-bl', title: 'Scalable', icon: badgeIcons.scalable },
-  { pos: 'b-badge-br', title: 'Reliable', icon: badgeIcons.reliable },
+  { pos: 'b-badge-tl', icon: badgeIcons.secure, label: 'Secure' },
+  { pos: 'b-badge-tr', icon: badgeIcons.module, label: 'Modular' },
+  { pos: 'b-badge-bl', icon: badgeIcons.scalable, label: 'Scalable' },
+  { pos: 'b-badge-br', icon: badgeIcons.reliable, label: 'Reliable' },
 ] as const;
 
 /* ============================================================
@@ -274,62 +218,57 @@ const badges = [
 
 export default function HeroLogo3D() {
   return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        background: 'transparent',
-        position: 'relative',
-      }}
-    >
-      <Canvas
-        camera={{
-          position: [3.2, 2.15, 7.3],
-          fov: 30,
-        }}
-        gl={{
-          alpha: true,
-          antialias: true,
-        }}
-        dpr={[1, 2]}
-        style={{
-          background: 'transparent',
-          display: 'block',
-          position: 'relative',
-          zIndex: 1,
-        }}
+    <div style={{ width: '100%', height: '100%', background: 'transparent', position: 'relative' }}>
+      {/* Garis penghubung — DI BELAKANG canvas, supaya bagian yang tertutup badan
+          huruf B otomatis "ketutup" oleh B (efek garis lewat di belakang objek) */}
+      <svg
+        className="b-badge-lines"
+        viewBox="0 0 700 460"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
       >
-        {/* BASE LIGHT */}
-        <ambientLight intensity={0.3} />
+        <path d="M295,175 C235,150 195,140 150,133" />
+        <path d="M405,175 C465,150 505,140 550,133" />
+        <path d="M295,285 C235,305 195,300 150,272" />
+        <path d="M405,285 C465,305 505,300 550,272" />
 
-        {/* MAIN LIGHT */}
-        <pointLight position={[3.5, 4.5, 5]} intensity={1.1} color="#DCE8FF" />
+        <circle cx="295" cy="175" r="3" />
+        <circle cx="405" cy="175" r="3" />
+        <circle cx="295" cy="285" r="3" />
+        <circle cx="405" cy="285" r="3" />
+        <circle cx="150" cy="133" r="3.2" />
+        <circle cx="550" cy="133" r="3.2" />
+        <circle cx="150" cy="272" r="3.2" />
+        <circle cx="550" cy="272" r="3.2" />
+      </svg>
 
-        {/* BLUE SIDE LIGHT */}
-        <pointLight position={[-4, 1.5, 1]} intensity={2.6} color="#2E6BFF" />
+      <Canvas
+        camera={{ position: [0, 1.1, 8.8], fov: 27 }}
+        gl={{ alpha: true, antialias: true }}
+        dpr={[1, 2]}
+        style={{ background: 'transparent', display: 'block', position: 'relative', zIndex: 1 }}
+      >
+        <ambientLight intensity={0.1} />
+        <pointLight position={[3.5, 4.5, 5]} intensity={0.5} color="#BFE6FF" />
+        <pointLight position={[-4, 1.5, 1]} intensity={1.3} color="#1E3A6E" />
+        <pointLight position={[0, 0.2, 4]} intensity={0.8} color="#2A5A9E" />
+        <pointLight position={[2, 1.2, 2]} intensity={0.9} color={GOLD_GLOW} />
+        <directionalLight position={[-2, 6, 4]} intensity={0.1} color="#FFFFFF" />
+        <directionalLight position={[4, 2, -4]} intensity={0.5} color="#8C6A2F" />
 
-        {/* FRONT BLUE LIGHT */}
-        <pointLight position={[0, 0.2, 4]} intensity={1.5} color="#3978FF" />
-
-        {/* SECONDARY BLUE ACCENT LIGHT (menggantikan gold light) */}
-        <pointLight position={[2, 1.2, 2]} intensity={1.0} color={BLUE_RIM} />
-
-        {/* WHITE TOP LIGHT — diturunkan jauh, ini penyebab utama B jadi pucat/perak */}
-        <directionalLight position={[-2, 6, 4]} intensity={0.35} color="#FFFFFF" />
-
-        {/* BLUE RIM LIGHT */}
-        <directionalLight position={[4, 2, -4]} intensity={1.3} color="#245EFF" />
-
-        <Environment preset="night" resolution={64} background={false} />
+        <Environment preset="night" resolution={256} background={false} />
 
         <SceneWrapper />
+
+        <EffectComposer multisampling={0}>
+          <Bloom intensity={0.5} luminanceThreshold={0.45} luminanceSmoothing={0.25} mipmapBlur radius={0.5} />
+        </EffectComposer>
       </Canvas>
 
-      {/* ===== Badge icon mengelilingi B (Secure / Module / Scalable / Reliable) ===== */}
       {badges.map((b) => (
-        <div className={`b-badge ${b.pos}`} key={b.title}>
-          <span className="b-badge-icon">{b.icon}</span>
-          <span className="b-badge-title">{b.title}</span>
+        <div className={`b-badge ${b.pos}`} key={b.pos}>
+          <div className="b-badge-icon">{b.icon}</div>
+          <span className="b-badge-label">{b.label}</span>
         </div>
       ))}
     </div>
