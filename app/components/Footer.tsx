@@ -25,7 +25,7 @@ export default function Footer() {
       {/* ============ Footer links — TIDAK DIUBAH ============ */}
       <div className="wrap foot-grid foot-grid-v2">
         <div>
-          <img src="/images/imageremov.png" alt="BISITEL" style={{ height: 42, width: 'auto' }} />
+          <img src="/images/image2.png" alt="BISITEL" style={{ height: 42, width: 'auto' }} />
           <p style={{ marginTop: 18, maxWidth: '32ch' }}>
             PT. Biruni Kreasi Teknologi penyedia platform core banking end-to-end untuk BPR, koperasi, dan lembaga keuangan mikro.
           </p>
