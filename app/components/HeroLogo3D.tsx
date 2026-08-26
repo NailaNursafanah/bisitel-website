@@ -3,31 +3,28 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Center, Text3D, Environment } from '@react-three/drei';
 import { EffectComposer, Bloom } from '@react-three/postprocessing';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 /* ============================================================
-   CONFIG — FINAL v5
-   - B sekarang berputar penuh 360° terus-menerus.
-   - Posisi B diturunkan (lebih dekat ke podium).
-   - Badge: kotak + ikon + label, mengambang (floating) pelan,
-     dihubungkan ke B lewat garis elbow (siku) bertitik biru,
-     meniru referensi terbaru.
+   CONFIG
    ============================================================ */
 
-const ROTATION_SPEED = 0.35; // rad/detik → ±1 putaran penuh tiap ~18 detik
+const ROTATION_SPEED = 0.35;
 
 export const BLUE_DEEP = '#01040D';
 export const NAVY_TOP = '#03081C';
 
-// Wajah depan huruf B — digelapkan (dulu cyan terang)
 export const B_FACE_DARK = '#0A1B3D';
 export const B_FACE_DARK_DEEP = '#050D22';
 
-// Lapisan rim/edge — GOLD
-export const GOLD_EDGE = '#B8863E';
-export const GOLD_EDGE_BRIGHT = '#E4C98E';
-export const GOLD_GLOW = '#F0D9A6';
+export const GOLD_EDGE = '#2E6BFF';
+export const GOLD_EDGE_BRIGHT = '#7FB0FF';
+export const GOLD_GLOW = '#9CCBFF';
+
+/* ============================================================
+   3D B
+   ============================================================ */
 
 function LuxuryB() {
   const groupRef = useRef<THREE.Group>(null!);
@@ -39,8 +36,7 @@ function LuxuryB() {
   });
 
   return (
-    <group ref={groupRef} position={[0, 1.25, 0]} scale={[1, 1.4, 1]}>
-      {/* Wajah depan — navy gelap, glossy */}
+    <group ref={groupRef} position={[0, 1.55, 0]} scale={[1, 1.4, 1]}>
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
@@ -69,7 +65,6 @@ function LuxuryB() {
         </Text3D>
       </Center>
 
-      {/* Lapisan rim — gold, tampil di siluet/tepi huruf */}
       <Center>
         <Text3D
           font="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/fonts/helvetiker_bold.typeface.json"
@@ -85,11 +80,11 @@ function LuxuryB() {
           <meshPhysicalMaterial
             color={GOLD_EDGE}
             emissive={GOLD_GLOW}
-            emissiveIntensity={1.1}
-            metalness={0.25}
-            roughness={0.22}
+            emissiveIntensity={1.8}
+            metalness={0.15}
+            roughness={0.15}
             side={THREE.BackSide}
-            envMapIntensity={0.7}
+            envMapIntensity={0.9}
           />
         </Text3D>
       </Center>
@@ -98,7 +93,7 @@ function LuxuryB() {
 }
 
 /* ============================================================
-   PEDESTAL — rim gold, senada dengan huruf B
+   PEDESTAL RING
    ============================================================ */
 
 function PedestalRing({
@@ -126,7 +121,6 @@ function PedestalRing({
         />
       </mesh>
 
-      {/* rim tipis menyala gold di tepi bawah tiap tingkat */}
       <mesh position={[0, -height / 2 + 0.008, 0]}>
         <cylinderGeometry args={[radius + 0.015, radius + 0.015, 0.016, 64]} />
         <meshPhysicalMaterial
@@ -147,10 +141,17 @@ function PedestalRing({
   );
 }
 
+/* ============================================================
+   PEDESTAL
+   ============================================================ */
+
 function Pedestal() {
-  const T1_R = 1.15, T1_H = 0.14;
-  const T2_R = 0.88, T2_H = 0.12;
-  const T3_R = 0.64, T3_H = 0.10;
+  const T1_R = 1.15;
+  const T1_H = 0.14;
+  const T2_R = 0.88;
+  const T2_H = 0.12;
+  const T3_R = 0.64;
+  const T3_H = 0.10;
 
   const y1 = 0;
   const y2 = y1 + T1_H / 2 + T2_H / 2;
@@ -164,6 +165,10 @@ function Pedestal() {
     </group>
   );
 }
+
+/* ============================================================
+   SCENE
+   ============================================================ */
 
 function SceneWrapper() {
   return (
@@ -204,7 +209,10 @@ const badgeIcons = {
   ),
 };
 
-// Ikon + label + posisi
+/* ============================================================
+   BADGES
+   ============================================================ */
+
 const badges = [
   { pos: 'b-badge-tl', icon: badgeIcons.secure, label: 'Secure' },
   { pos: 'b-badge-tr', icon: badgeIcons.module, label: 'Modular' },
@@ -213,62 +221,175 @@ const badges = [
 ] as const;
 
 /* ============================================================
-   HERO LOGO 3D
+   CONNECTOR HOOK — hitung garis dari posisi ASLI kotak di layar
+   ============================================================ */
+
+type PathData = { d: string; key: string };
+type DotData = { x: number; y: number; r: number };
+
+function useConnectorPaths(containerRef: React.RefObject<HTMLDivElement | null>) {
+  const [paths, setPaths] = useState<PathData[]>([]);
+  const [dots, setDots] = useState<DotData[]>([]);
+
+  useEffect(() => {
+    function recalc() {
+  const container = containerRef.current;
+  if (!container) return;
+
+  const cRect = container.getBoundingClientRect();
+  if (cRect.width === 0 || cRect.height === 0) return;
+
+  const badgeEls = container.querySelectorAll<HTMLDivElement>('.b-badge');
+  const bCenterX = cRect.width / 2;
+  const bHalfGap = Math.min(cRect.width * 0.13, 95);
+  const DOT_OFFSET = 5; // jarak dot dari tepi kotak
+
+  // 1) kumpulin dulu posisi vertikal asli tiap badge
+  const info = new Map<Element, { edgeX: number; edgeY: number; isLeft: boolean; isTop: boolean }>();
+  let topSum = 0, topCount = 0, bottomSum = 0, bottomCount = 0;
+
+  badgeEls.forEach((el) => {
+    const bRect = el.getBoundingClientRect();
+    const relX = bRect.left - cRect.left;
+    const relY = bRect.top - cRect.top;
+    const w = bRect.width;
+    const h = bRect.height;
+
+    const isLeft = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-bl');
+    const isTop = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-tr');
+
+    const edgeX = isLeft ? relX + w + DOT_OFFSET : relX - DOT_OFFSET;
+    const edgeY = relY + h / 2;
+
+    info.set(el, { edgeX, edgeY, isLeft, isTop });
+
+    if (isTop) { topSum += edgeY; topCount++; }
+    else { bottomSum += edgeY; bottomCount++; }
+  });
+
+  if (topCount === 0 || bottomCount === 0) return;
+
+  const topBadgeY = topSum / topCount;
+  const bottomBadgeY = bottomSum / bottomCount;
+
+  // 2) titik target di B ditentukan proporsional di antara tinggi badge atas & bawah
+  const bTopY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.30;
+  const bBottomY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.70;
+
+  const newPaths: PathData[] = [];
+  const newDots: DotData[] = [];
+
+  badgeEls.forEach((el) => {
+    const { edgeX, edgeY, isLeft, isTop } = info.get(el)!;
+
+    const targetX = isLeft ? bCenterX - bHalfGap : bCenterX + bHalfGap;
+    const targetY = isTop ? bTopY : bBottomY;
+
+    const midX = isLeft ? edgeX + (targetX - edgeX) * 0.45 : edgeX - (edgeX - targetX) * 0.45;
+    const d = `M${targetX} ${targetY} H${midX} V${edgeY} H${edgeX}`;
+
+    newPaths.push({ d, key: el.className + edgeX + edgeY });
+    newDots.push({ x: targetX, y: targetY, r: 3 });
+    newDots.push({ x: edgeX, y: edgeY, r: 4 });
+  });
+
+  setPaths(newPaths);
+  setDots(newDots);
+}
+
+    recalc();
+    const raf = requestAnimationFrame(recalc); // pastikan layout sudah settle
+
+    window.addEventListener('resize', recalc);
+    let ro: ResizeObserver | undefined;
+    if (containerRef.current) {
+      ro = new ResizeObserver(recalc);
+      ro.observe(containerRef.current);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', recalc);
+      ro?.disconnect();
+    };
+  }, [containerRef]);
+
+  return { paths, dots };
+}
+
+/* ============================================================
+   HERO LOGO
    ============================================================ */
 
 export default function HeroLogo3D() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { paths, dots } = useConnectorPaths(containerRef);
+
   return (
-    <div style={{ width: '100%', height: '100%', background: 'transparent', position: 'relative' }}>
-      {/* Garis penghubung — DI BELAKANG canvas, supaya bagian yang tertutup badan
-          huruf B otomatis "ketutup" oleh B (efek garis lewat di belakang objek) */}
+    <div
+      ref={containerRef}
+      className="hero-logo-3d"
+      style={{
+        width: '100%',
+        height: '100%',
+        position: 'relative',
+        background: 'transparent',
+      }}
+    >
       <svg
         className="b-badge-lines"
-        viewBox="0 0 700 460"
-        preserveAspectRatio="none"
+        width="100%"
+        height="100%"
+        style={{ position: 'absolute', inset: 0, zIndex: 4 }}
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
-        <path d="M295,175 C235,150 195,140 150,133" />
-        <path d="M405,175 C465,150 505,140 550,133" />
-        <path d="M295,285 C235,305 195,300 150,272" />
-        <path d="M405,285 C465,305 505,300 550,272" />
-
-        <circle cx="295" cy="175" r="3" />
-        <circle cx="405" cy="175" r="3" />
-        <circle cx="295" cy="285" r="3" />
-        <circle cx="405" cy="285" r="3" />
-        <circle cx="150" cy="133" r="3.2" />
-        <circle cx="550" cy="133" r="3.2" />
-        <circle cx="150" cy="272" r="3.2" />
-        <circle cx="550" cy="272" r="3.2" />
+        {paths.map((p) => (
+          <path key={p.key} d={p.d} />
+        ))}
+        {dots.map((d, i) => (
+          <circle key={i} cx={d.x} cy={d.y} r={d.r} />
+        ))}
       </svg>
+
+      {/* ======================================================
+          THREE.JS
+          ====================================================== */}
 
       <Canvas
         camera={{ position: [0, 1.1, 8.8], fov: 27 }}
         gl={{ alpha: true, antialias: true }}
         dpr={[1, 2]}
-        style={{ background: 'transparent', display: 'block', position: 'relative', zIndex: 1 }}
+        style={{
+          background: 'transparent',
+          display: 'block',
+          position: 'relative',
+          zIndex: 1,
+        }}
       >
         <ambientLight intensity={0.1} />
         <pointLight position={[3.5, 4.5, 5]} intensity={0.5} color="#BFE6FF" />
         <pointLight position={[-4, 1.5, 1]} intensity={1.3} color="#1E3A6E" />
         <pointLight position={[0, 0.2, 4]} intensity={0.8} color="#2A5A9E" />
         <pointLight position={[2, 1.2, 2]} intensity={0.9} color={GOLD_GLOW} />
+        <pointLight position={[0, 1.6, 2.5]} intensity={1.2} color="#2E6BFF" />
         <directionalLight position={[-2, 6, 4]} intensity={0.1} color="#FFFFFF" />
         <directionalLight position={[4, 2, -4]} intensity={0.5} color="#8C6A2F" />
-
         <Environment preset="night" resolution={256} background={false} />
-
         <SceneWrapper />
-
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.5} luminanceThreshold={0.45} luminanceSmoothing={0.25} mipmapBlur radius={0.5} />
         </EffectComposer>
       </Canvas>
 
-      {badges.map((b) => (
-        <div className={`b-badge ${b.pos}`} key={b.pos}>
-          <div className="b-badge-icon">{b.icon}</div>
-          <span className="b-badge-label">{b.label}</span>
+      {/* ======================================================
+          BADGES
+          ====================================================== */}
+
+      {badges.map((badge) => (
+        <div className={`b-badge ${badge.pos}`} key={badge.pos}>
+          <div className="b-badge-icon">{badge.icon}</div>
+          <span className="b-badge-label">{badge.label}</span>
         </div>
       ))}
     </div>
