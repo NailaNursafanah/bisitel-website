@@ -18,9 +18,12 @@ export const NAVY_TOP = '#03081C';
 export const B_FACE_DARK = '#0A1B3D';
 export const B_FACE_DARK_DEEP = '#050D22';
 
-export const GOLD_EDGE = '#2E6BFF';
-export const GOLD_EDGE_BRIGHT = '#7FB0FF';
-export const GOLD_GLOW = '#9CCBFF';
+/* Nama variabel disamakan dengan warna sebenarnya (biru),
+   sebelumnya bernama GOLD_* padahal sudah pakai hex biru —
+   ini murni rename, tidak mengubah tampilan. */
+export const BLUE_EDGE = '#2E6BFF';
+export const BLUE_EDGE_BRIGHT = '#7FB0FF';
+export const BLUE_GLOW = '#9CCBFF';
 
 /* ============================================================
    3D B
@@ -78,8 +81,8 @@ function LuxuryB() {
         >
           B
           <meshPhysicalMaterial
-            color={GOLD_EDGE}
-            emissive={GOLD_GLOW}
+            color={BLUE_EDGE}
+            emissive={BLUE_GLOW}
             emissiveIntensity={1.8}
             metalness={0.15}
             roughness={0.15}
@@ -124,8 +127,8 @@ function PedestalRing({
       <mesh position={[0, -height / 2 + 0.008, 0]}>
         <cylinderGeometry args={[radius + 0.015, radius + 0.015, 0.016, 64]} />
         <meshPhysicalMaterial
-          color={GOLD_EDGE}
-          emissive={GOLD_EDGE_BRIGHT}
+          color={BLUE_EDGE}
+          emissive={BLUE_EDGE_BRIGHT}
           emissiveIntensity={glow ? 2.2 : 0.85}
           metalness={0.3}
           roughness={0.18}
@@ -135,7 +138,7 @@ function PedestalRing({
       </mesh>
 
       {glow && (
-        <pointLight position={[0, -height / 2, radius + 0.3]} intensity={1.4} distance={3.2} color={GOLD_GLOW} />
+        <pointLight position={[0, -height / 2, radius + 0.3]} intensity={1.4} distance={3.2} color={BLUE_GLOW} />
       )}
     </group>
   );
@@ -233,69 +236,69 @@ function useConnectorPaths(containerRef: React.RefObject<HTMLDivElement | null>)
 
   useEffect(() => {
     function recalc() {
-  const container = containerRef.current;
-  if (!container) return;
+      const container = containerRef.current;
+      if (!container) return;
 
-  const cRect = container.getBoundingClientRect();
-  if (cRect.width === 0 || cRect.height === 0) return;
+      const cRect = container.getBoundingClientRect();
+      if (cRect.width === 0 || cRect.height === 0) return;
 
-  const badgeEls = container.querySelectorAll<HTMLDivElement>('.b-badge');
-  const bCenterX = cRect.width / 2;
-  const bHalfGap = Math.min(cRect.width * 0.13, 95);
-  const DOT_OFFSET = 5; // jarak dot dari tepi kotak
+      const badgeEls = container.querySelectorAll<HTMLDivElement>('.b-badge');
+      const bCenterX = cRect.width / 2;
+      const bHalfGap = Math.min(cRect.width * 0.13, 95);
+      const DOT_OFFSET = 5; // jarak dot dari tepi kotak
 
-  // 1) kumpulin dulu posisi vertikal asli tiap badge
-  const info = new Map<Element, { edgeX: number; edgeY: number; isLeft: boolean; isTop: boolean }>();
-  let topSum = 0, topCount = 0, bottomSum = 0, bottomCount = 0;
+      // 1) kumpulin dulu posisi vertikal asli tiap badge
+      const info = new Map<Element, { edgeX: number; edgeY: number; isLeft: boolean; isTop: boolean }>();
+      let topSum = 0, topCount = 0, bottomSum = 0, bottomCount = 0;
 
-  badgeEls.forEach((el) => {
-    const bRect = el.getBoundingClientRect();
-    const relX = bRect.left - cRect.left;
-    const relY = bRect.top - cRect.top;
-    const w = bRect.width;
-    const h = bRect.height;
+      badgeEls.forEach((el) => {
+        const bRect = el.getBoundingClientRect();
+        const relX = bRect.left - cRect.left;
+        const relY = bRect.top - cRect.top;
+        const w = bRect.width;
+        const h = bRect.height;
 
-    const isLeft = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-bl');
-    const isTop = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-tr');
+        const isLeft = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-bl');
+        const isTop = el.classList.contains('b-badge-tl') || el.classList.contains('b-badge-tr');
 
-    const edgeX = isLeft ? relX + w + DOT_OFFSET : relX - DOT_OFFSET;
-    const edgeY = relY + h / 2;
+        const edgeX = isLeft ? relX + w + DOT_OFFSET : relX - DOT_OFFSET;
+        const edgeY = relY + h / 2;
 
-    info.set(el, { edgeX, edgeY, isLeft, isTop });
+        info.set(el, { edgeX, edgeY, isLeft, isTop });
 
-    if (isTop) { topSum += edgeY; topCount++; }
-    else { bottomSum += edgeY; bottomCount++; }
-  });
+        if (isTop) { topSum += edgeY; topCount++; }
+        else { bottomSum += edgeY; bottomCount++; }
+      });
 
-  if (topCount === 0 || bottomCount === 0) return;
+      if (topCount === 0 || bottomCount === 0) return;
 
-  const topBadgeY = topSum / topCount;
-  const bottomBadgeY = bottomSum / bottomCount;
+      const topBadgeY = topSum / topCount;
+      const bottomBadgeY = bottomSum / bottomCount;
 
-  // 2) titik target di B ditentukan proporsional di antara tinggi badge atas & bawah
-  const bTopY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.30;
-  const bBottomY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.70;
+      // 2) titik target di B ditentukan proporsional di antara tinggi badge atas & bawah
+      const bTopY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.30;
+      const bBottomY = topBadgeY + (bottomBadgeY - topBadgeY) * 0.70;
 
-  const newPaths: PathData[] = [];
-  const newDots: DotData[] = [];
+      const newPaths: PathData[] = [];
+      const newDots: DotData[] = [];
 
-  badgeEls.forEach((el) => {
-    const { edgeX, edgeY, isLeft, isTop } = info.get(el)!;
+      badgeEls.forEach((el) => {
+        const { edgeX, edgeY, isLeft, isTop } = info.get(el)!;
 
-    const targetX = isLeft ? bCenterX - bHalfGap : bCenterX + bHalfGap;
-    const targetY = isTop ? bTopY : bBottomY;
+        const targetX = isLeft ? bCenterX - bHalfGap : bCenterX + bHalfGap;
+        const targetY = isTop ? bTopY : bBottomY;
 
-    const midX = isLeft ? edgeX + (targetX - edgeX) * 0.45 : edgeX - (edgeX - targetX) * 0.45;
-    const d = `M${targetX} ${targetY} H${midX} V${edgeY} H${edgeX}`;
+        const midX = isLeft ? edgeX + (targetX - edgeX) * 0.45 : edgeX - (edgeX - targetX) * 0.45;
+        const d = `M${targetX} ${targetY} H${midX} V${edgeY} H${edgeX}`;
 
-    newPaths.push({ d, key: el.className + edgeX + edgeY });
-    newDots.push({ x: targetX, y: targetY, r: 3 });
-    newDots.push({ x: edgeX, y: edgeY, r: 4 });
-  });
+        newPaths.push({ d, key: el.className + edgeX + edgeY });
+        newDots.push({ x: targetX, y: targetY, r: 3 });
+        newDots.push({ x: edgeX, y: edgeY, r: 4 });
+      });
 
-  setPaths(newPaths);
-  setDots(newDots);
-}
+      setPaths(newPaths);
+      setDots(newDots);
+    }
 
     recalc();
     const raf = requestAnimationFrame(recalc); // pastikan layout sudah settle
@@ -354,6 +357,10 @@ export default function HeroLogo3D() {
 
       {/* ======================================================
           THREE.JS
+          Ambient light diredupkan sedikit (0.5→0.35, 0.8→0.6,
+          0.9→0.7) supaya nuansa keseluruhan hero lebih gelap
+          ("hampir mendekati hitam") tanpa menghilangkan glow
+          fokus pada huruf B.
           ====================================================== */}
 
       <Canvas
@@ -367,14 +374,14 @@ export default function HeroLogo3D() {
           zIndex: 1,
         }}
       >
-        <ambientLight intensity={0.1} />
-        <pointLight position={[3.5, 4.5, 5]} intensity={0.5} color="#BFE6FF" />
-        <pointLight position={[-4, 1.5, 1]} intensity={1.3} color="#1E3A6E" />
-        <pointLight position={[0, 0.2, 4]} intensity={0.8} color="#2A5A9E" />
-        <pointLight position={[2, 1.2, 2]} intensity={0.9} color={GOLD_GLOW} />
+        <ambientLight intensity={0.08} />
+        <pointLight position={[3.5, 4.5, 5]} intensity={0.35} color="#BFE6FF" />
+        <pointLight position={[-4, 1.5, 1]} intensity={1.0} color="#152B54" />
+        <pointLight position={[0, 0.2, 4]} intensity={0.6} color="#1E4576" />
+        <pointLight position={[2, 1.2, 2]} intensity={0.9} color={BLUE_GLOW} />
         <pointLight position={[0, 1.6, 2.5]} intensity={1.2} color="#2E6BFF" />
-        <directionalLight position={[-2, 6, 4]} intensity={0.1} color="#FFFFFF" />
-        <directionalLight position={[4, 2, -4]} intensity={0.5} color="#8C6A2F" />
+        <directionalLight position={[-2, 6, 4]} intensity={0.08} color="#FFFFFF" />
+        <directionalLight position={[4, 2, -4]} intensity={0.35} color="#1A3B78" />
         <Environment preset="night" resolution={256} background={false} />
         <SceneWrapper />
         <EffectComposer multisampling={0}>

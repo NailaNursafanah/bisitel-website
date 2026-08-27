@@ -1,6 +1,13 @@
 /* Visual kubus 3D untuk header section "Produk Unggulan" — dipisah dari
    page.tsx supaya lebih gampang di-tweak sendiri tanpa nyentuh markup lain.
-   Bukan React component ber-state, cukup SVG statis (server component). */
+   Bukan React component ber-state, cukup SVG statis (server component).
+
+   - kubus & platform: tema biru/putih (tanpa gold)
+   - tiap sisi kubus pakai 1 gradasi + animasi geser pelan (efek berkilau menyeluruh)
+   - SETIAP kotak kecil (grid 3x3) juga punya animasi opacity sendiri dengan delay
+     bertahap (staggered), jadi kelihatan ada gelombang cahaya yang jalan diagonal
+   - badge ikon: kotak putih, ikon biru navy
+*/
 
 export default function ProdukVisual() {
   return (
@@ -11,16 +18,27 @@ export default function ProdukVisual() {
             <stop offset="0%" stopColor="#FFFFFF" />
             <stop offset="100%" stopColor="#F1F4FC" />
           </linearGradient>
-        </defs>
 
-        {/* orbit — garis solid tipis + titik-titik kecil */}
-        <g>
-          <ellipse cx="220" cy="178" rx="195" ry="92" fill="none" stroke="#C3CEEB" strokeOpacity=".55" strokeWidth="1.1" />
-          <circle cx="254" cy="87" r="3" fill="#8FA0DD" />
-          <circle cx="37" cy="147" r="3" fill="#8FA0DD" />
-          <circle cx="412" cy="162" r="3" fill="#8FA0DD" />
-          <circle cx="153" cy="265" r="3" fill="#8FA0DD" />
-        </g>
+          {/* gradasi biru per sisi kubus — animasi geser pelan biar kesannya berkilau/hidup */}
+          <linearGradient id="pvTopFace" x1="0" y1="0" x2="1" y2="1">
+            <animateTransform attributeName="gradientTransform" type="translate" values="-0.3 -0.3; 0.3 0.3; -0.3 -0.3" dur="4s" repeatCount="indefinite" />
+            <stop offset="0%" stopColor="#F5F8FE" />
+            <stop offset="50%" stopColor="#DCE4FA" />
+            <stop offset="100%" stopColor="#BFCCF8" />
+          </linearGradient>
+          <linearGradient id="pvLeftFace" x1="0" y1="0" x2="1" y2="1">
+            <animateTransform attributeName="gradientTransform" type="translate" values="-0.3 -0.3; 0.3 0.3; -0.3 -0.3" dur="4s" repeatCount="indefinite" />
+            <stop offset="0%" stopColor="#93A8E8" />
+            <stop offset="50%" stopColor="#6B7FD6" />
+            <stop offset="100%" stopColor="#4456B5" />
+          </linearGradient>
+          <linearGradient id="pvRightFace" x1="0" y1="1" x2="1" y2="0">
+            <animateTransform attributeName="gradientTransform" type="translate" values="-0.3 -0.3; 0.3 0.3; -0.3 -0.3" dur="4s" repeatCount="indefinite" />
+            <stop offset="0%" stopColor="#30408C" />
+            <stop offset="50%" stopColor="#5468C0" />
+            <stop offset="100%" stopColor="#6E86D6" />
+          </linearGradient>
+        </defs>
 
         {/* platform shadow (lapis bawah) */}
         <ellipse cx="220" cy="326" rx="138" ry="18" fill="#1B2E63" opacity=".13" />
@@ -52,45 +70,45 @@ export default function ProdukVisual() {
         {/* bayangan lembut kubus di atas lapis atas platform — memberi kesan melayang */}
         <ellipse cx="220" cy="234" rx="52" ry="9" fill="#1B2E63" opacity=".10" />
 
-        {/* ===== cube — grid 3x3 di tiap sisi (gaya "rubik's cube") ===== */}
+        {/* ===== cube — 1 gradasi biru per sisi (bergerak), grid putih, tiap kotak kecil kedap-kedip bergilir ===== */}
         <g strokeLinejoin="round">
           {/* ---------- TOP FACE (3x3) ---------- */}
-          <g stroke="#FFFFFF" strokeOpacity=".55" strokeWidth="1">
-            <path d="M220 62 L245.33 75.33 L220 88.67 L194.67 75.33 Z" fill="#EDF1FD" />
-            <path d="M245.33 75.33 L270.67 88.67 L245.33 102 L220 88.67 Z" fill="#E3E9FC" />
-            <path d="M270.67 88.67 L296 102 L270.67 115.33 L245.33 102 Z" fill="#D8E0FB" />
-            <path d="M194.67 75.33 L220 88.67 L194.67 102 L169.33 88.67 Z" fill="#E3E9FC" />
-            <path d="M220 88.67 L245.33 102 L220 115.33 L194.67 102 Z" fill="#D8E0FB" />
-            <path d="M245.33 102 L270.67 115.33 L245.33 128.67 L220 115.33 Z" fill="#CBD5FA" />
-            <path d="M169.33 88.67 L194.67 102 L169.33 115.33 L144 102 Z" fill="#D8E0FB" />
-            <path d="M194.67 102 L220 115.33 L194.67 128.67 L169.33 115.33 Z" fill="#CBD5FA" />
-            <path d="M220 115.33 L245.33 128.67 L220 142 L194.67 128.67 Z" fill="#BFCCF8" />
+          <g fill="url(#pvTopFace)" stroke="#FFFFFF" strokeOpacity=".55" strokeWidth="1">
+            <path d="M220 62 L245.33 75.33 L220 88.67 L194.67 75.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0s" repeatCount="indefinite" /></path>
+            <path d="M245.33 75.33 L270.67 88.67 L245.33 102 L220 88.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.12s" repeatCount="indefinite" /></path>
+            <path d="M270.67 88.67 L296 102 L270.67 115.33 L245.33 102 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.24s" repeatCount="indefinite" /></path>
+            <path d="M194.67 75.33 L220 88.67 L194.67 102 L169.33 88.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.12s" repeatCount="indefinite" /></path>
+            <path d="M220 88.67 L245.33 102 L220 115.33 L194.67 102 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.24s" repeatCount="indefinite" /></path>
+            <path d="M245.33 102 L270.67 115.33 L245.33 128.67 L220 115.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.36s" repeatCount="indefinite" /></path>
+            <path d="M169.33 88.67 L194.67 102 L169.33 115.33 L144 102 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.24s" repeatCount="indefinite" /></path>
+            <path d="M194.67 102 L220 115.33 L194.67 128.67 L169.33 115.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.36s" repeatCount="indefinite" /></path>
+            <path d="M220 115.33 L245.33 128.67 L220 142 L194.67 128.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.48s" repeatCount="indefinite" /></path>
           </g>
 
           {/* ---------- LEFT FACE (3x3) ---------- */}
-          <g stroke="#FFFFFF" strokeOpacity=".3" strokeWidth="1">
-            <path d="M144 102 L169.33 115.33 L169.33 150 L144 136.67 Z" fill="#93A8E8" />
-            <path d="M169.33 115.33 L194.67 128.67 L194.67 163.33 L169.33 150 Z" fill="#8598E2" />
-            <path d="M194.67 128.67 L220 142 L220 176.67 L194.67 163.33 Z" fill="#7488DB" />
-            <path d="M144 136.67 L169.33 150 L169.33 184.67 L144 171.33 Z" fill="#7488DB" />
-            <path d="M169.33 150 L194.67 163.33 L194.67 198 L169.33 184.67 Z" fill="#6678D2" />
-            <path d="M194.67 163.33 L220 176.67 L220 211.33 L194.67 198 Z" fill="#5A6BC9" />
-            <path d="M144 171.33 L169.33 184.67 L169.33 219.33 L144 206 Z" fill="#5A6BC9" />
-            <path d="M169.33 184.67 L194.67 198 L194.67 232.67 L169.33 219.33 Z" fill="#4E5FC0" />
-            <path d="M194.67 198 L220 211.33 L220 246 L194.67 232.67 Z" fill="#4456B5" />
+          <g fill="url(#pvLeftFace)" stroke="#FFFFFF" strokeOpacity=".3" strokeWidth="1">
+            <path d="M144 102 L169.33 115.33 L169.33 150 L144 136.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.1s" repeatCount="indefinite" /></path>
+            <path d="M169.33 115.33 L194.67 128.67 L194.67 163.33 L169.33 150 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.22s" repeatCount="indefinite" /></path>
+            <path d="M194.67 128.67 L220 142 L220 176.67 L194.67 163.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.34s" repeatCount="indefinite" /></path>
+            <path d="M144 136.67 L169.33 150 L169.33 184.67 L144 171.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.22s" repeatCount="indefinite" /></path>
+            <path d="M169.33 150 L194.67 163.33 L194.67 198 L169.33 184.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.34s" repeatCount="indefinite" /></path>
+            <path d="M194.67 163.33 L220 176.67 L220 211.33 L194.67 198 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.46s" repeatCount="indefinite" /></path>
+            <path d="M144 171.33 L169.33 184.67 L169.33 219.33 L144 206 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.34s" repeatCount="indefinite" /></path>
+            <path d="M169.33 184.67 L194.67 198 L194.67 232.67 L169.33 219.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.46s" repeatCount="indefinite" /></path>
+            <path d="M194.67 198 L220 211.33 L220 246 L194.67 232.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.58s" repeatCount="indefinite" /></path>
           </g>
 
           {/* ---------- RIGHT FACE (3x3) ---------- */}
-          <g stroke="#FFFFFF" strokeOpacity=".18" strokeWidth="1">
-            <path d="M220 142 L245.33 128.67 L245.33 163.33 L220 176.67 Z" fill="#6E86D6" />
-            <path d="M245.33 128.67 L270.67 115.33 L270.67 150 L245.33 163.33 Z" fill="#5B70C4" />
-            <path d="M270.67 115.33 L296 102 L296 136.67 L270.67 150 Z" fill="#4A5DB4" />
-            <path d="M220 176.67 L245.33 163.33 L245.33 198 L220 211.33 Z" fill="#5B70C4" />
-            <path d="M245.33 163.33 L270.67 150 L270.67 184.67 L245.33 198 Z" fill="#4A5DB4" />
-            <path d="M270.67 150 L296 136.67 L296 171.33 L270.67 184.67 Z" fill="#3C4DA0" />
-            <path d="M220 211.33 L245.33 198 L245.33 232.67 L220 246 Z" fill="#4A5DB4" />
-            <path d="M245.33 198 L270.67 184.67 L270.67 219.33 L245.33 232.67 Z" fill="#3C4DA0" />
-            <path d="M270.67 184.67 L296 171.33 L296 206 L270.67 219.33 Z" fill="#30408C" />
+          <g fill="url(#pvRightFace)" stroke="#FFFFFF" strokeOpacity=".18" strokeWidth="1">
+            <path d="M220 142 L245.33 128.67 L245.33 163.33 L220 176.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.2s" repeatCount="indefinite" /></path>
+            <path d="M245.33 128.67 L270.67 115.33 L270.67 150 L245.33 163.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.32s" repeatCount="indefinite" /></path>
+            <path d="M270.67 115.33 L296 102 L296 136.67 L270.67 150 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.44s" repeatCount="indefinite" /></path>
+            <path d="M220 176.67 L245.33 163.33 L245.33 198 L220 211.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.32s" repeatCount="indefinite" /></path>
+            <path d="M245.33 163.33 L270.67 150 L270.67 184.67 L245.33 198 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.44s" repeatCount="indefinite" /></path>
+            <path d="M270.67 150 L296 136.67 L296 171.33 L270.67 184.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.56s" repeatCount="indefinite" /></path>
+            <path d="M220 211.33 L245.33 198 L245.33 232.67 L220 246 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.44s" repeatCount="indefinite" /></path>
+            <path d="M245.33 198 L270.67 184.67 L270.67 219.33 L245.33 232.67 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.56s" repeatCount="indefinite" /></path>
+            <path d="M270.67 184.67 L296 171.33 L296 206 L270.67 219.33 Z"><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="0.68s" repeatCount="indefinite" /></path>
           </g>
 
           {/* outline tipis biar siluet kubus tetap tegas */}
@@ -103,24 +121,36 @@ export default function ProdukVisual() {
           />
         </g>
 
-        {/* ===== badges — diperkecil (~85%) & ditarik lebih dekat ke kubus ===== */}
+        {/* ===== badges — kotak putih, ikon biru navy, border biru gelap + segmen terang berjalan muter ===== */}
         <g>
-          <rect x="52" y="48" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="52" y="48" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#1B2A54" strokeWidth="1.4" />
+          <rect x="52" y="48" width="52" height="52" rx="14" fill="none" stroke="#7FA8FF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="30 154">
+            <animate attributeName="stroke-dashoffset" values="0;-184" dur="2.2s" repeatCount="indefinite" />
+          </rect>
           <path d="M67 82 h22 M69.5 82 v-11 M78 82 v-11 M86.5 82 v-11 M67 71 L78 62 L89 71" stroke="#2C4A8C" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </g>
         <g>
-          <rect x="336" y="48" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="336" y="48" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#1B2A54" strokeWidth="1.4" />
+          <rect x="336" y="48" width="52" height="52" rx="14" fill="none" stroke="#7FA8FF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="30 154">
+            <animate attributeName="stroke-dashoffset" values="0;-184" dur="2.2s" begin="0.5s" repeatCount="indefinite" />
+          </rect>
           <rect x="352" y="59" width="20" height="32" rx="3.5" stroke="#2C4A8C" strokeWidth="1.7" />
           <line x1="359" y1="87" x2="365" y2="87" stroke="#2C4A8C" strokeWidth="1.7" strokeLinecap="round" />
         </g>
         <g>
-          <rect x="24" y="216" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="24" y="216" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#1B2A54" strokeWidth="1.4" />
+          <rect x="24" y="216" width="52" height="52" rx="14" fill="none" stroke="#7FA8FF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="30 154">
+            <animate attributeName="stroke-dashoffset" values="0;-184" dur="2.2s" begin="1s" repeatCount="indefinite" />
+          </rect>
           <rect x="37" y="229" width="26" height="19" rx="3" stroke="#2C4A8C" strokeWidth="1.7" />
           <line x1="37" y1="236" x2="63" y2="236" stroke="#2C4A8C" strokeWidth="1.7" />
           <line x1="42" y1="243" x2="50" y2="243" stroke="#2C4A8C" strokeWidth="1.7" strokeLinecap="round" />
         </g>
         <g>
-          <rect x="364" y="216" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#E4E8F4" strokeWidth="1.2" />
+          <rect x="364" y="216" width="52" height="52" rx="14" fill="#FFFFFF" stroke="#1B2A54" strokeWidth="1.4" />
+          <rect x="364" y="216" width="52" height="52" rx="14" fill="none" stroke="#7FA8FF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="30 154">
+            <animate attributeName="stroke-dashoffset" values="0;-184" dur="2.2s" begin="1.5s" repeatCount="indefinite" />
+          </rect>
           <circle cx="390" cy="242" r="12.5" stroke="#2C4A8C" strokeWidth="1.7" />
           <path d="M390 234.5 v8 l5.5 3.5" stroke="#2C4A8C" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </g>

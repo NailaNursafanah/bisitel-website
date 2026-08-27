@@ -316,7 +316,7 @@ const produk = [
 const produkFeatures = [
   { icon: 'shield', title: 'Aman & Terpercaya', desc: 'Sistem berlapis dengan standar keamanan perbankan.' },
   { icon: 'bolt', title: 'Terintegrasi', desc: 'Seluruh modul saling terhubung secara real-time.' },
-  { icon: 'bars', title: 'Fleksibel & Skalabel', desc: 'Dapat disesuaikan dengan kebutuhan dan pertumbuhan bisnis Anda.' },
+  { icon: 'bars', title: 'Efisien & Produktif', desc: 'Dapat disesuaikan dengan kebutuhan dan pertumbuhan bisnis Anda.' },
   { icon: 'headset', title: 'Support 24/7', desc: 'Tim profesional siap membantu kapan saja Anda butuh.' },
 ] as const;
 
@@ -378,7 +378,7 @@ const keunggulanCards = [
     slug: 'mobile-banking',
     icon: 'phone',
     title: 'Mobile Banking',
-    desc: 'Transaksi keuangan langsung dari smartphone, kapan saja dan di mana saja.',
+    desc: 'Solusi lengkap untuk mendukung setiap proses operasional perbankan dan keuangan Anda.  ',
     items: [
       'Transfer antar rekening & antar bank',
       'Cek saldo & mutasi rekening real-time',
@@ -819,12 +819,13 @@ export default function Home() {
       <section id="arsitektur" className="bg-alt">
         <div className="wrap">
           <div className="section-head tech-head fade">
-            <div className="tech-head-text">
-              <div className="kicker">Technology</div>
-              <h2 className="section-title">Arsitektur Sistem</h2>
-              <p className="section-desc">Dirancang dengan arsitektur modern dan skalabel untuk memastikan keandalan, keamanan, dan performa terbaik.</p>
-            </div>
-          </div>
+          <div className="tech-head-text">
+          <div className="kicker">Technology</div>
+         <h2 className="section-title">Arsitektur Sistem</h2>
+          <p className="section-desc">Dirancang dengan arsitektur modern dan skalabel untuk memastikan keandalan, keamanan, dan performa terbaik.</p>
+       </div>
+
+       </div>
 
           <div className="fade">
             <div className="tech-timeline">
