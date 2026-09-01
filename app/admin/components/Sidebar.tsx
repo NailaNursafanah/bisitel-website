@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, FileText, LogOut } from 'lucide-react';
+import { LayoutDashboard, FileText, CalendarCheck, LogOut } from 'lucide-react';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -10,7 +10,8 @@ export default function Sidebar() {
 
   const menu = [
     { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
-    { label: 'Project Request', href: '/admin/project-request', icon: FileText },
+    { label: 'Kelola Project', href: '/admin/project-request', icon: FileText },
+    { label: 'Detail Meeting', href: '/admin/detail-meeting', icon: CalendarCheck },
   ];
 
   const handleLogout = async () => {

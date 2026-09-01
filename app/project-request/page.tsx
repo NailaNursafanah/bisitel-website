@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { User, Mail, Phone, Building2, Briefcase, FileText, Clock3, Video, MapPin } from 'lucide-react';
+import { User, Mail, Phone, Briefcase, FileText, Clock3, Video, MapPin } from 'lucide-react';
 import './project-request.css';
 
 export default function ProjectRequestPage() {
   const [form, setForm] = useState({
     nama: '', email: '', phone: '', perusahaan: '',
-    jenis: '', deskripsi: '', timeline: '', meeting: 'online', alamat: '',
+    jenis: '', deskripsi: '', meeting: 'online', alamat: '',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -36,7 +36,7 @@ export default function ProjectRequestPage() {
     }
 
     setStatus('success');
-    setForm({ nama: '', email: '', phone: '', perusahaan: '', jenis: '', deskripsi: '', timeline: '', meeting: 'online', alamat: '' });
+    setForm({ nama: '', email: '', phone: '', perusahaan: '', jenis: '', deskripsi: '', meeting: 'online', alamat: '' });
   };
 
   return (
@@ -92,11 +92,11 @@ export default function ProjectRequestPage() {
             </div>
 
             <div className="pr-field">
-              <label>Perusahaan (opsional)</label>
+              <label>Timeline</label>
               <div className="pr-input-wrap">
-                <Building2 size={16} className="pr-input-icon" />
+                <Clock3 size={16} className="pr-input-icon" />
                 <input className="pr-input" name="perusahaan" value={form.perusahaan} onChange={handleChange}
-                  placeholder="Masukkan nama perusahaan Anda" />
+                  placeholder="mis. 1-2 bulan" required />
               </div>
             </div>
 
@@ -120,15 +120,6 @@ export default function ProjectRequestPage() {
                 <FileText size={16} className="pr-input-icon pr-input-icon-top" />
                 <textarea className="pr-input" name="deskripsi" value={form.deskripsi} onChange={handleChange}
                   rows={4} placeholder="Ceritakan kebutuhan project Anda" required />
-              </div>
-            </div>
-
-            <div className="pr-field">
-              <label>Timeline</label>
-              <div className="pr-input-wrap">
-                <Clock3 size={16} className="pr-input-icon" />
-                <input className="pr-input" name="timeline" value={form.timeline} onChange={handleChange}
-                  placeholder="mis. 1-2 bulan" required />
               </div>
             </div>
 

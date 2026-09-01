@@ -2,10 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { verifyToken } from '@/lib/auth';
 
-// POST /api/requests  -> dipakai form publik untuk mengirim project request
 export async function POST(req: NextRequest) {
   try {
-    // cek session user (wajib login)
     const token = req.cookies.get('user_session')?.value;
     if (!token) {
       return NextResponse.json({ message: 'Kamu harus login dulu untuk mengajukan project' }, { status: 401 });
@@ -19,16 +17,18 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const {
       nama, email, phone, perusahaan,
-      jenis, deskripsi, budget, timeline,
+      jenis, deskripsi,
       meeting, alamat,
     } = body;
 
-    if (!nama || !email || !phone || !jenis || !deskripsi || !timeline) {
+    if (!nama || !email || !phone || !jenis || !deskripsi || !perusahaan) {
       return NextResponse.json({ message: 'Data belum lengkap' }, { status: 400 });
     }
     if (meeting === 'offline' && !alamat) {
       return NextResponse.json({ message: 'Alamat meeting wajib diisi untuk meeting offline' }, { status: 400 });
     }
+
+    const meetingValue = meeting === 'offline' ? 'Offline' : 'Online';
 
     await pool.query(
       `INSERT INTO requests
@@ -39,10 +39,10 @@ export async function POST(req: NextRequest) {
         nama,
         email,
         phone,
-        perusahaan || null,
+        perusahaan,
         jenis,
         deskripsi,
-        meeting,
+        meetingValue,
         meeting === 'offline' ? alamat : null,
         'Pending',
       ]
@@ -55,7 +55,6 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// GET /api/requests  -> dipakai dashboard admin untuk menampilkan daftar request
 export async function GET() {
   try {
     const [rows]: any = await pool.query(

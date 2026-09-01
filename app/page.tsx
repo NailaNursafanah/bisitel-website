@@ -488,9 +488,9 @@ export default function Home() {
 
       {/* ================= HERO ================= */}
       <section className="hero">
-        <div className="wrap">
-          <div className="hero-layout">
-            <div className="hero-content fade">
+  <div className="wrap">
+    <div className="hero-layout">
+      <div className="hero-content fade">
               <div className="eyebrow">Core Banking Platform</div>
               <h1>Infrastruktur digital untuk <em>lembaga keuangan mikro</em> Indonesia</h1>
               <p className="hero-lede">

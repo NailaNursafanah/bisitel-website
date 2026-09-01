@@ -41,15 +41,20 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
     );
   }
 
-  const { jenis_project, deskripsi, meeting, alamat } = body;
+  const { nama, phone, perusahaan, jenis_project, deskripsi, meeting, alamat } = body;
 
-  if (!jenis_project || !deskripsi || !meeting) {
+  if (!nama || !phone || !perusahaan || !jenis_project || !deskripsi || !meeting) {
     return NextResponse.json({ message: 'Data tidak lengkap' }, { status: 400 });
+  }
+  if (meeting === 'Offline' && !alamat) {
+    return NextResponse.json({ message: 'Alamat meeting wajib diisi untuk meeting offline' }, { status: 400 });
   }
 
   await pool.query(
-    `UPDATE requests SET jenis_project = ?, deskripsi = ?, meeting = ?, alamat = ? WHERE id = ?`,
-    [jenis_project, deskripsi, meeting, meeting === 'Offline' ? alamat : null, id]
+    `UPDATE requests
+     SET nama = ?, no_telp = ?, perusahaan = ?, jenis_project = ?, deskripsi = ?, meeting = ?, alamat = ?
+     WHERE id = ?`,
+    [nama, phone, perusahaan, jenis_project, deskripsi, meeting, meeting === 'Offline' ? alamat : null, id]
   );
 
   return NextResponse.json({ message: 'Berhasil diperbarui' });

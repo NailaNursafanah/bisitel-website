@@ -51,10 +51,11 @@ export default function DashboardAdmin() {
 
   const latest = data.slice(0, 5);
 
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const meetingsToday = data.filter(
-    (d) => d.status === 'Scheduled' && d.tanggal && d.tanggal.slice(0, 10) === todayStr
+  const allMeetings = useMemo(
+    () => data.filter((d) => d.status === 'Scheduled'),
+    [data]
   );
+  const previewMeetings = allMeetings.slice(0, 2);
 
   const todayLabel = new Date().toLocaleDateString('id-ID', {
     weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
@@ -127,25 +128,20 @@ export default function DashboardAdmin() {
           </div>
 
           <div className="side-panel">
-            <div className="panel">
-              <h3>Meeting Hari Ini</h3>
-              {meetingsToday.length === 0 && <p className="empty-note">Tidak ada meeting hari ini.</p>}
-              {meetingsToday.map((m) => (
-                <div key={m.id} className="meeting-item">
-                  <span className="meeting-time">{formatJam(m.jam)} WIB</span>
-                  <strong>Meeting dengan {m.perusahaan || m.nama}</strong>
-                  <p>{m.meeting === 'Online' ? 'Online Meeting' : `Offline Meeting${m.lokasi ? ` (${m.lokasi})` : ''}`}</p>
-                </div>
-              ))}
-              <Link href="/admin/project-request" className="btn-outline">Lihat Semua Meeting</Link>
-            </div>
-
-            <div className="panel">
-              <h3>Quick Action</h3>
-              <Link href="/admin/project-request" className="btn-primary">
-                <FileText size={16} /> Kelola Project Request
-              </Link>
-            </div>
+           <div className="panel">
+  <h3>All Meeting's</h3>
+  {previewMeetings.length === 0 && <p className="empty-note">Belum ada meeting terjadwal.</p>}
+  {previewMeetings.map((m) => (
+    <div key={m.id} className="meeting-item">
+      <span className="meeting-time">
+        {formatDate(m.tanggal)}{m.jam ? `, ${formatJam(m.jam)} WIB` : ''}
+      </span>
+      <strong>Meeting dengan {m.perusahaan || m.nama}</strong>
+      <p>{m.meeting === 'Online' ? 'Online Meeting' : `Offline Meeting${m.lokasi ? ` (${m.lokasi})` : ''}`}</p>
+    </div>
+  ))}
+  <Link href="/admin/detail-meeting" className="btn-outline">Lihat Semua Meeting</Link>
+</div>
           </div>
         </div>
       </main>

@@ -168,7 +168,6 @@ td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #334155; white-spac
   padding: 10px 14px; border-radius: 8px; font-size: 13px; text-decoration: none;
   width: 100%; margin-top: 10px; cursor: pointer; border: none; font-weight: 500;
 }
-.btn-primary { background: #0c1e3e; color: #fff; }
 .btn-outline { background: #fff; color: #0c1e3e; border: 1px solid #e2e8f0; }
 
 @media (max-width: 900px) {
@@ -179,3 +178,79 @@ td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #334155; white-spac
   .main-grid { grid-template-columns: 1fr; }
   .content { padding: 24px 16px; }
 }
+/* ================= Meeting Cards (Detail Meeting) ================= */
+
+.meeting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.meeting-card {
+  background: linear-gradient(160deg, #ffffff 0%, #fbfcff 100%);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  border-left: 4px solid #3b82f6;
+  transition: box-shadow .15s ease, transform .15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meeting-card:hover {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .1);
+  transform: translateY(-2px);
+}
+.meeting-card-offline { border-left-color: #f59e0b; }
+
+.meeting-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.meeting-card-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.meeting-card-date svg { flex-shrink: 0; }
+
+.meeting-type-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.meeting-type-badge-online { background: #dcfce7; color: #15803d; }
+.meeting-type-badge-offline { background: #fef3c7; color: #b45309; }
+
+.meeting-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0c1e3e;
+  margin: 0;
+}
+
+.meeting-card-detail {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+.meeting-card-detail svg { flex-shrink: 0; color: #94a3b8; }
+.meeting-card-detail a { color: #2563eb; font-weight: 500; text-decoration: none; }
+.meeting-card-detail a:hover { text-decoration: underline; }

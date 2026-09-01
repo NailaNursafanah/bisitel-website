@@ -18,7 +18,8 @@ export async function GET(req: NextRequest) {
     }
 
     const [rows] = await pool.query<RowDataPacket[]>(
-      `SELECT id, jenis_project, deskripsi, meeting, status, tanggal, jam, lokasi, meeting_link, catatan_admin, created_at
+      `SELECT id, nama, email, no_telp, perusahaan, jenis_project, deskripsi,
+              meeting, status, tanggal, jam, lokasi, meeting_link, alamat, catatan_admin, created_at
        FROM requests
        WHERE user_id = ?
        ORDER BY created_at DESC`,
