@@ -1,6 +1,6 @@
 'use client';
 
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Center, Text3D, Environment } from '@react-three/drei';
 import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -125,6 +125,10 @@ interface VortexParticleData {
 
 function EnergyVortex() {
   const pointsRef = useRef<THREE.Points>(null!);
+  const { camera, pointer, raycaster } = useThree();
+  const hoverPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.55), []);
+  const hoverPoint = useRef(new THREE.Vector3());
+  const displacement = useRef<Float32Array>(new Float32Array(VORTEX_PARTICLE_COUNT * 3));
 
   const { positions, colors, data } = useMemo(() => {
     const positions = new Float32Array(VORTEX_PARTICLE_COUNT * 3);
@@ -164,28 +168,61 @@ function EnergyVortex() {
     const points = pointsRef.current;
     if (!points) return;
 
+    // cari posisi kursor dalam ruang 3D (di "kedalaman" tempat vortex berada)
+    raycaster.setFromCamera(pointer, camera);
+    const hasHover = !!raycaster.ray.intersectPlane(hoverPlane, hoverPoint.current);
+
     const posAttr = points.geometry.attributes.position as THREE.BufferAttribute;
     const colorAttr = points.geometry.attributes.color as THREE.BufferAttribute;
     const t = state.clock.elapsedTime;
+
+    const REPEL_RADIUS = 0.9;   // seberapa dekat kursor supaya mulai mendorong titik
+    const REPEL_STRENGTH = 0.6; // seberapa jauh titik terdorong
+    const EASE = 0.22;          // seberapa cepat titik menyesuaikan (makin besar = makin responsif)
 
     for (let i = 0; i < VORTEX_PARTICLE_COUNT; i++) {
       const p = data[i];
       const dir = BAND_DIRECTION[p.band];
       const angle = p.angle + t * p.speed * dir;
 
-      const x = Math.cos(angle) * p.radiusX;
-      const z = Math.sin(angle) * p.radiusZ - 0.55;
-      const y = 1.55 + p.yOffset + Math.sin(t * 0.45 + p.phase) * 0.035;
+      const baseX = Math.cos(angle) * p.radiusX;
+      const baseZ = Math.sin(angle) * p.radiusZ - 0.55;
+      const baseY = 1.55 + p.yOffset + Math.sin(t * 0.45 + p.phase) * 0.035;
+
+      let targetDx = 0;
+      let targetDy = 0;
+
+      if (hasHover) {
+        // posisi world sedikit beda karena group vortex digeser y: -0.6
+        const worldX = baseX;
+        const worldY = baseY - 0.6;
+        const distX = worldX - hoverPoint.current.x;
+        const distY = worldY - hoverPoint.current.y;
+        const dist = Math.sqrt(distX * distX + distY * distY);
+
+        if (dist < REPEL_RADIUS && dist > 0.0001) {
+          const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH;
+          targetDx = (distX / dist) * force;
+          targetDy = (distY / dist) * force;
+        }
+      }
+
+      const idx = i * 3;
+      // titik geser pelan-pelan ke posisi terdorong, dan balik pelan-pelan kalau kursor menjauh
+      displacement.current[idx] += (targetDx - displacement.current[idx]) * EASE;
+      displacement.current[idx + 1] += (targetDy - displacement.current[idx + 1]) * EASE;
+
+      const x = baseX + displacement.current[idx];
+      const y = baseY + displacement.current[idx + 1];
+      const z = baseZ;
 
       posAttr.setXYZ(i, x, y, z);
 
-      // hot spot bergerak sepanjang orbit, arah ikut arah bandnya
       const flow = 0.5 + 0.5 * Math.sin(angle * 2.2 - t * 1.7 * dir);
       const flicker = 0.55 + 0.45 * Math.sin(t * (0.8 + p.speed * 2.5) + p.phase);
       const hot = Math.pow(Math.max(0, flow), 7);
       const brightness = p.brightness * (0.55 + flicker * 0.35) + hot * 2.2;
 
-      // sembunyikan halus kalau titiknya lagi ada di DEPAN huruf B (lebih dekat ke kamera)
       const occlusion = THREE.MathUtils.clamp(
         (FRONT_OCCLUSION_Z + FRONT_FADE_SOFTNESS - z) / (2 * FRONT_FADE_SOFTNESS),
         0,
