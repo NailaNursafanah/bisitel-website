@@ -88,7 +88,7 @@ export default function DetailMeeting() {
                     </span>
                   </div>
 
-                  <h3 className="meeting-card-title">{m.perusahaan || m.nama}</h3>
+                  <h3 className="meeting-card-title">{m.nama} — {m.jenis_project}</h3>
 
                   <div className="meeting-card-detail">
                     {isOnline ? (
