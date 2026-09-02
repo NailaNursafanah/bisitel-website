@@ -12,6 +12,13 @@ import {
   PlusCircle,
   LogOut,
   Home,
+  User,
+  Phone,
+  Clock,
+  Layers,
+  FileText,
+  Video,
+  MapPin,
 } from 'lucide-react';
 import '../dashboard.css';
 
@@ -295,56 +302,77 @@ export default function KelolaPengajuan() {
         <div className="udb-modal-overlay" onClick={closeEdit}>
           <div className="udb-modal" onClick={(e) => e.stopPropagation()}>
             <div className="udb-modal-header">
-              <h3>Edit Project Request</h3>
-              <button className="udb-modal-close" onClick={closeEdit}><X size={18} /></button>
+              <div>
+                <p className="udb-modal-eyebrow">Kelola Pengajuan</p>
+                <h3>Edit Project Request</h3>
+              </div>
+              <button className="udb-modal-close" onClick={closeEdit} aria-label="Tutup">
+                <X size={18} />
+              </button>
             </div>
 
             <form onSubmit={handleEditSubmit} className="udb-modal-form">
-              <div className="udb-modal-field">
-                <label>Nama Lengkap</label>
-                <input name="nama" value={editForm.nama} onChange={handleEditChange} required />
-              </div>
+              <div className="udb-modal-section">
+                <p className="udb-modal-section-label">Kontak</p>
 
-              <div className="udb-modal-field">
-                <label>No. Telepon</label>
-                <input name="phone" value={editForm.phone} onChange={handleEditChange} required />
-              </div>
-
-              <div className="udb-modal-field">
-                <label>Timeline</label>
-                <input name="perusahaan" value={editForm.perusahaan} onChange={handleEditChange} placeholder="mis. 1-2 bulan" required />
-              </div>
-
-              <div className="udb-modal-field">
-                <label>Jenis Project</label>
-                <select name="jenis_project" value={editForm.jenis_project} onChange={handleEditChange} required>
-                  <option value="">Pilih jenis project</option>
-                  <option value="Website">Website</option>
-                  <option value="Mobile App">Mobile App</option>
-                  <option value="Desktop App">Desktop App</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
-
-              <div className="udb-modal-field">
-                <label>Deskripsi Kebutuhan</label>
-                <textarea name="deskripsi" value={editForm.deskripsi} onChange={handleEditChange} rows={4} required />
-              </div>
-
-              <div className="udb-modal-field">
-                <label>Tipe Meeting</label>
-                <select name="meeting" value={editForm.meeting} onChange={handleEditChange}>
-                  <option value="Online">Online</option>
-                  <option value="Offline">Offline</option>
-                </select>
-              </div>
-
-              {editForm.meeting === 'Offline' && (
                 <div className="udb-modal-field">
-                  <label>Alamat Meeting</label>
-                  <input name="alamat" value={editForm.alamat} onChange={handleEditChange} required />
+                  <label><User size={14} /> Nama Lengkap</label>
+                  <input name="nama" value={editForm.nama} onChange={handleEditChange} required />
                 </div>
-              )}
+
+                <div className="udb-modal-field">
+                  <label><Phone size={14} /> No. Telepon</label>
+                  <input name="phone" value={editForm.phone} onChange={handleEditChange} required />
+                </div>
+              </div>
+
+              <div className="udb-modal-divider" />
+
+              <div className="udb-modal-section">
+                <p className="udb-modal-section-label">Detail Kebutuhan</p>
+
+                <div className="udb-modal-field">
+                  <label><Clock size={14} /> Timeline</label>
+                  <input name="perusahaan" value={editForm.perusahaan} onChange={handleEditChange} placeholder="mis. 1-2 bulan" required />
+                </div>
+
+                <div className="udb-modal-field">
+                  <label><Layers size={14} /> Jenis Project</label>
+                  <select name="jenis_project" value={editForm.jenis_project} onChange={handleEditChange} required>
+                    <option value="">Pilih jenis project</option>
+                    <option value="Website">Website</option>
+                    <option value="Mobile App">Mobile App</option>
+                    <option value="Desktop App">Desktop App</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+
+                <div className="udb-modal-field">
+                  <label><FileText size={14} /> Deskripsi Kebutuhan</label>
+                  <textarea name="deskripsi" value={editForm.deskripsi} onChange={handleEditChange} rows={4} required />
+                </div>
+              </div>
+
+              <div className="udb-modal-divider" />
+
+              <div className="udb-modal-section">
+                <p className="udb-modal-section-label">Jadwal Meeting</p>
+
+                <div className="udb-modal-field">
+                  <label><Video size={14} /> Tipe Meeting</label>
+                  <select name="meeting" value={editForm.meeting} onChange={handleEditChange}>
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                  </select>
+                </div>
+
+                {editForm.meeting === 'Offline' && (
+                  <div className="udb-modal-field">
+                    <label><MapPin size={14} /> Alamat Meeting</label>
+                    <input name="alamat" value={editForm.alamat} onChange={handleEditChange} required />
+                  </div>
+                )}
+              </div>
 
               {editError && <p className="udb-error">{editError}</p>}
 

@@ -67,7 +67,7 @@ export default function DashboardAdmin() {
       <main className="content">
         <div className="content-header">
           <div>
-            <h1>Welcome Admin</h1>
+            <h1>Dashboard Admin</h1>
             <p>Selamat datang di Dashboard Admin PT. Biruni Kreasi Teknologi.</p>
           </div>
           <div className="today-badge">

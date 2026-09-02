@@ -136,7 +136,7 @@ export default function DashboardOverview() {
       <main className="udb-content">
         <div className="udb-header">
           <div>
-            <h1>Dashboard Saya</h1>
+            <h1>Dashboard</h1>
             <p>Ringkasan status project request yang pernah kamu ajukan ke PT. Biruni Kreasi Teknologi.</p>
           </div>
           <div className="udb-date-badge">

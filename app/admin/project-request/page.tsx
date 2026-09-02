@@ -1,7 +1,23 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Filter, X } from 'lucide-react';
+import {
+  Search,
+  Filter,
+  X,
+  Eye,
+  Mail,
+  Phone,
+  Building2,
+  Layers,
+  FileText,
+  Video,
+  MapPin,
+  CalendarClock,
+  Clock,
+  StickyNote,
+  CheckCircle2,
+} from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import '../dashboard/dashboard.css';
 import './project-request.css';
@@ -98,40 +114,51 @@ export default function ProjectRequestAdmin() {
         </div>
 
         <div className="panel">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Nama</th>
-                <th>Email</th>
-                <th>Jenis Project</th>
-                <th>Meeting</th>
-                <th>Status</th>
-                <th>Tanggal Request</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loading && (
-                <tr><td colSpan={8}>Memuat data...</td></tr>
-              )}
-              {!loading && paged.length === 0 && (
-                <tr><td colSpan={8}>Tidak ada data.</td></tr>
-              )}
-              {paged.map((r, i) => (
-                <tr key={r.id}>
-                  <td>{(page - 1) * PAGE_SIZE + i + 1}</td>
-                  <td>{r.nama}</td>
-                  <td>{r.email}</td>
-                  <td>{r.jenis_project}</td>
-                  <td>{r.meeting}</td>
-                  <td><span className={`badge badge-${r.status.toLowerCase()}`}>{r.status}</span></td>
-                  <td>{formatDate(r.created_at)}</td>
-                  <td><button className="btn-detail" onClick={() => setSelected(r)}>Detail</button></td>
+          <div className="panel-head">
+            <h3>Semua Project Request</h3>
+            <span className="panel-count">{filtered.length} data</span>
+          </div>
+
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>Email</th>
+                  <th>Jenis Project</th>
+                  <th>Meeting</th>
+                  <th>Status</th>
+                  <th>Tanggal Request</th>
+                  <th></th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {loading && (
+                  <tr><td colSpan={8}>Memuat data...</td></tr>
+                )}
+                {!loading && paged.length === 0 && (
+                  <tr><td colSpan={8}>Tidak ada data.</td></tr>
+                )}
+                {paged.map((r, i) => (
+                  <tr key={r.id}>
+                    <td>{(page - 1) * PAGE_SIZE + i + 1}</td>
+                    <td className="cell-strong">{r.nama}</td>
+                    <td>{r.email}</td>
+                    <td>{r.jenis_project}</td>
+                    <td>{r.meeting}</td>
+                    <td><span className={`badge badge-${r.status.toLowerCase()}`}>{r.status}</span></td>
+                    <td>{formatDate(r.created_at)}</td>
+                    <td>
+                      <button className="btn-detail" onClick={() => setSelected(r)}>
+                        <Eye size={14} /> Detail
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div className="table-footer">
             <span>Menampilkan {paged.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}-{(page - 1) * PAGE_SIZE + paged.length} dari {filtered.length} data</span>
@@ -189,51 +216,100 @@ function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3>Detail Request</h3>
-          <button onClick={onClose}><X size={18} /></button>
+          <div>
+            <p className="modal-eyebrow">Kelola Project</p>
+            <h3>Detail Request</h3>
+          </div>
+          <button className="modal-close" onClick={onClose} aria-label="Tutup">
+            <X size={18} />
+          </button>
         </div>
 
         <div className="modal-body">
-          <p><strong>Nama:</strong> {item.nama}</p>
-          <p><strong>Email:</strong> {item.email}</p>
-          <p><strong>No. Telp:</strong> {item.no_telp}</p>
-          <p><strong>Perusahaan:</strong> {item.perusahaan || '-'}</p>
-          <p><strong>Jenis Project:</strong> {item.jenis_project}</p>
-          <p><strong>Deskripsi:</strong> {item.deskripsi}</p>
-          <p><strong>Tipe Meeting:</strong> {item.meeting}</p>
-          {item.meeting === 'Offline' && <p><strong>Alamat client:</strong> {item.alamat || '-'}</p>}
+          <div className="modal-section">
+            <p className="modal-section-label">Informasi Client</p>
 
-          <hr />
+            <dl className="modal-info-list">
+              <div className="modal-info-row">
+                <dt><Mail size={14} /> Email</dt>
+                <dd>{item.email}</dd>
+              </div>
+              <div className="modal-info-row">
+                <dt><Phone size={14} /> No. Telepon</dt>
+                <dd>{item.no_telp}</dd>
+              </div>
+              <div className="modal-info-row">
+                <dt><Building2 size={14} /> Perusahaan</dt>
+                <dd>{item.perusahaan || '-'}</dd>
+              </div>
+              <div className="modal-info-row">
+                <dt><Layers size={14} /> Jenis Project</dt>
+                <dd>{item.jenis_project}</dd>
+              </div>
+            </dl>
 
-         <label>Status</label>
-          <div className={`badge badge-${status.toLowerCase()}`} style={{ display: 'inline-block', marginBottom: 8 }}>
-            {status}
+            <div className="modal-info-block">
+              <p className="modal-info-block-label"><FileText size={14} /> Deskripsi</p>
+              <p className="modal-info-block-text">{item.deskripsi}</p>
+            </div>
           </div>
-          {status === 'Scheduled' && (
-            <button
-              type="button"
-              className="btn-outline-sm"
-              style={{ display: 'block', marginBottom: 8 }}
-              onClick={() => setStatus('Completed')}
-            >
-              Tandai Selesai
-            </button>
-          )}
 
-          <label>Tanggal Meeting</label>
-          <input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
+          <div className="modal-divider" />
 
-          <label>Jam</label>
-          <input type="time" value={jam} onChange={(e) => setJam(e.target.value)} />
+          <div className="modal-section">
+            <p className="modal-section-label">Status &amp; Jadwal</p>
 
-          <label>{item.meeting === 'Online' ? 'Link Meeting' : 'Lokasi Meeting'}</label>
-          <input
-            value={item.meeting === 'Online' ? meetingLink : lokasi}
-            onChange={(e) => item.meeting === 'Online' ? setMeetingLink(e.target.value) : setLokasi(e.target.value)}
-          />
+            <div className="modal-field">
+              <label>Status</label>
+              <div className="modal-status-row">
+                <span className={`badge badge-${status.toLowerCase()}`}>{status}</span>
+                {status === 'Scheduled' && (
+                  <button type="button" className="btn-outline-sm" onClick={() => setStatus('Completed')}>
+                    <CheckCircle2 size={14} /> Tandai Selesai
+                  </button>
+                )}
+              </div>
+            </div>
 
-          <label>Catatan Admin</label>
-          <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3} />
+            <div className="modal-field-row">
+              <div className="modal-field">
+                <label><CalendarClock size={14} /> Tanggal Meeting</label>
+                <input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
+              </div>
+              <div className="modal-field">
+                <label><Clock size={14} /> Jam</label>
+                <input type="time" value={jam} onChange={(e) => setJam(e.target.value)} />
+              </div>
+            </div>
+
+            <div className="modal-field">
+              <label>
+                {item.meeting === 'Online' ? <Video size={14} /> : <MapPin size={14} />}
+                {item.meeting === 'Online' ? 'Link Meeting' : 'Lokasi Meeting'}
+              </label>
+              <input
+                value={item.meeting === 'Online' ? meetingLink : lokasi}
+                onChange={(e) => item.meeting === 'Online' ? setMeetingLink(e.target.value) : setLokasi(e.target.value)}
+              />
+            </div>
+
+            {item.meeting === 'Offline' && (
+              <div className="modal-info-block">
+                <p className="modal-info-block-label"><MapPin size={14} /> Alamat Client</p>
+                <p className="modal-info-block-text">{item.alamat || '-'}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="modal-divider" />
+
+          <div className="modal-section">
+            <p className="modal-section-label">Catatan Admin</p>
+            <div className="modal-field">
+              <label><StickyNote size={14} /> Catatan untuk client</label>
+              <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3} />
+            </div>
+          </div>
         </div>
 
         <div className="modal-footer">
