@@ -1,22 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Search,
-  Filter,
-  X,
-  Eye,
-  Mail,
-  Phone,
-  Building2,
-  Layers,
-  FileText,
-  Video,
-  MapPin,
-  CalendarClock,
-  Clock,
-  StickyNote,
-  CheckCircle2,
+import {Search, Filter, X, Eye, Mail, Phone, Building2, Layers,FileText, Video, MapPin,CalendarClock, Clock, StickyNote,CheckCircle2,
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import '../dashboard/dashboard.css';
