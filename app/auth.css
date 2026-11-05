@@ -1,5 +1,3 @@
-/* ===== AUTH (LOGIN & REGISTER) — dipakai bareng oleh login.tsx & register.tsx ===== */
-
 .auth-container {
   min-height: 100vh;
   position: relative;

@@ -4,21 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Pencil,
-  Trash2,
-  X,
-  ClipboardList,
-  LayoutGrid,
-  PlusCircle,
-  LogOut,
-  Home,
-  User,
-  Phone,
-  Clock,
-  Layers,
-  FileText,
-  Video,
-  MapPin,
+  Pencil, Trash2, X, ClipboardList, LayoutGrid, PlusCircle, LogOut, Home, User, Phone, Clock, Layers, FileText, Video, MapPin,
 } from 'lucide-react';
 import '../dashboard.css';
 

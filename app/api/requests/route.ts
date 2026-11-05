@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { verifyToken } from '@/lib/auth';
-
+  
 export async function POST(req: NextRequest) {
   try {
     const token = req.cookies.get('user_session')?.value;

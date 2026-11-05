@@ -1,14 +1,3 @@
-/* Visual kubus 3D untuk header section "Produk Unggulan" — dipisah dari
-   page.tsx supaya lebih gampang di-tweak sendiri tanpa nyentuh markup lain.
-   Bukan React component ber-state, cukup SVG statis (server component).
-
-   - kubus & platform: tema biru/putih (tanpa gold)
-   - tiap sisi kubus pakai 1 gradasi + animasi geser pelan (efek berkilau menyeluruh)
-   - SETIAP kotak kecil (grid 3x3) juga punya animasi opacity sendiri dengan delay
-     bertahap (staggered), jadi kelihatan ada gelombang cahaya yang jalan diagonal
-   - badge ikon: kotak putih, ikon biru navy
-*/
-
 export default function ProdukVisual() {
   return (
     <div className="produk-head-visual" aria-hidden="true">
@@ -19,7 +8,6 @@ export default function ProdukVisual() {
             <stop offset="100%" stopColor="#F1F4FC" />
           </linearGradient>
 
-          {/* gradasi biru per sisi kubus — animasi geser pelan biar kesannya berkilau/hidup */}
           <linearGradient id="pvTopFace" x1="0" y1="0" x2="1" y2="1">
             <animateTransform attributeName="gradientTransform" type="translate" values="-0.3 -0.3; 0.3 0.3; -0.3 -0.3" dur="4s" repeatCount="indefinite" />
             <stop offset="0%" stopColor="#F5F8FE" />

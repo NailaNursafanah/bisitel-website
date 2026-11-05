@@ -6,10 +6,6 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-/* ============================================================
-   CONFIG
-   ============================================================ */
-
 const ROTATION_SPEED = 0.16;
 
 export const BLUE_DEEP = '#050B22';
