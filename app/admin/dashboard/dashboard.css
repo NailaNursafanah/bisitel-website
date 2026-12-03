@@ -124,7 +124,7 @@
 }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
 .card {
   background: #fff; border-radius: 12px; padding: 18px 20px;
   box-shadow: 0 1px 3px rgba(0,0,0,.06); border-left: 4px solid transparent; position: relative;
@@ -137,10 +137,13 @@
 .card-orange { border-left-color: #f59e0b; }
 .card-blue { border-left-color: #3b82f6; }
 .card-green { border-left-color: #22c55e; }
+.card-red { border-left-color: #ef4444; }
+
+/* Tanggal + lonceng notifikasi (z-index supaya panelnya di atas kartu) */
+.dashboard .content-header { position: relative; z-index: 30; }
+.header-right { display: flex; align-items: center; gap: 10px; }
 
 /* Panels / table */
-.main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
-.side-panel { display: flex; flex-direction: column; gap: 20px; }
 .panel { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 20px; overflow-x: auto; }
 .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .panel h3 { margin: 0 0 12px; font-size: 15px; color: #0f172a; }
@@ -149,17 +152,17 @@
 table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
 th { text-align: left; color: #94a3b8; font-weight: 500; padding: 8px 10px; border-bottom: 1px solid #eef1f7; font-size: 12px; white-space: nowrap; }
 td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
+/* Hilangkan titik tiga pada tabel Request Terbaru */
+.rt-table tbody td {
+  text-overflow: clip;
+}
+ 
 .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
 .badge-pending { background: #fef3c7; color: #b45309; }
 .badge-scheduled { background: #dbeafe; color: #1d4ed8; }
 .badge-completed { background: #dcfce7; color: #15803d; }
+.badge-tidak-finish { background: #fee2e2; color: #b91c1c; }
 
-.meeting-item { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
-.meeting-item:last-of-type { border-bottom: none; }
-.meeting-time { display: block; color: #2563eb; font-size: 12px; font-weight: 600; }
-.meeting-item strong { display: block; font-size: 13px; margin: 2px 0; }
-.meeting-item p { margin: 0; font-size: 12px; color: #94a3b8; }
 .empty-note { font-size: 13px; color: #94a3b8; }
 
 .btn-primary, .btn-outline {
@@ -174,82 +177,151 @@ td { padding: 10px; border-bottom: 1px solid #f1f5f9; color: #334155; white-spac
   .sidebar { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; padding: 16px 20px; }
   .sidebar-menu { flex-direction: row; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .main-grid { grid-template-columns: 1fr; }
   .content { padding: 24px 16px; }
 }
-/* ================= Meeting Cards (Detail Meeting) ================= */
+/* =====================================================================
+   REQUEST TERBARU — tabel modern (Dashboard Admin)
+   Semua class berawalan "rt-" supaya tidak mengganggu halaman lain.
+   ===================================================================== */
 
-.meeting-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+.rt-panel {
+  position: relative;
+  min-width: 0;
+  padding: 24px 24px 12px;
+  border: 1px solid #e8edf5;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px rgba(15, 23, 42, .06);
+  overflow: hidden;
 }
-
-.meeting-card {
-  background: linear-gradient(160deg, #ffffff 0%, #fbfcff 100%);
-  border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.06);
-  border-left: 4px solid #3b82f6;
-  transition: box-shadow .15s ease, transform .15s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.meeting-card:hover {
-  box-shadow: 0 8px 22px rgba(15, 23, 42, .1);
-  transform: translateY(-2px);
-}
-.meeting-card-offline { border-left-color: #f59e0b; }
-
-.meeting-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.rt-panel::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa 55%, #f5b82e);
 }
 
-.meeting-card-date {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #2563eb;
-  background: #eff6ff;
-  padding: 5px 10px;
-  border-radius: 999px;
+/* Header panel */
+.rt-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 18px;
 }
-.meeting-card-date svg { flex-shrink: 0; }
+.rt-head h3 {
+  margin: 0; font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; color: #0c1e3e;
+}
+.rt-sub { margin: 4px 0 0; font-size: 12.5px; color: #8493ab; }
 
-.meeting-type-badge {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
+.rt-link {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 10px;
+  background: #eff6ff; color: #1d4ed8;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: background .15s ease, box-shadow .15s ease;
 }
-.meeting-type-badge-online { background: #dcfce7; color: #15803d; }
-.meeting-type-badge-offline { background: #fef3c7; color: #b45309; }
+.rt-link svg { transition: transform .2s ease; }
+.rt-link:hover { background: #dbeafe; box-shadow: 0 3px 10px rgba(37, 99, 235, .14); }
+.rt-link:hover svg { transform: translateX(3px); }
 
-.meeting-card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #0c1e3e;
-  margin: 0;
+/* Tabel */
+.rt-table-wrap { overflow-x: auto; }
+
+.rt-table {
+  width: 100%; min-width: 620px;
+  table-layout: fixed;
+  border-collapse: separate; border-spacing: 0;
+  font-size: 13.5px;
 }
 
-.meeting-card-detail {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  color: #64748b;
-  line-height: 1.5;
+.rt-table thead th {
+  padding: 11px 14px;
+  background: #f7f9fc;
+  border-top: 1px solid #e8edf5; border-bottom: 1px solid #e8edf5;
+  color: #8493ab;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
 }
-.meeting-card-detail svg { flex-shrink: 0; color: #94a3b8; }
-.meeting-card-detail a { color: #2563eb; font-weight: 500; text-decoration: none; }
-.meeting-card-detail a:hover { text-decoration: underline; }
+.rt-table thead th:first-child { border-left: 1px solid #e8edf5; border-radius: 10px 0 0 10px; }
+.rt-table thead th:last-child  { border-right: 1px solid #e8edf5; border-radius: 0 10px 10px 0; }
+
+.rt-table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid #f0f3f9;
+  vertical-align: middle;
+  transition: background .15s ease;
+}
+.rt-table tbody tr:last-child td { border-bottom: none; }
+.rt-table tbody tr.rt-row:hover td { background: #f7faff; }
+.rt-table tbody tr.rt-row:hover td:first-child { box-shadow: inset 3px 0 0 #2563eb; }
+
+/* Nama + avatar */
+.rt-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rt-user-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rt-name  { font-weight: 600; color: #1e293b; overflow: hidden; text-overflow: ellipsis; }
+.rt-email { font-size: 12px; color: #8493ab; overflow: hidden; text-overflow: ellipsis; }
+
+/* Tanggal */
+.rt-date { display: flex; flex-direction: column; gap: 2px; }
+.rt-date span  { color: #1e293b; font-weight: 500; }
+.rt-date small { font-size: 12px; color: #8493ab; }
+
+/* Jenis project */
+.rt-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px; border-radius: 9px;
+  background: #f1f5fb; color: #475569;
+  font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.rt-chip svg { color: #64748b; }
+
+/* Status */
+.rt-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px 6px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.rt-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.rt-badge-pending   { background: #fff7e0; color: #b45309; border-color: #fbe6a6; }
+.rt-badge-scheduled { background: #e8f0ff; color: #1d4ed8; border-color: #cfe0ff; }
+.rt-badge-completed { background: #e6f8ee; color: #15803d; border-color: #c4eed6; }
+.rt-badge-tidak-finish { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+/* Empty state */
+.rt-empty-row td { border-bottom: none !important; white-space: normal; }
+.rt-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 36px 12px; text-align: center;
+}
+.rt-empty-icon {
+  width: 54px; height: 54px; margin-bottom: 4px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 16px; background: #eff6ff; color: #2563eb;
+}
+.rt-empty strong { font-size: 14.5px; color: #1e293b; }
+.rt-empty p { margin: 0; font-size: 12.5px; color: #8493ab; }
+
+/* Skeleton */
+@keyframes rt-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.rt-sk {
+  display: block; height: 12px; border-radius: 7px;
+  background: linear-gradient(90deg, #eef2f8 25%, #f7f9fc 50%, #eef2f8 75%);
+  background-size: 200% 100%;
+  animation: rt-shimmer 1.4s linear infinite;
+}
+.rt-sk + .rt-sk { margin-top: 7px; }
+.rt-sk-sm { width: 56px; }
+.rt-sk-md { width: 96px; }
+
+/* Animasi masuk */
+@keyframes rt-row-in { from { opacity: 0; transform: translateY(8px); } }
+.rt-table tbody tr.rt-row {
+  animation: rt-row-in .4s cubic-bezier(.2, .8, .2, 1) backwards;
+  animation-delay: calc(var(--n, 0) * 55ms);
+}
+
+@media (max-width: 900px) {
+  .rt-panel { padding: 20px 16px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-table tbody tr.rt-row, .rt-sk { animation: none !important; }
+}

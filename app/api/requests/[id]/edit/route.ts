@@ -1,61 +1,38 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
-import { cookies } from 'next/headers';
-import { verifyToken } from '@/lib/auth';
+import { getUserId } from '@/lib/userAuth';
+import { hariIni, tanggalValid, hitungDurasi } from '@/lib/timeline';
 
-export async function PATCH(req: Request, context: { params: Promise<{ id: string }> }) {
-  const { id } = await context.params;
-  const body = await req.json();
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const userId = getUserId(req);
+  if (!userId) return NextResponse.json({ message: 'Kamu harus login dulu' }, { status: 401 });
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get('user_session')?.value;
+  try {
+    const { id } = await params;
+    const { nama, phone, jenis_project, deskripsi, tanggal_mulai, tanggal_selesai } = await req.json();
 
-  if (!token) {
-    return NextResponse.json({ message: 'Belum login' }, { status: 401 });
-  }
+    if (!nama || !phone || !jenis_project || !deskripsi) {
+      return NextResponse.json({ message: 'Data belum lengkap' }, { status: 400 });
+    }
+    if (!tanggalValid(tanggal_mulai) || !tanggalValid(tanggal_selesai)
+        || tanggal_selesai <= tanggal_mulai || tanggal_selesai < hariIni()) {
+      return NextResponse.json({ message: 'Tanggal selesai harus setelah tanggal mulai dan belum lewat' }, { status: 400 });
+    }
 
-  const decoded = verifyToken(token) as { email?: string } | null;
-  if (!decoded?.email) {
-    return NextResponse.json({ message: 'Token tidak valid' }, { status: 401 });
-  }
-
-  const [rows]: any = await pool.query(
-    'SELECT email, status FROM requests WHERE id = ?',
-    [id]
-  );
-
-  if (rows.length === 0) {
-    return NextResponse.json({ message: 'Data tidak ditemukan' }, { status: 404 });
-  }
-
-  const target = rows[0];
-
-  if (target.email !== decoded.email) {
-    return NextResponse.json({ message: 'Kamu tidak punya akses ke data ini' }, { status: 403 });
-  }
-
-  if (target.status !== 'Pending') {
-    return NextResponse.json(
-      { message: 'Project yang sudah diproses admin tidak bisa diedit' },
-      { status: 400 }
+    const [result]: any = await pool.query(
+      `UPDATE requests
+       SET nama = ?, no_telp = ?, jenis_project = ?, deskripsi = ?,
+           tanggal_mulai = ?, tanggal_selesai = ?, perusahaan = ?
+       WHERE id = ? AND user_id = ? AND status = 'Pending'`,
+      [nama, phone, jenis_project, deskripsi, tanggal_mulai, tanggal_selesai,
+        hitungDurasi(tanggal_mulai, tanggal_selesai), id, userId]
     );
+    if (result.affectedRows === 0) {
+      return NextResponse.json({ message: 'Data tidak bisa diubah' }, { status: 403 });
+    }
+    return NextResponse.json({ message: 'Perubahan disimpan' });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ message: 'Terjadi kesalahan server' }, { status: 500 });
   }
-
-  const { nama, phone, perusahaan, jenis_project, deskripsi, meeting, alamat } = body;
-
-  if (!nama || !phone || !perusahaan || !jenis_project || !deskripsi || !meeting) {
-    return NextResponse.json({ message: 'Data tidak lengkap' }, { status: 400 });
-  }
-  if (meeting === 'Offline' && !alamat) {
-    return NextResponse.json({ message: 'Alamat meeting wajib diisi untuk meeting offline' }, { status: 400 });
-  }
-
-  await pool.query(
-    `UPDATE requests
-     SET nama = ?, no_telp = ?, perusahaan = ?, jenis_project = ?, deskripsi = ?, meeting = ?, alamat = ?
-     WHERE id = ?`,
-    [nama, phone, perusahaan, jenis_project, deskripsi, meeting, meeting === 'Offline' ? alamat : null, id]
-  );
-
-  return NextResponse.json({ message: 'Berhasil diperbarui' });
 }

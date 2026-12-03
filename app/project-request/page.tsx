@@ -2,16 +2,27 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { User, Mail, Phone, Briefcase, FileText, Clock3, Video, MapPin } from 'lucide-react';
+import { User, Mail, Phone, Briefcase, FileText, Clock3, Calendar } from 'lucide-react';
+import { hariIni, hitungDurasi } from '@/lib/timeline';
 import './project-request.css';
 
+const formKosong = {
+  nama: '', email: '', phone: '',
+  jenis: '', deskripsi: '', tanggal_mulai: '', tanggal_selesai: '',
+};
+
+// Tanggal selesai paling cepat = sehari setelah tanggal mulai
+function hariSetelah(tanggal: string) {
+  const d = new Date(`${tanggal}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 export default function ProjectRequestPage() {
-  const [form, setForm] = useState({
-    nama: '', email: '', phone: '', perusahaan: '',
-    jenis: '', deskripsi: '', meeting: 'online', alamat: '',
-  });
+  const [form, setForm] = useState(formKosong);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const durasi = hitungDurasi(form.tanggal_mulai, form.tanggal_selesai);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -22,21 +33,26 @@ export default function ProjectRequestPage() {
     setStatus('loading');
     setErrorMsg('');
 
-    const res = await fetch('/api/requests', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    });
-    const data = await res.json();
+    try {
+      const res = await fetch('/api/requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
 
-    if (!res.ok) {
+      if (!res.ok) {
+        setStatus('error');
+        setErrorMsg(data.message || 'Terjadi kesalahan');
+        return;
+      }
+
+      setStatus('success');
+      setForm(formKosong);
+    } catch {
       setStatus('error');
-      setErrorMsg(data.message || 'Terjadi kesalahan');
-      return;
+      setErrorMsg('Gagal terhubung ke server');
     }
-
-    setStatus('success');
-    setForm({ nama: '', email: '', phone: '', perusahaan: '', jenis: '', deskripsi: '', meeting: 'online', alamat: '' });
   };
 
   return (
@@ -92,11 +108,29 @@ export default function ProjectRequestPage() {
             </div>
 
             <div className="pr-field">
-              <label>Timeline</label>
+              <label>Tanggal Mulai</label>
+              <div className="pr-input-wrap">
+                <Calendar size={16} className="pr-input-icon" />
+                <input className="pr-input" type="date" name="tanggal_mulai" value={form.tanggal_mulai}
+                  onChange={handleChange} min={hariIni()} required />
+              </div>
+            </div>
+
+            <div className="pr-field">
+              <label>Tanggal Selesai</label>
+              <div className="pr-input-wrap">
+                <Calendar size={16} className="pr-input-icon" />
+                <input className="pr-input" type="date" name="tanggal_selesai" value={form.tanggal_selesai}
+                  onChange={handleChange} min={hariSetelah(form.tanggal_mulai || hariIni())} required />
+              </div>
+            </div>
+
+            <div className="pr-field">
+              <label>Durasi (otomatis)</label>
               <div className="pr-input-wrap">
                 <Clock3 size={16} className="pr-input-icon" />
-                <input className="pr-input" name="perusahaan" value={form.perusahaan} onChange={handleChange}
-                  placeholder="mis. 1-2 bulan" required />
+                <input className="pr-input" value={durasi}
+                  placeholder="Pilih tanggal mulai dan selesai" readOnly />
               </div>
             </div>
 
@@ -122,28 +156,6 @@ export default function ProjectRequestPage() {
                   rows={4} placeholder="Ceritakan kebutuhan project Anda" required />
               </div>
             </div>
-
-            <div className="pr-field">
-              <label>Tipe Meeting</label>
-              <div className="pr-input-wrap">
-                <Video size={16} className="pr-input-icon" />
-                <select className="pr-input pr-select" name="meeting" value={form.meeting} onChange={handleChange}>
-                  <option value="online">Online</option>
-                  <option value="offline">Offline</option>
-                </select>
-              </div>
-            </div>
-
-            {form.meeting === 'offline' && (
-              <div className="pr-field">
-                <label>Alamat Meeting</label>
-                <div className="pr-input-wrap">
-                  <MapPin size={16} className="pr-input-icon" />
-                  <input className="pr-input" name="alamat" value={form.alamat} onChange={handleChange}
-                    placeholder="Masukkan alamat meeting" required />
-                </div>
-              </div>
-            )}
 
             {status === 'error' && <p className="pr-error">{errorMsg}</p>}
 

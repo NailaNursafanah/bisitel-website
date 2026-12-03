@@ -1,25 +1,26 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  FileText, Clock, CalendarCheck, CheckCircle2, CalendarDays, MessageSquareText, Hourglass, LayoutGrid, ClipboardList, PlusCircle, LogOut, Home,
+  FileText, Clock, CalendarCheck, CheckCircle2, CalendarDays, MessageSquareText, XCircle, Hourglass, LayoutGrid, ClipboardList, PlusCircle, LogOut, Home, Star,
 } from 'lucide-react';
 import './dashboard.css';
+import './revisi-user.css';
+import NotifBell, { type Notif } from './NotifBell';
 
 type RequestItem = {
   id: number;
   jenis_project: string;
   deskripsi: string;
-  meeting: 'Online' | 'Offline';
-  status: 'Pending' | 'Scheduled' | 'Completed';
-  tanggal: string | null;
-  jam: string | null;
-  lokasi: string | null;
-  meeting_link: string | null;
-  alamat?: string | null;
-  catatan_admin: string | null;
+  status: 'Pending' | 'Scheduled' | 'Completed' | 'Tidak Finish';
+  tanggal_mulai: string | null;
+  tanggal_selesai: string | null;
+  hasil_project: string | null;
+  waktu_id: number | null;
+  waktu_tanggal_baru: string | null;
+  waktu_alasan: string | null;
   created_at: string;
 };
 
@@ -28,20 +29,17 @@ function formatDate(value: string | null) {
   return new Date(value).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-function formatJam(value: string | null) {
-  if (!value) return '';
-  return value.slice(0, 5).replace(':', '.');
-}
+const badgeClass = (status: string) => `udb-badge udb-badge-${status.toLowerCase().replace(' ', '-')}`;
+const catatanProject = (r: RequestItem) => (r.status === 'Tidak Finish' ? '-' : r.hasil_project || '-');
 
 const todayLabel = new Date().toLocaleDateString('id-ID', {
   weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
 });
 
-// Sebuah request dianggap "sudah ada feedback" kalau admin sudah
-// nulis catatan, atau statusnya udah bergerak dari Pending
-// (misal langsung di-schedule tanpa catatan tambahan).
+// Sebuah request dianggap "sudah ada feedback" kalau statusnya
+// sudah bergerak dari Pending.
 function hasFeedback(item: RequestItem) {
-  return Boolean(item.catatan_admin && item.catatan_admin.trim().length > 0) || item.status !== 'Pending';
+  return item.status !== 'Pending';
 }
 
 export default function DashboardOverview() {
@@ -56,22 +54,75 @@ export default function DashboardOverview() {
     router.refresh();
   };
 
-  useEffect(() => {
-    fetch('/api/requests/me')
-      .then((res) => {
-        if (!res.ok) throw new Error('Gagal memuat data');
-        return res.json();
-      })
-      .then((json) => setData(json.data || []))
-      .catch(() => setError('Gagal memuat data project kamu'))
-      .finally(() => setLoading(false));
+  const [notif, setNotif] = useState<Notif[]>([]);
+  const [menjawab, setMenjawab] = useState<number | null>(null);
+
+  const loadData = useCallback(async () => {
+    try {
+      const res = await fetch('/api/requests/me');
+      if (!res.ok) throw new Error();
+      const json = await res.json();
+      setData(json.data || []);
+
+      const resNotif = await fetch('/api/notifikasi');
+      if (resNotif.ok) setNotif((await resNotif.json()).data || []);
+      setError('');
+    } catch {
+      setError('Gagal memuat data project kamu');
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  // Muat saat halaman dibuka, lalu cek ulang tiap 15 detik
+  useEffect(() => {
+    loadData();
+    const timer = setInterval(loadData, 15000);
+    return () => clearInterval(timer);
+  }, [loadData]);
+
+  const jawab = async (waktuId: number, jawaban: 'acc' | 'tidak') => {
+    if (jawaban === 'tidak'
+      && !window.confirm('Yakin menolak? Status project akan jadi Tidak Finish.')) return;
+
+    setMenjawab(waktuId);
+    try {
+      const res = await fetch(`/api/request-waktu/${waktuId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jawaban }),
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        alert(json?.message || 'Gagal mengirim jawaban');
+      }
+      await loadData();
+    } catch {
+      alert('Gagal terhubung ke server');
+    } finally {
+      setMenjawab(null);
+    }
+  };
+
+  const tandaiDibaca = async () => {
+    await fetch('/api/notifikasi', { method: 'PATCH' });
+    await loadData();
+  };
+
+  const requestWaktu = data.filter((d) => d.waktu_id).map((d) => ({
+    waktuId: d.waktu_id!,
+    jenis: d.jenis_project,
+    tanggalLama: formatDate(d.tanggal_selesai),
+    tanggalBaru: formatDate(d.waktu_tanggal_baru),
+    alasan: d.waktu_alasan || '-',
+  }));
 
   const stats = useMemo(() => ({
     total: data.length,
     pending: data.filter((d) => d.status === 'Pending').length,
     scheduled: data.filter((d) => d.status === 'Scheduled').length,
     completed: data.filter((d) => d.status === 'Completed').length,
+    tidakFinish: data.filter((d) => d.status === 'Tidak Finish').length,
   }), [data]);
 
   const waitingFeedback = useMemo(() => data.filter((d) => !hasFeedback(d)), [data]);
@@ -112,6 +163,9 @@ export default function DashboardOverview() {
           <Link href="/project-request" className="udb-nav-item">
             <PlusCircle size={18} /> Project Request
           </Link>
+          <Link href="/dashboard/penilaian" className="udb-nav-item">
+            <Star size={18} /> Penilaian
+          </Link>
           <button onClick={handleLogout} className="udb-nav-item udb-nav-logout">
             <LogOut size={18} /> Logout
           </button>
@@ -128,13 +182,17 @@ export default function DashboardOverview() {
             <h1>Dashboard</h1>
             <p>Ringkasan status project request yang pernah kamu ajukan ke PT. Biruni Kreasi Teknologi.</p>
           </div>
-          <div className="udb-date-badge">
-            <CalendarDays size={16} />
-            {todayLabel}
+          <div className="udb-header-right">
+            <div className="udb-date-badge">
+              <CalendarDays size={16} />
+              {todayLabel}
+            </div>
+            <NotifBell notif={notif} requestWaktu={requestWaktu} menjawab={menjawab}
+              onJawab={jawab} onRead={tandaiDibaca} />
           </div>
         </div>
 
-        <div className="udb-cards">
+        <div className="udb-cards udb-cards-5">
           <div className="udb-card udb-card-navy">
             <FileText className="udb-card-icon" />
             <h3>Total Request</h3>
@@ -158,6 +216,12 @@ export default function DashboardOverview() {
             <h3>Completed</h3>
             <h2>{loading ? '-' : stats.completed}</h2>
             <span className="udb-card-caption">Project selesai</span>
+          </div>
+          <div className="udb-card udb-card-red">
+            <XCircle className="udb-card-icon" />
+            <h3>Tidak Finish</h3>
+            <h2>{loading ? '-' : stats.tidakFinish}</h2>
+            <span className="udb-card-caption">Waktu tidak cukup</span>
           </div>
         </div>
 
@@ -195,7 +259,7 @@ export default function DashboardOverview() {
                   <div className="udb-feedback-item" key={r.id}>
                     <div className="udb-feedback-item-head">
                       <span className="udb-feedback-item-title">{r.jenis_project}</span>
-                      <span className={`udb-badge udb-badge-${r.status.toLowerCase()}`}>{r.status}</span>
+                      <span className={badgeClass(r.status)}>{r.status}</span>
                     </div>
                     <p className="udb-feedback-item-desc">{r.deskripsi}</p>
                     <div className="udb-feedback-item-meta">
@@ -228,26 +292,13 @@ export default function DashboardOverview() {
                   <div className="udb-feedback-item" key={r.id}>
                     <div className="udb-feedback-item-head">
                       <span className="udb-feedback-item-title">{r.jenis_project}</span>
-                      <span className={`udb-badge udb-badge-${r.status.toLowerCase()}`}>{r.status}</span>
+                      <span className={badgeClass(r.status)}>{r.status}</span>
                     </div>
 
-                                        <div className="udb-feedback-item-meta">
-                      <span>
-                        {r.tanggal
-                          ? `${formatDate(r.tanggal)}${r.jam ? `, ${formatJam(r.jam)} WIB` : ''}`
-                          : 'Belum dijadwalkan'}
-                      </span>
-                      <br />
-                      <span className="udb-meeting-type">
-                        {r.meeting === 'Online'
-                          ? (r.meeting_link ? <a href={r.meeting_link} target="_blank" rel="noopener noreferrer">Link Meeting</a> : 'Online Meeting')
-                          : (r.lokasi || 'Offline Meeting')}
-                      </span>
+                    <div className="udb-feedback-item-meta">
+                      <span>{formatDate(r.tanggal_mulai)} s/d {formatDate(r.tanggal_selesai)}</span>
                     </div>
-
-                    {r.catatan_admin && (
-                      <p className="udb-feedback-note">"{r.catatan_admin}"</p>
-                    )}
+                    <p className="udb-feedback-note">Catatan: {catatanProject(r)}</p>
                   </div>
                 ))}
               </div>

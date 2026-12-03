@@ -2,14 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Search, X, Eye, Mail, Phone, Building2, Layers, FileText, Video, MapPin,
+  Search, X, Eye, Mail, Phone, Layers, FileText, XCircle,
   CalendarClock, Clock, StickyNote, CheckCircle2, Download, FileSpreadsheet,
   ArrowRight, CalendarDays, Check, RotateCcw, Globe, Smartphone, Monitor,
   Inbox, ChevronLeft, ChevronRight, ChevronDown,
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
+import { hariIni } from '@/lib/timeline';
 import '../dashboard/dashboard.css';
 import './project-request.css';
+import '../../dashboard/revisi-user.css';
+import NotifBell, { type Notif } from '../../dashboard/NotifBell';
 
 type RequestItem = {
   id: number;
@@ -19,19 +22,28 @@ type RequestItem = {
   perusahaan: string | null;
   jenis_project: string;
   deskripsi: string;
-  meeting: 'Online' | 'Offline';
-  alamat: string | null;
-  status: 'Pending' | 'Scheduled' | 'Completed';
-  tanggal: string | null;
-  jam: string | null;
-  lokasi: string | null;
-  meeting_link: string | null;
-  catatan_admin: string | null;
+  status: 'Pending' | 'Scheduled' | 'Completed' | 'Tidak Finish';
+  tanggal_mulai: string | null;
+  tanggal_selesai: string | null;
+  hasil_project: string | null;
+  menunggu_waktu: number;
+  waktu_diterima: number;
   created_at: string;
 };
 
 const PAGE_SIZE = 6;
-const STATUS_TABS = ['Semua', 'Pending', 'Scheduled', 'Completed'];
+const STATUS_TABS = ['Semua', 'Pending', 'Scheduled', 'Completed', 'Tidak Finish'];
+
+const badgeClass = (status: string) => `badge badge-${status.toLowerCase().replace(' ', '-')}`;
+const catatanProject = (r: RequestItem) => (r.status === 'Tidak Finish' ? '-' : r.hasil_project || '-');
+
+// Tanggal baru paling cepat: sehari setelah tanggal selesai, dan tidak boleh sudah lewat
+function tanggalBaruMinimal(selesai: string) {
+  const d = new Date(`${selesai}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  const besok = d.toISOString().slice(0, 10);
+  return besok > hariIni() ? besok : hariIni();
+}
 
 function formatDate(value: string | null) {
   if (!value) return '-';
@@ -69,6 +81,19 @@ function toInputDate(d: Date) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${d.getFullYear()}-${m}-${day}`;
+}
+
+// Kirim data ke API, lempar pesan error kalau gagal
+async function kirim(url: string, method: string, body: object) {
+  const res = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const json = await res.json().catch(() => null);
+    throw new Error(json?.message || 'Terjadi kesalahan');
+  }
 }
 
 function rowStyle(i: number) {
@@ -155,6 +180,9 @@ export default function ProjectRequestAdmin() {
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<RequestItem | null>(null);
   const [showExport, setShowExport] = useState(false);
+  const [waktuItem, setWaktuItem] = useState<RequestItem | null>(null);
+  const [aksiError, setAksiError] = useState('');
+  const [notif, setNotif] = useState<Notif[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
 
   // tekan "/" untuk langsung fokus ke pencarian
@@ -181,6 +209,29 @@ export default function ProjectRequestAdmin() {
 
   useEffect(() => { loadData(); }, []);
 
+  // Ambil notifikasi dan data terbaru tanpa memunculkan loading
+  const cekTerbaru = async () => {
+    try {
+      const resNotif = await fetch('/api/admin/notifikasi');
+      if (resNotif.ok) setNotif((await resNotif.json()).data || []);
+      const res = await fetch('/api/requests');
+      if (res.ok) setData((await res.json()).data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    cekTerbaru();
+    const timer = setInterval(cekTerbaru, 15000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const tandaiDibaca = async () => {
+    await fetch('/api/admin/notifikasi', { method: 'PATCH' });
+    await cekTerbaru();
+  };
+
   const jenisOptions = useMemo(() => Array.from(new Set(data.map((d) => d.jenis_project))), [data]);
 
   const stats = useMemo(() => ({
@@ -188,6 +239,7 @@ export default function ProjectRequestAdmin() {
     Pending: data.filter((d) => d.status === 'Pending').length,
     Scheduled: data.filter((d) => d.status === 'Scheduled').length,
     Completed: data.filter((d) => d.status === 'Completed').length,
+    'Tidak Finish': data.filter((d) => d.status === 'Tidak Finish').length,
   }), [data]);
 
   const statCards = [
@@ -195,6 +247,7 @@ export default function ProjectRequestAdmin() {
     { key: 'Pending', label: 'Pending', caption: 'Menunggu respon', tone: 'amber', icon: <Clock size={22} /> },
     { key: 'Scheduled', label: 'Scheduled', caption: 'Sudah dijadwalkan', tone: 'blue', icon: <CalendarClock size={22} /> },
     { key: 'Completed', label: 'Completed', caption: 'Project selesai', tone: 'green', icon: <CheckCircle2 size={22} /> },
+    { key: 'Tidak Finish', label: 'Tidak Finish', caption: 'Waktu tidak cukup', tone: 'red', icon: <XCircle size={22} /> },
   ] as const;
 
   const filtered = useMemo(() => data.filter((r) => {
@@ -212,6 +265,16 @@ export default function ProjectRequestAdmin() {
 
   const resetFilters = () => {
     setSearch(''); setStatusFilter('Semua'); setJenisFilter('Semua'); setDateFilter(''); setPage(1);
+  };
+
+  const jadwalkan = async (id: number) => {
+    setAksiError('');
+    try {
+      await kirim(`/api/requests/${id}`, 'PATCH', { aksi: 'jadwalkan' });
+      loadData();
+    } catch (err) {
+      setAksiError((err as Error).message);
+    }
   };
 
   return (
@@ -234,6 +297,8 @@ export default function ProjectRequestAdmin() {
             <button className="btn-export" onClick={() => setShowExport(true)}>
               <Download size={16} /> Export laporan
             </button>
+            <NotifBell notif={notif} requestWaktu={[]} menjawab={null}
+              onJawab={() => {}} onRead={tandaiDibaca} />
           </div>
         </div>
 
@@ -263,8 +328,7 @@ export default function ProjectRequestAdmin() {
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
             </div>
 
-            <div className="seg" data-s={statusFilter} style={{ '--i': Math.max(0, STATUS_TABS.indexOf(statusFilter)) } as React.CSSProperties}>
-              <span className="seg-thumb" />
+            <div className="status-tabs">
               {STATUS_TABS.map((t) => (
                 <button key={t} type="button" className={statusFilter === t ? 'on' : ''}
                   onClick={() => { setStatusFilter(t); setPage(1); }}>{t}</button>
@@ -279,11 +343,13 @@ export default function ProjectRequestAdmin() {
           </div>
         </section>
 
+        {aksiError && <p className="exp-error">{aksiError}</p>}
+
         <div className="panel">
           <div className="panel-head">
             <div>
               <h3>Semua Project Request</h3>
-              <p className="panel-sub">Klik baris untuk melihat detail dan mengatur jadwal meeting.</p>
+              <p className="panel-sub">Klik baris untuk melihat detail dan mengisi hasil project.</p>
             </div>
             <span className="panel-count">{filtered.length} data</span>
           </div>
@@ -293,12 +359,13 @@ export default function ProjectRequestAdmin() {
               <thead>
                 <tr>
                   <th>No</th>
-                  <th>Akun</th>
-                  <th>Jenis Project</th>
-                  <th>Meeting</th>
-                  <th>Status</th>
+                  <th>Nama</th>
                   <th>Tanggal Request</th>
-                  <th></th>
+                  <th>Jenis Project</th>
+                  <th>Timeline</th>
+                  <th>Catatan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody key={`${page}-${statusFilter}-${jenisFilter}-${dateFilter}`}>
@@ -314,6 +381,7 @@ export default function ProjectRequestAdmin() {
                       </div>
                     </td>
                     <td><span className="sk sk-md" /></td>
+                    <td><span className="sk sk-md" /></td>
                     <td><span className="sk sk-sm" /></td>
                     <td><span className="sk sk-md" /></td>
                     <td><span className="sk sk-md" /></td>
@@ -323,7 +391,7 @@ export default function ProjectRequestAdmin() {
 
                 {!loading && paged.length === 0 && (
                   <tr className="empty-row">
-                    <td colSpan={7}>
+                    <td colSpan={8}>
                       <div className="empty-state">
                         <span className="empty-icon"><Inbox size={26} /></span>
                         <strong>Tidak ada project request</strong>
@@ -349,23 +417,39 @@ export default function ProjectRequestAdmin() {
                         </div>
                       </div>
                     </td>
-                    <td><span className="chip chip-jenis">{jenisIcon(r.jenis_project)} {r.jenis_project}</span></td>
-                    <td>
-                      <span className={`chip ${r.meeting === 'Online' ? 'is-online' : 'is-offline'}`}>
-                        {r.meeting === 'Online' ? <Video size={13} /> : <MapPin size={13} />} {r.meeting}
-                      </span>
-                    </td>
-                    <td><span className={`badge badge-${r.status.toLowerCase()}`}>{r.status}</span></td>
                     <td>
                       <div className="cell-date">
                         <span>{formatDate(r.created_at)}</span>
                         <small>{formatTime(r.created_at)} WIB</small>
                       </div>
                     </td>
-                    <td className="col-action">
-                      <button className="btn-detail" onClick={(e) => { e.stopPropagation(); setSelected(r); }}>
-                        <Eye size={14} /> Detail
-                      </button>
+                    <td><span className="chip chip-jenis">{jenisIcon(r.jenis_project)} {r.jenis_project}</span></td>
+                    <td>
+                      <div className="cell-date">
+                        <span>{formatDate(r.tanggal_mulai)}</span>
+                        <small>s/d {formatDate(r.tanggal_selesai)}</small>
+                      </div>
+                    </td>
+                    <td><span className="cell-catatan">{catatanProject(r)}</span></td>
+                    <td><span className={badgeClass(r.status)}>{r.status}</span></td>
+                    <td onClick={(e) => e.stopPropagation()}>
+                      <div className="row-actions">
+                        {r.status === 'Pending' && r.tanggal_selesai && r.tanggal_selesai >= hariIni() && (
+                          <button className="btn-row primary" onClick={() => jadwalkan(r.id)}>
+                            <CalendarClock size={14} /> Jadwalkan
+                          </button>
+                        )}
+                        {r.status === 'Scheduled' && r.tanggal_selesai && !r.waktu_diterima && (r.menunggu_waktu
+                          ? <span className="cell-sub">Menunggu user</span>
+                          : (
+                            <button className="btn-row primary" title="Minta tambahan waktu" onClick={() => setWaktuItem(r)}>
+                              <Check size={14} /> ACC
+                            </button>
+                          ))}
+                        <button className="btn-row" title="Lihat detail" aria-label="Lihat detail" onClick={() => setSelected(r)}>
+                          <Eye size={15} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -389,6 +473,10 @@ export default function ProjectRequestAdmin() {
 
       {selected && (
         <DetailModal item={selected} onClose={() => setSelected(null)} onSaved={() => { setSelected(null); loadData(); }} />
+      )}
+
+      {waktuItem && (
+        <WaktuModal item={waktuItem} onClose={() => setWaktuItem(null)} onSaved={() => { setWaktuItem(null); loadData(); }} />
       )}
 
       {showExport && (
@@ -415,6 +503,7 @@ function ExportModal({ initialStatus, onClose }: { initialStatus: string; onClos
     { value: 'Pending', label: 'Pending', desc: 'Menunggu respon admin', tone: 'amber', icon: <Clock size={18} /> },
     { value: 'Scheduled', label: 'Scheduled', desc: 'Sudah dijadwalkan', tone: 'indigo', icon: <CalendarClock size={18} /> },
     { value: 'Completed', label: 'Completed', desc: 'Project selesai', tone: 'green', icon: <CheckCircle2 size={18} /> },
+    { value: 'Tidak Finish', label: 'Tidak Finish', desc: 'Waktu tidak cukup', tone: 'red', icon: <XCircle size={18} /> },
   ];
 
   const handleExport = async () => {
@@ -548,32 +637,19 @@ function ExportModal({ initialStatus, onClose }: { initialStatus: string; onClos
 }
 
 function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: () => void; onSaved: () => void }) {
-  const [status, setStatus] = useState(item.status);
-  const [tanggal, setTanggal] = useState(item.tanggal ? item.tanggal.slice(0, 10) : '');
-  const [jam, setJam] = useState(item.jam ? item.jam.slice(0, 5) : '');
-  const [lokasi, setLokasi] = useState(item.lokasi || '');
-  const [meetingLink, setMeetingLink] = useState(item.meeting_link || '');
-  const [catatan, setCatatan] = useState(item.catatan_admin || '');
+  const [hasil, setHasil] = useState(item.hasil_project || '');
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    const tempatTerisi = item.meeting === 'Online' ? meetingLink : lokasi;
-    if (status === 'Pending' && tanggal && jam && tempatTerisi) {
-      setStatus('Scheduled');
-    }
-  }, [tanggal, jam, lokasi, meetingLink]);
+  const [error, setError] = useState('');
+  const bisaDiisi = item.status === 'Scheduled' || item.status === 'Completed';
 
   const handleSave = async () => {
     setSaving(true);
+    setError('');
     try {
-      await fetch(`/api/requests/${item.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status, tanggal: tanggal || null, jam: jam || null, lokasi: lokasi || null, meeting_link: meetingLink || null, catatan_admin: catatan || null }),
-      });
+      await kirim(`/api/requests/${item.id}`, 'PATCH', { aksi: 'hasil', hasil });
       onSaved();
     } catch (err) {
-      console.error(err);
+      setError((err as Error).message);
     } finally {
       setSaving(false);
     }
@@ -598,7 +674,7 @@ function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: (
               <strong>{item.nama}</strong>
               <small>Diajukan {formatDate(item.created_at)}</small>
             </div>
-            <span className={`badge badge-${status.toLowerCase()}`}>{status}</span>
+            <span className={badgeClass(item.status)}>{item.status}</span>
           </div>
 
           <div className="modal-section">
@@ -614,8 +690,11 @@ function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: (
                 <dd>{item.no_telp}</dd>
               </div>
               <div className="modal-info-row">
-                <dt><Building2 size={14} /> Perusahaan</dt>
-                <dd>{item.perusahaan || '-'}</dd>
+                <dt><CalendarDays size={14} /> Timeline</dt>
+                <dd>
+                  {formatDate(item.tanggal_mulai)} s/d {formatDate(item.tanggal_selesai)}
+                  {item.perusahaan ? ` (${item.perusahaan})` : ''}
+                </dd>
               </div>
               <div className="modal-info-row">
                 <dt><Layers size={14} /> Jenis Project</dt>
@@ -632,66 +711,90 @@ function DetailModal({ item, onClose, onSaved }: { item: RequestItem; onClose: (
           <div className="modal-divider" />
 
           <div className="modal-section">
-            <p className="modal-section-label">Status &amp; Jadwal</p>
-
-            <div className="modal-field">
-              <label>Status</label>
-              <div className="modal-status-row">
-                <span className={`badge badge-${status.toLowerCase()}`}>{status}</span>
-                {status === 'Scheduled' && (
-                  <button type="button" className="btn-outline-sm" onClick={() => setStatus('Completed')}>
-                    <CheckCircle2 size={14} /> Tandai Selesai
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="modal-field-row">
+            <p className="modal-section-label">Catatan</p>
+            {bisaDiisi ? (
               <div className="modal-field">
-                <label><CalendarClock size={14} /> Tanggal Meeting</label>
-                <input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
+                <label><StickyNote size={14} /> Hasil project</label>
+                <textarea value={hasil} onChange={(e) => setHasil(e.target.value)} rows={3}
+                  placeholder="Tulis hasil project" />
               </div>
-              <div className="modal-field">
-                <label><Clock size={14} /> Jam</label>
-                <input type="time" value={jam} onChange={(e) => setJam(e.target.value)} />
-              </div>
-            </div>
-
-            <div className="modal-field">
-              <label>
-                {item.meeting === 'Online' ? <Video size={14} /> : <MapPin size={14} />}
-                {item.meeting === 'Online' ? 'Link Meeting' : 'Lokasi Meeting'}
-              </label>
-              <input
-                value={item.meeting === 'Online' ? meetingLink : lokasi}
-                onChange={(e) => item.meeting === 'Online' ? setMeetingLink(e.target.value) : setLokasi(e.target.value)}
-              />
-            </div>
-
-            {item.meeting === 'Offline' && (
-              <div className="modal-info-block">
-                <p className="modal-info-block-label"><MapPin size={14} /> Alamat Client</p>
-                <p className="modal-info-block-text">{item.alamat || '-'}</p>
-              </div>
+            ) : (
+              <p className="modal-info-block-text">-</p>
             )}
-          </div>
-
-          <div className="modal-divider" />
-
-          <div className="modal-section">
-            <p className="modal-section-label">Catatan Admin</p>
-            <div className="modal-field">
-              <label><StickyNote size={14} /> Catatan untuk client</label>
-              <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3} />
-            </div>
+            {error && <p className="exp-error">{error}</p>}
           </div>
         </div>
 
         <div className="modal-footer">
-          <button className="btn-outline-sm" onClick={onClose}>Batal</button>
-          <button className="btn-primary-sm" onClick={handleSave} disabled={saving}>{saving ? 'Menyimpan...' : 'Simpan'}</button>
+          <button className="btn-outline-sm" onClick={onClose}>Tutup</button>
+          {bisaDiisi && (
+            <button className="btn-primary-sm" onClick={handleSave} disabled={saving}>
+              {saving ? 'Menyimpan...' : 'Simpan'}
+            </button>
+          )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function WaktuModal({ item, onClose, onSaved }: { item: RequestItem; onClose: () => void; onSaved: () => void }) {
+  const [tanggalBaru, setTanggalBaru] = useState('');
+  const [alasan, setAlasan] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      await kirim(`/api/requests/${item.id}/waktu`, 'POST', { tanggal_baru: tanggalBaru, alasan });
+      onSaved();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={handleSubmit}>
+        <div className="modal-header">
+          <div>
+            <p className="modal-eyebrow">{item.nama} - {item.jenis_project}</p>
+            <h3>Minta Tambahan Waktu</h3>
+          </div>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Tutup">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="modal-body">
+          <div className="modal-field">
+            <label><CalendarDays size={14} /> Tanggal selesai sekarang</label>
+            <input value={formatDate(item.tanggal_selesai)} readOnly />
+          </div>
+          <div className="modal-field">
+            <label><CalendarClock size={14} /> Tanggal selesai baru</label>
+            <input type="date" value={tanggalBaru} onChange={(e) => setTanggalBaru(e.target.value)}
+              min={tanggalBaruMinimal(item.tanggal_selesai!)} required />
+          </div>
+          <div className="modal-field">
+            <label><StickyNote size={14} /> Alasan</label>
+            <textarea value={alasan} onChange={(e) => setAlasan(e.target.value)} rows={3} required />
+          </div>
+          {error && <p className="exp-error">{error}</p>}
+        </div>
+
+        <div className="modal-footer">
+          <button type="button" className="btn-outline-sm" onClick={onClose}>Batal</button>
+          <button type="submit" className="btn-primary-sm" disabled={saving}>
+            {saving ? 'Mengirim...' : 'Kirim ke User'}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

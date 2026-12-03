@@ -4,9 +4,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Pencil, Trash2, X, ClipboardList, LayoutGrid, PlusCircle, LogOut, Home, User, Phone, Clock, Layers, FileText, Video, MapPin,
+  Pencil, Trash2, X, ClipboardList, LayoutGrid, PlusCircle, LogOut, Home, User, Phone, Clock, Layers, FileText, Calendar,
+  Globe, Smartphone, Monitor, Inbox,
 } from 'lucide-react';
 import '../dashboard.css';
+import '../revisi-user.css';
+import { hitungDurasi } from '@/lib/timeline';
 
 type RequestItem = {
   id: number;
@@ -16,25 +19,40 @@ type RequestItem = {
   perusahaan: string;
   jenis_project: string;
   deskripsi: string;
-  meeting: 'Online' | 'Offline';
-  status: 'Pending' | 'Scheduled' | 'Completed';
-  tanggal: string | null;
-  jam: string | null;
-  lokasi: string | null;
-  meeting_link: string | null;
-  alamat?: string | null;
-  catatan_admin: string | null;
+  status: 'Pending' | 'Scheduled' | 'Completed' | 'Tidak Finish';
+  tanggal_mulai: string | null;
+  tanggal_selesai: string | null;
+  hasil_project: string | null;
   created_at: string;
 };
+
+// Lebar kolom: Diajukan | Pemohon | Jenis Project | Deskripsi | Timeline | Catatan | Status | Aksi
+// Kolom kecil pakai px tetap; Deskripsi & Catatan ("auto") berbagi sisa lebar secara merata
+const COL_WIDTHS = ['120px', '190px', '140px', 'auto', '190px', 'auto', '140px', '84px'];
 
 function formatDate(value: string | null) {
   if (!value) return '-';
   return new Date(value).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-function formatJam(value: string | null) {
+function formatTime(value: string | null) {
   if (!value) return '';
-  return value.slice(0, 5).replace(':', '.');
+  return new Date(value).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+}
+
+const catatanProject = (r: RequestItem) => (r.status === 'Tidak Finish' ? '-' : r.hasil_project || '-');
+
+function jenisIcon(jenis: string) {
+  switch (jenis) {
+    case 'Website': return <Globe size={13} />;
+    case 'Mobile App': return <Smartphone size={13} />;
+    case 'Desktop App': return <Monitor size={13} />;
+    default: return <Layers size={13} />;
+  }
+}
+
+function rowStyle(i: number) {
+  return { '--n': i } as React.CSSProperties;
 }
 
 export default function KelolaPengajuan() {
@@ -46,8 +64,8 @@ export default function KelolaPengajuan() {
 
   const [editingItem, setEditingItem] = useState<RequestItem | null>(null);
   const [editForm, setEditForm] = useState({
-    nama: '', phone: '', perusahaan: '',
-    jenis_project: '', deskripsi: '', meeting: 'Online', alamat: '',
+    nama: '', phone: '', tanggal_mulai: '', tanggal_selesai: '',
+    jenis_project: '', deskripsi: '',
   });
   const [saving, setSaving] = useState(false);
   const [editError, setEditError] = useState('');
@@ -97,11 +115,10 @@ export default function KelolaPengajuan() {
     setEditForm({
       nama: item.nama,
       phone: item.no_telp,
-      perusahaan: item.perusahaan,
+      tanggal_mulai: item.tanggal_mulai || '',
+      tanggal_selesai: item.tanggal_selesai || '',
       jenis_project: item.jenis_project,
       deskripsi: item.deskripsi,
-      meeting: item.meeting,
-      alamat: item.alamat || '',
     });
   };
 
@@ -139,11 +156,11 @@ export default function KelolaPengajuan() {
               ...item,
               nama: editForm.nama,
               no_telp: editForm.phone,
-              perusahaan: editForm.perusahaan,
+              perusahaan: hitungDurasi(editForm.tanggal_mulai, editForm.tanggal_selesai),
+              tanggal_mulai: editForm.tanggal_mulai,
+              tanggal_selesai: editForm.tanggal_selesai,
               jenis_project: editForm.jenis_project,
               deskripsi: editForm.deskripsi,
-              meeting: editForm.meeting as 'Online' | 'Offline',
-              alamat: editForm.alamat,
             }
           : item
       ));
@@ -201,7 +218,7 @@ export default function KelolaPengajuan() {
         </nav>
       </aside>
 
-      <main className="udb-content">
+      <main className="udb-content kp-content">
         <div className="udb-header">
           <div>
             <h1><ClipboardList size={26} className="udb-header-icon" /> Kelola Pengajuan</h1>
@@ -209,61 +226,112 @@ export default function KelolaPengajuan() {
           </div>
         </div>
 
-        <div className="udb-panel">
-          <div className="udb-panel-header">
-            <h3>Semua Project Request</h3>
-            <Link href="/project-request" className="udb-link">Ajukan Baru →</Link>
+        <div className="udb-panel kp-panel">
+          <div className="kp-panel-head">
+            <div>
+              <h3>Semua Project Request</h3>
+              <p className="kp-panel-sub">Pantau status, timeline, dan catatan dari setiap pengajuanmu.</p>
+            </div>
+            <div className="kp-panel-actions">
+              {!loading && !error && <span className="kp-count">{data.length} data</span>}
+              <Link href="/project-request" className="kp-btn-new">
+                <PlusCircle size={15} /> Ajukan Baru
+              </Link>
+            </div>
           </div>
 
           {error && <p className="udb-error">{error}</p>}
 
           {!loading && !error && data.length === 0 && (
-            <p className="udb-empty">
-              Belum ada project request. <Link href="/project-request">Ajukan sekarang</Link>
-            </p>
+            <div className="kp-empty">
+              <span className="kp-empty-icon"><Inbox size={26} /></span>
+              <strong>Belum ada project request</strong>
+              <p>Ajukan project pertamamu dan pantau perkembangannya di sini.</p>
+              <Link href="/project-request" className="kp-btn-new"><PlusCircle size={15} /> Ajukan sekarang</Link>
+            </div>
           )}
 
           {(loading || data.length > 0) && (
-            <div className="udb-table-wrap">
-              <table>
+            <div className="kp-table-wrap">
+              <table className="kp-table">
+                <colgroup>
+                  {COL_WIDTHS.map((w, i) => <col key={i} style={{ width: w }} />)}
+                </colgroup>
                 <thead>
                   <tr>
+                    <th>Diajukan</th>
                     <th>Pemohon</th>
                     <th>Jenis Project</th>
                     <th>Deskripsi</th>
                     <th>Timeline</th>
+                    <th>Catatan</th>
                     <th>Status</th>
-                    <th>Jadwal Meeting</th>
-                    <th>Catatan Admin</th>
-                    <th>Diajukan</th>
                     <th></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {loading && <tr><td colSpan={9}>Memuat data...</td></tr>}
-                  {!loading && data.map((r) => (
-                    <tr key={r.id}>
+                  {loading && Array.from({ length: 3 }).map((_, i) => (
+                    <tr key={`sk-${i}`} className="kp-skeleton">
+                      <td><span className="kp-sk kp-sk-md" /><span className="kp-sk kp-sk-sm" /></td>
+                      <td><span className="kp-sk kp-sk-md" /><span className="kp-sk kp-sk-sm" /></td>
+                      <td><span className="kp-sk kp-sk-md" /></td>
+                      <td><span className="kp-sk kp-sk-lg" /><span className="kp-sk kp-sk-md" /></td>
+                      <td><span className="kp-sk kp-sk-sm" /></td>
+                      <td><span className="kp-sk kp-sk-lg" /></td>
+                      <td><span className="kp-sk kp-sk-md" /></td>
+                      <td></td>
+                    </tr>
+                  ))}
+
+                  {!loading && data.map((r, i) => (
+                    <tr key={r.id} className="kp-row" style={rowStyle(i)}>
+                      {/* Diajukan */}
                       <td>
-                        {r.nama}
-                        <br />
-                        <span className="udb-meeting-type">{r.email}</span>
+                        <div className="kp-stack">
+                          <span className="kp-strong">{formatDate(r.created_at)}</span>
+                          <span className="kp-muted-sm">{formatTime(r.created_at)} WIB</span>
+                        </div>
                       </td>
-                      <td>{r.jenis_project}</td>
-                      <td>{r.deskripsi}</td>
-                      <td>{r.perusahaan}</td>
-                      <td><span className={`udb-badge udb-badge-${r.status.toLowerCase()}`}>{r.status}</span></td>
+
+                      {/* Pemohon */}
                       <td>
-                        {r.tanggal ? `${formatDate(r.tanggal)}${r.jam ? `, ${formatJam(r.jam)} WIB` : ''}` : 'Belum dijadwalkan'}
-                        <br />
-                        <span className="udb-meeting-type">
-                          {r.meeting === 'Online'
-                            ? (r.meeting_link ? <a href={r.meeting_link} target="_blank" rel="noopener noreferrer">Link Meeting</a> : 'Online Meeting')
-                            : (r.lokasi || 'Offline Meeting')}
-                        </span>
+                        <div className="kp-stack">
+                          <span className="kp-strong kp-ellipsis">{r.nama}</span>
+                          <span className="kp-muted-sm kp-ellipsis" title={r.email}>{r.email}</span>
+                        </div>
                       </td>
-                      <td>{r.catatan_admin || '-'}</td>
-                      <td>{formatDate(r.created_at)}</td>
+
+                      {/* Jenis Project */}
                       <td>
+                        <span className="kp-chip kp-chip-jenis">{jenisIcon(r.jenis_project)} {r.jenis_project}</span>
+                      </td>
+
+                      {/* Deskripsi */}
+                      <td>
+                        <p className="kp-clamp" title={r.deskripsi}>{r.deskripsi}</p>
+                      </td>
+
+                      {/* Timeline */}
+                      <td>
+                        <div className="kp-stack">
+                          <span className="kp-strong">{formatDate(r.tanggal_mulai)}</span>
+                          <span className="kp-muted-sm">s/d {formatDate(r.tanggal_selesai)}</span>
+                          <span className="kp-chip kp-chip-timeline"><Clock size={13} /> {r.perusahaan || '-'}</span>
+                        </div>
+                      </td>
+
+                      {/* Catatan */}
+                      <td>
+                        <span className="kp-clamp" title={catatanProject(r)}>{catatanProject(r)}</span>
+                      </td>
+
+                      {/* Status */}
+                      <td>
+                        <span className={`kp-badge kp-badge-${r.status.toLowerCase().replace(' ', '-')}`}>{r.status}</span>
+                      </td>
+
+                      {/* Aksi */}
+                      <td className="kp-col-action">
                         {r.status === 'Pending' && (
                           <div className="udb-action-group">
                             <button onClick={() => openEdit(r)} className="udb-btn-edit" title="Edit project request">
@@ -318,8 +386,19 @@ export default function KelolaPengajuan() {
                 <p className="udb-modal-section-label">Detail Kebutuhan</p>
 
                 <div className="udb-modal-field">
-                  <label><Clock size={14} /> Timeline</label>
-                  <input name="perusahaan" value={editForm.perusahaan} onChange={handleEditChange} placeholder="mis. 1-2 bulan" required />
+                  <label><Calendar size={14} /> Tanggal Mulai</label>
+                  <input type="date" name="tanggal_mulai" value={editForm.tanggal_mulai} onChange={handleEditChange} required />
+                </div>
+
+                <div className="udb-modal-field">
+                  <label><Calendar size={14} /> Tanggal Selesai</label>
+                  <input type="date" name="tanggal_selesai" value={editForm.tanggal_selesai} onChange={handleEditChange}
+                    min={editForm.tanggal_mulai} required />
+                </div>
+
+                <div className="udb-modal-field">
+                  <label><Clock size={14} /> Durasi (otomatis)</label>
+                  <input value={hitungDurasi(editForm.tanggal_mulai, editForm.tanggal_selesai)} readOnly />
                 </div>
 
                 <div className="udb-modal-field">
@@ -337,27 +416,6 @@ export default function KelolaPengajuan() {
                   <label><FileText size={14} /> Deskripsi Kebutuhan</label>
                   <textarea name="deskripsi" value={editForm.deskripsi} onChange={handleEditChange} rows={4} required />
                 </div>
-              </div>
-
-              <div className="udb-modal-divider" />
-
-              <div className="udb-modal-section">
-                <p className="udb-modal-section-label">Jadwal Meeting</p>
-
-                <div className="udb-modal-field">
-                  <label><Video size={14} /> Tipe Meeting</label>
-                  <select name="meeting" value={editForm.meeting} onChange={handleEditChange}>
-                    <option value="Online">Online</option>
-                    <option value="Offline">Offline</option>
-                  </select>
-                </div>
-
-                {editForm.meeting === 'Offline' && (
-                  <div className="udb-modal-field">
-                    <label><MapPin size={14} /> Alamat Meeting</label>
-                    <input name="alamat" value={editForm.alamat} onChange={handleEditChange} required />
-                  </div>
-                )}
               </div>
 
               {editError && <p className="udb-error">{editError}</p>}

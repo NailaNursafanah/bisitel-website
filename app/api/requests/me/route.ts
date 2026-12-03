@@ -1,34 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
-import { verifyToken } from '@/lib/auth';
-import { RowDataPacket } from 'mysql2';
+import { getUserId } from '@/lib/userAuth';
+import { updateStatusOtomatis } from '@/lib/status';
 
 export async function GET(req: NextRequest) {
+  const userId = getUserId(req);
+  if (!userId) return NextResponse.json({ message: 'Kamu harus login dulu' }, { status: 401 });
+
   try {
-    const token = req.cookies.get('user_session')?.value;
+    await updateStatusOtomatis();
 
-    if (!token) {
-      return NextResponse.json({ error: 'Belum login' }, { status: 401 });
-    }
-
-    const payload = verifyToken(token) as { id: number } | null;
-
-    if (!payload) {
-      return NextResponse.json({ error: 'Sesi tidak valid' }, { status: 401 });
-    }
-
-    const [rows] = await pool.query<RowDataPacket[]>(
-      `SELECT id, nama, email, no_telp, perusahaan, jenis_project, deskripsi,
-              meeting, status, tanggal, jam, lokasi, meeting_link, alamat, catatan_admin, created_at
-       FROM requests
-       WHERE user_id = ?
-       ORDER BY created_at DESC`,
-      [payload.id]
+    // Ambil 1 request waktu terbaru yang belum dijawab per project (kalau ada)
+    const [rows]: any = await pool.query(
+      `SELECT r.*,
+         DATE_FORMAT(r.tanggal_mulai, '%Y-%m-%d') AS tanggal_mulai,
+         DATE_FORMAT(r.tanggal_selesai, '%Y-%m-%d') AS tanggal_selesai,
+         w.id AS waktu_id,
+         DATE_FORMAT(w.tanggal_baru, '%Y-%m-%d') AS waktu_tanggal_baru,
+         w.alasan AS waktu_alasan
+       FROM requests r
+       LEFT JOIN request_waktu w ON w.id = (
+         SELECT MAX(w2.id) FROM request_waktu w2
+         WHERE w2.request_id = r.id AND w2.status = 'Menunggu'
+       )
+       WHERE r.user_id = ?
+       ORDER BY r.created_at DESC`,
+      [userId]
     );
-
     return NextResponse.json({ data: rows });
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: 'Terjadi kesalahan server' }, { status: 500 });
+    return NextResponse.json({ message: 'Terjadi kesalahan server' }, { status: 500 });
   }
 }
